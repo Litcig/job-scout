@@ -99,7 +99,7 @@ def test_g2b_collect():
             "asignBdgtAmt": "120000000", "bidNtceDtlUrl": "https://www.g2b.go.kr/x",
         }]}}}
 
-    out = g2b.collect(now=NOW, fetch=fake)
+    out = g2b.collect_api(now=NOW, fetch=fake)
     assert calls == ["AI", "AX"]
     assert len(out) == 2
     assert out[0].org == "충청북도교육청 / 조달청"
@@ -110,13 +110,13 @@ def test_g2b_collect():
 def test_g2b_api_error():
     err = {"OpenAPI_ServiceResponse": {"cmmMsgHeader": {"returnAuthMsg": "등록되지 않은 서비스키"}}}
     with pytest.raises(RuntimeError, match="등록되지 않은 서비스키"):
-        g2b.collect(now=NOW, fetch=lambda u, p: err)
+        g2b.collect_api(now=NOW, fetch=lambda u, p: err)
 
 
 def test_g2b_missing_key(monkeypatch):
     monkeypatch.delenv("DATA_GO_KR_API_KEY")
     with pytest.raises(RuntimeError, match="DATA_GO_KR_API_KEY"):
-        g2b.collect(now=NOW, fetch=lambda u, p: {})
+        g2b.collect_api(now=NOW, fetch=lambda u, p: {})
 
 
 def test_bizinfo_collect():
@@ -126,7 +126,7 @@ def test_bizinfo_collect():
         "reqstBeginEndDe": "20261201 ~ 20270115", "bsnsSumryCn": "<p>AI 솔루션 공급기업 &amp; 수요기업 매칭</p>",
         "trgetNm": "중소기업",
     }]}
-    [x] = bizinfo.collect(fetch=lambda u, p: data)
+    [x] = bizinfo.collect_api(fetch=lambda u, p: data)
     assert x.url.startswith("https://www.bizinfo.go.kr/web/")
     assert x.org == "과학기술정보통신부 / 정보통신산업진흥원"
     assert x.deadline == datetime(2027, 1, 15, 23, 59)
@@ -139,7 +139,7 @@ def test_kstartup_collect():
         "pbanc_rcpt_end_dt": "20270105", "detl_pg_url": "https://www.k-startup.go.kr/x",
         "supt_regin": "전국", "aply_trgt_ctnt": "창업 7년 이내 기업", "pbanc_ctnt": "AX 실증 지원",
     }]}
-    [x] = kstartup.collect(fetch=lambda u, p: data)
+    [x] = kstartup.collect_api(fetch=lambda u, p: data)
     assert x.region == "전국" and x.target == "창업 7년 이내 기업"
     assert x.deadline == datetime(2027, 1, 5, 23, 59)
 

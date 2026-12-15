@@ -33,7 +33,7 @@ def http_get_json(url: str, params: dict, timeout: int = 30) -> dict | list:
         raise RuntimeError(f"JSON이 아닌 응답: {body[:200]}") from e
 
 
-BROWSER_UA = "Mozilla/5.0 (compatible; job-scout/0.1)"
+BROWSER_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 
 
 def http_text(url: str, params: dict | None = None, data: dict | None = None, timeout: int = 30) -> str:
@@ -45,6 +45,42 @@ def http_text(url: str, params: dict | None = None, data: dict | None = None, ti
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         charset = resp.headers.get_content_charset() or "utf-8"
         return resp.read().decode(charset, errors="replace")
+
+
+class WebSession:
+    """쿠키를 유지하며 요청하는 간단한 브라우저 흉내. (나라장터처럼 첫 화면 쿠키가 필요한 사이트용)"""
+
+    def __init__(self, headers: dict | None = None):
+        import http.cookiejar
+        self.opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+        self.headers = {"User-Agent": BROWSER_UA, **(headers or {})}
+
+    retries = 3
+    wait = 3.0
+
+    def _open(self, req, timeout: int) -> bytes:
+        """연결이 끊기는 등 일시적인 오류면 잠시 뒤 다시 시도합니다."""
+        import time
+        for attempt in range(1, self.retries + 1):
+            try:
+                with self.opener.open(req, timeout=timeout) as resp:
+                    return resp.read()
+            except urllib.error.HTTPError:
+                raise
+            except (urllib.error.URLError, TimeoutError, ConnectionError, OSError):
+                if attempt == self.retries:
+                    raise
+                time.sleep(self.wait * attempt)
+
+    def get(self, url: str, timeout: int = 60) -> str:
+        req = urllib.request.Request(url, headers=self.headers)
+        return self._open(req, timeout).decode("utf-8", errors="replace")
+
+    def post_json(self, url: str, payload: dict, headers: dict | None = None, timeout: int = 60):
+        req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), headers={
+            **self.headers, "Content-Type": "application/json;charset=UTF-8", "Accept": "application/json",
+            **(headers or {})})
+        return json.loads(self._open(req, timeout).decode("utf-8", errors="replace"))
 
 
 def check_data_go_kr_error(data) -> None:
@@ -104,7 +140,7 @@ def format_krw(n: int | None) -> str:
 
 _DATE_PATTERNS = [
     ("%Y-%m-%d %H:%M:%S", 19), ("%Y-%m-%d %H:%M", 16), ("%Y%m%d%H%M", 12),
-    ("%Y-%m-%d", 10), ("%Y.%m.%d", 10), ("%Y%m%d", 8),
+    ("%Y/%m/%d %H:%M", 16), ("%Y-%m-%d", 10), ("%Y.%m.%d", 10), ("%Y/%m/%d", 10), ("%Y%m%d", 8),
 ]
 
 

@@ -1,0 +1,129 @@
+"""나라장터·K-스타트업·기업마당의 '키 없이' 수집: 실제 응답 구조를 줄인 예시로 확인합니다."""
+from datetime import datetime
+
+from job_scout.sources import bizinfo, g2b, kstartup
+
+NOW = datetime(2026, 12, 15, 9, 0)
+
+
+def g2b_row(**kw):
+    row = {
+        "prcmBsneSeCdNm": "일반용역", "untyBidPbancNo": "R26BM01109252", "untyBidPbancOrd": "000",
+        "bidPbancNm": "AI 전환&#40;AX&#41; 추진을 위한 ISP 수립 용역", "oderInstUntyGrpNm": "인천도시공사",
+        "dmstNm": "인천도시공사", "pbancPstgDt": "2026/12/15 16:00&lt;br/&gt;&#40;2027/01/14 12:00&#41;",
+        "scsbdMthdNm": "협상에의한계약", "linkInstPbancLnkUrl": None, "alotBgtAmt": None, "prspPrce": None,
+    }
+    row.update(kw)
+    return row
+
+
+def test_g2b_web_to_notice():
+    n = g2b.web_to_notice(g2b_row())
+    assert n.title == "AI 전환(AX) 추진을 위한 ISP 수립 용역"
+    assert n.org == "인천도시공사"
+    assert n.deadline == datetime(2027, 1, 14, 12, 0)
+    assert n.url == "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BM01109252&bidPbancOrd=000"
+    assert n.summary == "일반용역 / 협상에의한계약"
+    assert n.budget is None
+
+
+def test_g2b_web_no_deadline_and_external_link():
+    n = g2b.web_to_notice(g2b_row(pbancPstgDt="2026/12/15 11:33<br/>(-)", linkInstPbancLnkUrl="https://ebid.x/1",
+                                  alotBgtAmt="80000000"))
+    assert n.deadline is None and n.url == "https://ebid.x/1" and n.budget == 80_000_000
+
+
+class FakeSession:
+    def __init__(self):
+        self.posts = []
+
+    def get(self, url):
+        self.warm = url
+
+    def post_json(self, url, payload, headers=None):
+        m = payload["dlBidPbancLstM"]
+        self.posts.append((m["bidPbancNm"], m["startIndex"], m["fromBidDt"], m["toBidDt"]))
+        return {"ErrorCode": 0, "result": [
+            g2b_row(untyBidPbancNo=f"R{m['bidPbancNm']}1", bidPbancNm=f"{m['bidPbancNm']} 교육 용역"),
+            g2b_row(untyBidPbancNo=f"R{m['bidPbancNm']}2", prcmBsneSeCdNm="물품"),
+        ]}
+
+
+def test_g2b_collect_web_keeps_only_services():
+    s = FakeSession()
+    out = g2b.collect_web(days=30, now=NOW, session=s)
+    assert s.warm == "https://www.g2b.go.kr/"  # 쿠키 받기
+    assert s.posts == [("AI", 1, "20261115", "20261215"), ("AX", 1, "20261115", "20261215")]
+    assert sorted(n.title for n in out) == ["AI 교육 용역", "AX 교육 용역"]  # 물품 제외
+
+
+def test_g2b_collect_uses_web_without_key(monkeypatch):
+    monkeypatch.delenv("DATA_GO_KR_API_KEY", raising=False)
+    called = {}
+    monkeypatch.setattr(g2b, "collect_web", lambda **kw: called.setdefault("web", True) and [])
+    g2b.collect(days=7, now=NOW)
+    assert called == {"web": True}
+
+
+KSTARTUP_HTML = """
+<ul><li><!-- 메뉴 --><a href="#"><p class="tit">중소벤처24 통합로그인 사이트</p></a></li></ul>
+<ul class="list">
+<li class="notice"><!--공지글--><div class="inner"><div class="right">
+ <div class="top"><span class="flag agency"> 공공</span><span class="flag type05">행사ㆍ네트워크</span><span class="flag day">D-23</span></div>
+ <div class="middle"><a href='javascript:go_view(179999);'><div class="tit_wrap"><p class="tit">2027년 AI 바우처 공급기업 모집 공고</p></div></a></div>
+ <div class="bottom"><span class="list"><i class="xi-info-o pr5"></i>AI바우처</span><span class="list"><i class="xi-info-o pr5"></i>창업진흥원</span>
+ <span class="list"><i></i>등록일자 2026-12-14</span><span class="list"><i></i>시작일자 2026-12-21</span><span class="list"><i></i>마감일자 2027-01-07</span><span class="list"><i></i>조회 1,298</span></div>
+</div></div></li>
+</ul>"""
+
+
+def test_kstartup_parse_web():
+    [n] = kstartup.parse_web(KSTARTUP_HTML)
+    assert n.title == "2027년 AI 바우처 공급기업 모집 공고"  # 메뉴 글자를 잡지 않음
+    assert n.org == "창업진흥원"
+    assert n.deadline == datetime(2027, 1, 7, 23, 59)
+    assert n.summary == "행사ㆍ네트워크 / AI바우처"
+    assert n.url.endswith("bizpbanc-ongoing.do?schM=view&pbancSn=179999")
+
+
+def test_kstartup_collect_web_stops_when_no_new():
+    pages = []
+
+    def fake(url, params):
+        pages.append(params["page"])
+        return KSTARTUP_HTML  # 매 페이지 같은 공고(고정 공지)만 나옴
+    assert len(kstartup.collect_web(fetch=fake)) == 1
+    assert pages == [1, 2]
+
+
+BIZINFO_HTML = """<table><tbody>
+<tr><td>1</td><td>기술</td><td class="txt_l"><a href="/web/lay1/bbs/S1T122C128/AS/74/view.do?pblancId=PBLN_000000000113528" title="">[서울] 2027년 AI 바우처 지원사업 공급기업 모집</a></td>
+<td>2026-12-01 ~ 2027-01-15</td><td>과학기술정보통신부</td><td>정보통신산업진흥원</td><td>2026-12-01</td><td>1,234</td></tr>
+<tr><td>2</td><td>창업</td><td class="txt_l"><a href="view.do?pblancId=PBLN_2">상시 창업 패키지 바우처</a></td>
+<td>상시 접수</td><td>중소벤처기업부</td><td>창업진흥원</td><td>2026-11-01</td><td>99</td></tr>
+</tbody></table>"""
+
+
+def test_bizinfo_parse_web():
+    a, b = bizinfo.parse_web(BIZINFO_HTML)
+    assert a.title == "[서울] 2027년 AI 바우처 지원사업 공급기업 모집"
+    assert a.url == "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C128/AS/74/view.do?pblancId=PBLN_000000000113528"
+    assert a.org == "과학기술정보통신부 / 정보통신산업진흥원"
+    assert a.deadline == datetime(2027, 1, 15, 23, 59)
+    assert a.summary == "지원분야: 기술"
+    assert b.deadline is None and b.url.endswith("/AS/74/view.do?pblancId=PBLN_2")
+
+
+def test_bizinfo_collect_web_errors_when_nothing_found():
+    import pytest
+    with pytest.raises(RuntimeError, match="찾지 못했습니다"):
+        bizinfo.collect_web(fetch=lambda u, p: "<html></html>")
+
+
+def test_bizinfo_connection_error_is_friendly():
+    import pytest
+
+    def boom(url, params):
+        raise ConnectionResetError(104, "Connection reset by peer")
+    with pytest.raises(RuntimeError, match="국내 PC"):
+        bizinfo.collect_web(fetch=boom)
