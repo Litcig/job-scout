@@ -46,6 +46,8 @@ FIELD_RULES = [
     ("R&D 분야", ["R&D", "기술개발", "연구개발", "과제"]),
 ]
 DEFAULT_FIELD = "사업화 분야"
+# R&D 전용 사이트: AI/AX 키워드가 없으면 R&D 분야로 넣습니다.
+RND_SOURCES = {"smtech", "iris"}
 FIELD_ORDER = ["AI 분야", "AX 분야", "사업화 분야", "R&D 분야"]
 
 # 시·도 이름과 별칭(지역 판정용)

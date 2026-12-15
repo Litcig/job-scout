@@ -163,3 +163,14 @@ def test_report_format():
     assert "  - 마감일: 2027-02-01 10:00" in text
     assert "[기한 짧음]" in text
     assert text.index("AI 분야") < text.index("사업화 분야")
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("20261201 ~ 20270115", datetime(2027, 1, 15, 23, 59)),
+    ("2026. 12. 07 ~ 2026. 12. 30", datetime(2026, 12, 30, 23, 59)),
+    ("2026-12-10 10:00 ~ 2026-12-24 15:00", datetime(2026, 12, 24, 15, 0)),
+    ("상시 접수", None),
+])
+def test_last_date_in(text, expected):
+    from job_scout.util import last_date_in
+    assert last_date_in(text) == expected

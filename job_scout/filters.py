@@ -38,6 +38,8 @@ def exclusion_reason(n: Notice, now: datetime) -> str | None:
     """제외해야 하면 그 이유를, 포함하면 None을 돌려줍니다."""
     if n.deadline and n.deadline < now:
         return "마감"
+    if re.fullmatch(r"(?i)\s*(test|테스트|시험)\s*\d*\s*", n.title):
+        return "시험용 공고"
     if has_keyword(n.title, config.OVERSEAS_KEYWORDS):
         return "해외 사업"
     regions = detect_regions(n)
@@ -70,6 +72,8 @@ def classify(n: Notice) -> str:
     for name, keywords in config.FIELD_RULES:
         if has_keyword(text, keywords):
             return name
+    if n.source in config.RND_SOURCES:
+        return "R&D 분야"
     return config.DEFAULT_FIELD
 
 

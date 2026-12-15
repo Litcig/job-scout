@@ -33,6 +33,20 @@ def http_get_json(url: str, params: dict, timeout: int = 30) -> dict | list:
         raise RuntimeError(f"JSON이 아닌 응답: {body[:200]}") from e
 
 
+BROWSER_UA = "Mozilla/5.0 (compatible; job-scout/0.1)"
+
+
+def http_text(url: str, params: dict | None = None, data: dict | None = None, timeout: int = 30) -> str:
+    """웹 페이지를 글자로 받습니다. data를 주면 POST로 보냅니다."""
+    if params:
+        url = f"{url}?{urllib.parse.urlencode(params)}"
+    body = urllib.parse.urlencode(data).encode() if data is not None else None
+    req = urllib.request.Request(url, data=body, headers={"User-Agent": BROWSER_UA})
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        charset = resp.headers.get_content_charset() or "utf-8"
+        return resp.read().decode(charset, errors="replace")
+
+
 def check_data_go_kr_error(data) -> None:
     """공공데이터포털 공통 오류 응답이면 알아보기 쉬운 메시지로 예외를 냅니다."""
     if isinstance(data, dict) and "OpenAPI_ServiceResponse" in data:
@@ -111,11 +125,18 @@ def parse_date(value) -> datetime | None:
 
 
 def last_date_in(text: str) -> datetime | None:
-    """'20260101 ~ 20260131' 같은 기간 글에서 마지막 날짜를 찾습니다."""
+    """'20260101 ~ 20260131', '2026. 12. 07 ~ 2026. 12. 30', '... ~ 2026-12-24 15:00' 같은 기간 글에서
+    마지막 날짜(시각이 있으면 시각까지)를 찾습니다."""
     if not text:
         return None
-    found = re.findall(r"(\d{4})[-.]?(\d{2})[-.]?(\d{2})", text)
+    found = re.findall(
+        r"(\d{4})\s*[-./]?\s*(\d{1,2})\s*[-./]?\s*(\d{1,2})(?:\s+(\d{1,2}):(\d{2}))?", text)
     if not found:
         return None
-    y, m, d = found[-1]
-    return parse_date(f"{y}{m}{d}")
+    y, m, d, hh, mm = found[-1]
+    try:
+        if hh:
+            return datetime(int(y), int(m), int(d), int(hh), int(mm))
+        return datetime(int(y), int(m), int(d), 23, 59)
+    except ValueError:
+        return None
