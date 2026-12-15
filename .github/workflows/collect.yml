@@ -12,18 +12,19 @@ jobs:
       - name: bizinfo probe
         run: |
           UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
-          for q in "rows=50&cpage=1" "cpage=2"; do
-            echo "===== list.do?$q"
-            curl -sL -m 30 -A "$UA" -D headers.txt -o page.html "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C128/AS/74/list.do?$q"
-            head -15 headers.txt; wc -c page.html
+          for q in "cpage=1" "rows=15&cpage=2" "rows=100&cpage=1"; do
+            echo "===== $q"
+            curl -sL -m 30 -A "$UA" -o page.html "https://www.bizinfo.go.kr/sii/siia/selectSIIA200View.do?$q"
             python3 - <<'PY'
           import re
           t=open('page.html',encoding='utf-8',errors='ignore').read()
-          print('TITLE', re.findall(r'<title>(.*?)</title>',t,re.S)[:1])
-          print('pblancId count', t.count('pblancId'), '| tr', t.count('<tr'), '| li', t.count('<li'))
-          i=t.find('pblancId')
-          print('---- around first pblancId ----'); print(t[max(0,i-1500):i+1500] if i>=0 else t[:3000])
-          print('---- forms/scripts ----'); print(sorted(set(re.findall(r'(?:action|url)\s*[:=]\s*["\']([^"\']+\.do[^"\']*)',t)))[:20])
-          print('paging', re.findall(r'cpage[^"\'&]{0,30}', t)[:8])
+          tb=re.findall(r'<tbody.*?</tbody>',t,re.S)
+          print('tbody count',len(tb))
+          for b in tb:
+              rows=re.findall(r'<tr.*?</tr>',b,re.S)
+              print('rows',len(rows))
+              for r in rows[:2]: print(re.sub(r'\n\s*\n','\n',r)[:2500]); print('-----')
+          print('total', re.findall(r'(?:총|전체)\s*(?:<[^>]+>\s*)*([\d,]+)\s*(?:<[^>]+>\s*)*건',t)[:3])
+          print('goPage', re.findall(r'goPage\((\d+)\)',t)[:12])
           PY
           done
