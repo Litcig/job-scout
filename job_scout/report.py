@@ -1,0 +1,59 @@
+"""보고서 글 만들기."""
+from __future__ import annotations
+
+from datetime import datetime
+
+from . import config
+from .models import Notice
+from .util import format_krw
+
+SITE_NAMES = dict(config.SITES)
+
+
+def _sort_key(n: Notice):
+    # 교육 관련 용역을 먼저, 그다음 마감이 가까운 순서(마감 미정은 뒤로)
+    return ("교육" not in n.flags, n.deadline or datetime.max)
+
+
+def _deadline(n: Notice) -> str:
+    if n.deadline:
+        s = n.deadline.strftime("%Y-%m-%d")
+        if n.deadline.hour or n.deadline.minute:
+            if (n.deadline.hour, n.deadline.minute) != (23, 59):
+                s += n.deadline.strftime(" %H:%M")
+        return s
+    return n.deadline_text or "미정(공고문 참조)"
+
+
+def build(kept: list[Notice], status: dict[str, str], now: datetime | None = None) -> str:
+    """status: 사이트 key -> '' (정상 수집) 또는 수집하지 못한 이유."""
+    now = now or datetime.now()
+    lines = [f"◎ 공고리서치 현황_{now:%y%m%d}"]
+    for i, (key, name) in enumerate(config.SITES, 1):
+        count = sum(1 for n in kept if n.source == key)
+        if status.get(key):
+            lines.append(f"{i}. {name} - 미수집 ({status[key]})")
+        else:
+            lines.append(f"{i}. {name} - {f'{count}개' if count else '없음'}")
+
+    for field_name in config.FIELD_ORDER:
+        group = sorted((n for n in kept if n.field_name == field_name), key=_sort_key)
+        if not group:
+            continue
+        lines += ["", f"■ {field_name} ({len(group)}건)"]
+        for i, n in enumerate(group, 1):
+            tags = "".join(f" [{f}]" for f in n.flags)
+            lines += [
+                "",
+                f"{i}) {n.title}{tags}",
+                f"  - 출처: {SITE_NAMES.get(n.source, n.source)}",
+                f"  - 발주부서: {n.org or '공고문 참조'}",
+                f"  - 예산: {format_krw(n.budget) or n.budget_text or '공고문 참조'}",
+                f"  - 마감일: {_deadline(n)}",
+                f"  - 핵심과업: {n.summary or '공고문 참조'}",
+                f"  - 신청대상: {n.target or '공고문 참조'}",
+                f"  - 공고 링크: {n.url or '-'}",
+            ]
+    if not kept:
+        lines += ["", "조건에 맞는 공고가 없습니다."]
+    return "\n".join(lines) + "\n"
