@@ -1,46 +1,29 @@
-# 공고 자동 수집
-# - 평일 오후 4시 40분(한국 시간)에 자동으로 실행합니다. (GitHub 예약 실행은 몇 분~수십 분 늦을 수 있어, 5시 전에 끝나도록 앞당겨 둠)
-# - Actions 탭 > '공고 자동 수집' > 'Run workflow' 버튼으로 언제든 바로 실행할 수 있습니다.
-# - 결과: reports/README.md (최신 보고서), reports/공고리서치_YYMMDD.txt (날짜별 보고서)
+# 임시: 기업마당 목록 페이지 구조 확인용 (확인 후 브랜치 삭제)
 name: 공고 자동 수집
-
 on:
-  schedule:
-    - cron: "40 7 * * 1-5"  # UTC 기준. 한국 시간 = UTC + 9시간 → 평일 16:40
   workflow_dispatch:
-
 permissions:
-  contents: write
-
-concurrency:
-  group: collect
-  cancel-in-progress: false
-
+  contents: read
 jobs:
-  collect:
+  probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-    env:
-      TZ: Asia/Seoul  # 마감 판정과 보고서 날짜를 한국 시간으로
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: 공고 수집
-        run: python -m job_scout --out reports
-
-      - name: 보고서 저장
+      - name: bizinfo probe
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add reports
-          if git diff --cached --quiet; then
-            echo "바뀐 내용이 없습니다."
-            exit 0
-          fi
-          git commit -m "공고리서치 보고서 업데이트 ($(date '+%Y-%m-%d %H:%M'))"
-          git pull --rebase origin "${GITHUB_REF_NAME}"
-          git push
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+          for q in "rows=50&cpage=1" "cpage=2"; do
+            echo "===== list.do?$q"
+            curl -sL -m 30 -A "$UA" -D headers.txt -o page.html "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C128/AS/74/list.do?$q"
+            head -15 headers.txt; wc -c page.html
+            python3 - <<'PY'
+          import re
+          t=open('page.html',encoding='utf-8',errors='ignore').read()
+          print('TITLE', re.findall(r'<title>(.*?)</title>',t,re.S)[:1])
+          print('pblancId count', t.count('pblancId'), '| tr', t.count('<tr'), '| li', t.count('<li'))
+          i=t.find('pblancId')
+          print('---- around first pblancId ----'); print(t[max(0,i-1500):i+1500] if i>=0 else t[:3000])
+          print('---- forms/scripts ----'); print(sorted(set(re.findall(r'(?:action|url)\s*[:=]\s*["\']([^"\']+\.do[^"\']*)',t)))[:20])
+          print('paging', re.findall(r'cpage[^"\'&]{0,30}', t)[:8])
+          PY
+          done
