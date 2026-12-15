@@ -198,3 +198,14 @@ def test_g2b_rnd_flag_and_missing_budget_shown():
     kept, _ = filters.select([n("AI 알고리즘 성능검증 연구 용역", source="g2b", deadline=datetime(2027, 2, 1))], NOW)
     assert kept[0].flags == ["R&D"]
     assert "  - 예산: 미표기 (공고문 참조)" in report.build(kept, {}, NOW)
+
+
+def test_markdown_report_has_clickable_links():
+    kept, _ = filters.select([
+        n("[서울] AI 교육 운영 용역", source="g2b", budget=100_000_000, deadline=datetime(2026, 12, 20)),
+    ], NOW)
+    md = report.build_markdown(kept, {"bizinfo": "접속 실패"}, NOW)
+    assert md.startswith("# ◎ 공고리서치 현황_261215")
+    assert "2. 기업마당 - 미수집 (접속 실패)" in md
+    assert "### 1) ［서울］ AI 교육 운영 용역 `기한 짧음` `교육`" in md
+    assert "- **공고 링크**: [공고 바로가기](http://x)" in md
