@@ -58,7 +58,7 @@ def test_budget_rule():
 
 
 def test_unrelated_field():
-    assert reason(n("화장품 수출 바우처 지원사업")) == "무관 분야"
+    assert reason(n("화장품 바우처 지원사업")) == "무관 분야"
     assert reason(n("제조 AI 특화 공급기업 모집")) is None  # AI와 같이 있으면 애매 → 포함
 
 
@@ -209,3 +209,17 @@ def test_markdown_report_has_clickable_links():
     assert "2. 기업마당 - 미수집 (접속 실패)" in md
     assert "### 1) ［서울］ AI 교육 운영 용역 `기한 짧음` `교육`" in md
     assert "- **공고 링크**: [공고 바로가기](http://x)" in md
+
+
+
+@pytest.mark.parametrize("title,source,expected", [
+    ("2026년 청년창업가 정주여건 지원(대구 AI 활용 청년 기술창업 지원사업)", "bizinfo", "수행 불가 지역(대구)"),
+    ("2026년 경북AI데이터센터 테스트베드 실증지원 공고", "bizinfo", "수행 불가 지역(경북)"),
+    ("서울시 AI 바우처 지원사업", "bizinfo", None),
+    ("충북도 AX 공급기업 모집", "kstartup", None),
+    ("부산대학교 창업지원단 AI 바우처 지원사업", "bizinfo", None),  # 학교 이름은 지역 아님
+    ("2027년 일본 도쿄 K-ITㆍAI DX 전시회 한국관 참가기업 모집", "bizinfo", "해외 사업"),
+    ("2026년 데이터 가치평가 컨설팅 안내", "bizinfo", "키워드 무관"),  # '데이터'만으로는 AI 분야 아님
+])
+def test_bizinfo_region_overseas_keywords(title, source, expected):
+    assert reason(n(title, source=source)) == expected

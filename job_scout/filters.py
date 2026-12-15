@@ -36,6 +36,13 @@ def detect_regions(n: Notice) -> set[str]:
         for region, aliases in config.REGION_ALIASES.items():
             if any(a in t for a in aliases):
                 found.add(region)
+    if n.source in ("bizinfo", "kstartup"):
+        # 지원사업은 '대구 AI 창업', '경북AI센터'처럼 괄호 없이 지역을 쓰기도 합니다.
+        # 지역 이름 뒤가 띄어쓰기·영문·숫자·'시/도/구/군' 등일 때만 지역으로 봅니다. ('부산대학교'는 제외)
+        for region, aliases in config.REGION_ALIASES.items():
+            for a in aliases:
+                if re.search(rf"(?<![가-힣]){a}(?=$|[^가-힣]|시|도|광역|특별|구|군)", n.title):
+                    found.add(region)
     return found
 
 

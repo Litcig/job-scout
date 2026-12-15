@@ -57,7 +57,8 @@ def collect_api(count: int = 500, fetch=http_get_json, **_) -> list[Notice]:
 # 키 없이: 지원사업 공고 목록 페이지
 # ---------------------------------------------------------------------------
 WEB_LIST_URL = f"{SITE}/sii/siia/selectSIIA200View.do"
-WEB_MAX_PAGES = 80  # 한 페이지 15건 고정. 진행 중 공고가 1,000건 남짓이라 넉넉히
+WEB_PAGE_SIZE = 15  # 한 페이지 15건 고정
+WEB_MAX_PAGES = 100  # 진행 중 공고가 1,000건 남짓이라 넉넉히
 _PERIOD = re.compile(r"\d{4}[-.]\d{2}[-.]\d{2}|상시|예산|소진|마감시")
 
 
@@ -133,6 +134,8 @@ def collect_web(fetch=None, pause: float = 1.0, **_) -> list[Notice]:
             break
         for n in new:
             seen[n.extra["pblanc_id"]] = n
+        if len(rows) < WEB_PAGE_SIZE:  # 마지막 페이지 (없는 페이지를 요청하면 사이트가 연결을 끊음)
+            break
     if not seen:
         raise RuntimeError("기업마당 목록에서 공고를 찾지 못했습니다(사이트 구조 변경 또는 접속 차단 가능)")
     return list(seen.values())

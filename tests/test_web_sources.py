@@ -154,8 +154,8 @@ def test_bizinfo_collect_web_pages_until_no_new():
         if params["cpage"] == 1:
             return BIZINFO_HTML
         return BIZINFO_HTML.replace("PBLN_000000000128408", "PBLN_X").replace("PBLN_2", "PBLN_Y") if params["cpage"] == 2 else BIZINFO_HTML
-    assert len(bizinfo.collect_web(fetch=fake, pause=0)) == 4
-    assert asked == [1, 2, 3]
+    assert len(bizinfo.collect_web(fetch=fake, pause=0)) == 2
+    assert asked == [1]  # 15건이 안 되는 페이지 = 마지막 페이지라 바로 멈춤
     assert url_ok(bizinfo.WEB_LIST_URL)
 
 
@@ -163,7 +163,9 @@ def url_ok(u):
     return u == "https://www.bizinfo.go.kr/sii/siia/selectSIIA200View.do"
 
 
-def test_bizinfo_keeps_pages_before_disconnect():
+def test_bizinfo_keeps_pages_before_disconnect(monkeypatch):
+    monkeypatch.setattr(bizinfo, "WEB_PAGE_SIZE", 2)  # 첫 페이지가 꽉 찬 것으로 보게 함
+
     def fake(url, params):
         if params["cpage"] == 1:
             return BIZINFO_HTML
