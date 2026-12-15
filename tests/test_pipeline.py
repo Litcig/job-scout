@@ -1,0 +1,200 @@
+from datetime import datetime
+
+import pytest
+
+from job_scout import filters, report
+from job_scout.models import Notice
+from job_scout.sources import bizinfo, g2b, kstartup
+from job_scout.util import parse_krw
+
+NOW = datetime(2026, 12, 15, 9, 0)
+
+
+def n(title, source="bizinfo", **kw):
+    return Notice(source=source, title=title, url="http://x", **kw)
+
+
+@pytest.fixture(autouse=True)
+def keys(monkeypatch):
+    monkeypatch.setenv("DATA_GO_KR_API_KEY", "test")
+    monkeypatch.setenv("BIZINFO_API_KEY", "test")
+
+
+# --- 금액 ---
+@pytest.mark.parametrize("raw,expected", [
+    ("50,000,000", 50_000_000), ("5천만원", 50_000_000), ("1억 2천만원", 120_000_000),
+    (120000000, 120_000_000), ("", None), ("0", None), ("미정", None),
+])
+def test_parse_krw(raw, expected):
+    assert parse_krw(raw) == expected
+
+
+# --- 선별 기준 ---
+def reason(notice):
+    return filters.exclusion_reason(notice, NOW)
+
+
+def test_closed_excluded():
+    assert reason(n("AI 바우처 지원사업", deadline=datetime(2026, 12, 1))) == "마감"
+
+
+def test_overseas_excluded():
+    assert reason(n("2027 글로벌 AI 진출 지원사업")) == "해외 사업"
+
+
+def test_region_rules():
+    assert reason(n("[부산] AI 바우처 지원사업")).startswith("수행 불가 지역")
+    assert reason(n("[서울] AI 바우처 지원사업")) is None
+    assert reason(n("[충북] AX 공급기업 모집")) is None
+    assert reason(n("AI 바우처", source="kstartup", region="전국")) is None
+    assert reason(n("AI 바우처", source="kstartup", region="경기")).startswith("수행 불가 지역")
+    assert reason(n("AI 바우처 지원사업")) is None  # 지역 정보 없으면 포함
+
+
+def test_budget_rule():
+    assert reason(n("AI 교육 용역", source="g2b", budget=50_000_000)) == "사업비 5천만 원 이하"
+    assert reason(n("AI 교육 용역", source="g2b", budget=50_000_001)) is None
+    assert reason(n("AI 교육 용역", source="g2b")) is None  # 예산 모르면 포함
+
+
+def test_unrelated_field():
+    assert reason(n("화장품 수출 바우처 지원사업")) == "무관 분야"
+    assert reason(n("제조 AI 특화 공급기업 모집")) is None  # AI와 같이 있으면 애매 → 포함
+
+
+def test_keyword_relevance():
+    assert reason(n("소상공인 임대료 안내")) == "키워드 무관"
+    assert reason(n("MAINTENANCE 용역", source="g2b")) == "키워드 무관"  # 'AI' 부분일치 아님
+    assert reason(n("아무 공고", source="nipa")) is None  # NIPA는 전체
+
+
+def test_classify():
+    assert filters.classify(n("AX 전환 지원 공급기업 모집")) == "AX 분야"
+    assert filters.classify(n("생성형 AI 교육 용역")) == "AI 분야"
+    assert filters.classify(n("중소기업 기술개발 사업")) == "R&D 분야"
+    assert filters.classify(n("창업 패키지 바우처")) == "사업화 분야"
+
+
+def test_select_flags_and_dedup():
+    items = [
+        n("AI 바우처 공급기업 모집", deadline=datetime(2026, 12, 20)),
+        n("AI 바우처 공급기업 모집", source="kstartup", deadline=datetime(2026, 12, 20)),
+        n("AI 교육 운영 용역", source="g2b", budget=100_000_000, deadline=datetime(2027, 2, 1)),
+    ]
+    kept, dropped = filters.select(items, NOW)
+    assert len(kept) == 2 and dropped[0][1] == "중복"
+    assert kept[0].flags == ["기한 짧음"]
+    assert kept[1].flags == ["교육"]
+
+
+# --- 사이트 수집기 (가짜 응답) ---
+def test_g2b_collect():
+    calls = []
+
+    def fake(url, params):
+        calls.append(params["bidNtceNm"])
+        return {"response": {"header": {"resultCode": "00"}, "body": {"totalCount": 1, "items": [{
+            "bidNtceNo": f"R26BK{len(calls)}", "bidNtceOrd": "000", "bidNtceNm": f"{params['bidNtceNm']} 활용 교육 용역",
+            "ntceInsttNm": "조달청", "dminsttNm": "충청북도교육청", "bidClseDt": "2027-01-10 10:00:00",
+            "asignBdgtAmt": "120000000", "bidNtceDtlUrl": "https://www.g2b.go.kr/x",
+        }]}}}
+
+    out = g2b.collect_api(now=NOW, fetch=fake)
+    assert calls == ["AI", "AX"]
+    assert len(out) == 2
+    assert out[0].org == "충청북도교육청 / 조달청"
+    assert out[0].budget == 120_000_000
+    assert out[0].deadline == datetime(2027, 1, 10, 10, 0)
+
+
+def test_g2b_api_error():
+    err = {"OpenAPI_ServiceResponse": {"cmmMsgHeader": {"returnAuthMsg": "등록되지 않은 서비스키"}}}
+    with pytest.raises(RuntimeError, match="등록되지 않은 서비스키"):
+        g2b.collect_api(now=NOW, fetch=lambda u, p: err)
+
+
+def test_g2b_missing_key(monkeypatch):
+    monkeypatch.delenv("DATA_GO_KR_API_KEY")
+    with pytest.raises(RuntimeError, match="DATA_GO_KR_API_KEY"):
+        g2b.collect_api(now=NOW, fetch=lambda u, p: {})
+
+
+def test_bizinfo_collect():
+    data = {"jsonArray": [{
+        "pblancNm": "[서울] 2027년 AI 바우처 지원사업 공급기업 모집", "pblancUrl": "/web/lay1/bbs/S1T122C128/AS/74/view.do?pblancId=PBLN_1",
+        "jrsdInsttNm": "과학기술정보통신부", "excInsttNm": "정보통신산업진흥원",
+        "reqstBeginEndDe": "20261201 ~ 20270115", "bsnsSumryCn": "<p>AI 솔루션 공급기업 &amp; 수요기업 매칭</p>",
+        "trgetNm": "중소기업",
+    }]}
+    [x] = bizinfo.collect_api(fetch=lambda u, p: data)
+    assert x.url.startswith("https://www.bizinfo.go.kr/web/")
+    assert x.org == "과학기술정보통신부 / 정보통신산업진흥원"
+    assert x.deadline == datetime(2027, 1, 15, 23, 59)
+    assert x.summary == "AI 솔루션 공급기업 & 수요기업 매칭"
+
+
+def test_kstartup_collect():
+    data = {"totalCount": 1, "data": [{
+        "biz_pbanc_nm": "AX 실증 패키지 지원사업", "pbanc_ntrp_nm": "창업진흥원", "pbanc_rcpt_bgng_dt": "20261201",
+        "pbanc_rcpt_end_dt": "20270105", "detl_pg_url": "https://www.k-startup.go.kr/x",
+        "supt_regin": "전국", "aply_trgt_ctnt": "창업 7년 이내 기업", "pbanc_ctnt": "AX 실증 지원",
+    }]}
+    [x] = kstartup.collect_api(fetch=lambda u, p: data)
+    assert x.region == "전국" and x.target == "창업 7년 이내 기업"
+    assert x.deadline == datetime(2027, 1, 5, 23, 59)
+
+
+# --- 보고서 ---
+def test_report_format():
+    kept, _ = filters.select([
+        n("AI 교육 운영 용역", source="g2b", budget=100_000_000, deadline=datetime(2027, 2, 1, 10, 0), org="충북교육청"),
+        n("창업 패키지 바우처 공급기업 모집", deadline=datetime(2026, 12, 20)),
+    ], NOW)
+    text = report.build(kept, {"nipa": "수집기 준비 중"}, NOW)
+    lines = text.splitlines()
+    assert lines[0] == "◎ 공고리서치 현황_261215"
+    assert lines[1] == "1. 나라장터 - 1개"
+    assert lines[2] == "2. 기업마당 - 1개"
+    assert lines[3] == "3. K-스타트업 - 없음"
+    assert lines[4] == "4. NIPA - 미수집 (수집기 준비 중)"
+    assert "■ AI 분야 (1건)" in text and "■ 사업화 분야 (1건)" in text
+    assert "AI 교육 운영 용역 [교육]" in text
+    assert "  - 예산: 1억원" in text
+    assert "  - 마감일: 2027-02-01 10:00" in text
+    assert "[기한 짧음]" in text
+    assert text.index("AI 분야") < text.index("사업화 분야")
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("20261201 ~ 20270115", datetime(2027, 1, 15, 23, 59)),
+    ("2026. 12. 07 ~ 2026. 12. 30", datetime(2026, 12, 30, 23, 59)),
+    ("2026-12-10 10:00 ~ 2026-12-24 15:00", datetime(2026, 12, 24, 15, 0)),
+    ("상시 접수", None),
+])
+def test_last_date_in(text, expected):
+    from job_scout.util import last_date_in
+    assert last_date_in(text) == expected
+
+
+@pytest.mark.parametrize("title,expected", [
+    ("2027년 영등포구 AI교육 운영 용역", None),
+    ("VLA 기반 AI 로봇 자율작업 알고리즘 성능검증 연구", None),
+    ("「전문대학 혁신지원사업」전공 교과목 AI 연계 고도화 콘텐츠 개발 용역", None),  # 고도화+콘텐츠 → 교육
+    ("AI 융합인재 양성 교육과정 고도화 개발 용역", None),
+    ("미래교원 역량 강화를 위한 AI 마이크로티칭 랩 구축 사업", "구매·구축 용역"),
+    ("피지컬 AI 실습용 휴머노이드 로봇 구매 및 연계교육", "구매·구축 용역"),
+    ("AI 첨단강의실 인테리어 공사", "구매·구축 용역"),
+    ("[대학혁신] AI-NTree 및 토익캠프 위탁급식 용역", "구매·구축 용역"),
+    ("AI 기반 학사관리시스템 고도화", "구매·구축 용역"),
+    ("AI 전환(AX) 추진을 위한 ISP 수립 용역", "교육·R&D 아님"),
+    ("도시과학빅데이터‧AI연구원 슈퍼컴퓨터 서버실 7차 클러스터 구축", "구매·구축 용역"),  # 기관명 속 '연구'
+    ("AI연구원 홍보 영상 제작 용역", "교육·R&D 아님"),
+])
+def test_g2b_education_rnd_only(title, expected):
+    assert reason(n(title, source="g2b")) == expected
+
+
+def test_g2b_rnd_flag_and_missing_budget_shown():
+    kept, _ = filters.select([n("AI 알고리즘 성능검증 연구 용역", source="g2b", deadline=datetime(2027, 2, 1))], NOW)
+    assert kept[0].flags == ["R&D"]
+    assert "  - 예산: 미표기 (공고문 참조)" in report.build(kept, {}, NOW)

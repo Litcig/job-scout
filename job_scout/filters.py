@@ -1,0 +1,120 @@
+"""선별(제외 판정)과 분야 분류.
+
+원칙: 확실히 해당할 때만 제외하고, 애매하면 포함합니다.
+"""
+from __future__ import annotations
+
+import re
+from datetime import datetime
+
+from . import config
+from .models import Notice
+
+
+def has_keyword(text: str, keywords) -> bool:
+    """영문 키워드(AI, AX 등)는 다른 영문 단어 일부와 겹치지 않을 때만 맞는 것으로 봅니다."""
+    for kw in keywords:
+        if kw.isascii():
+            if re.search(rf"(?<![A-Za-z]){re.escape(kw)}(?![A-Za-z])", text):
+                return True
+        elif kw in text:
+            return True
+    return False
+
+
+def _g2b_text(title: str) -> str:
+    """'AI연구원', '연구소' 같은 기관 이름 속 '연구'가 R&D로 잘못 잡히지 않게 지웁니다."""
+    return re.sub(r"연구(원|소|센터|단지|재단|회)", " ", title)
+
+
+def detect_regions(n: Notice) -> set[str]:
+    """지역 필드나 공고명의 [서울]·(부산) 같은 표기에서 시·도를 찾습니다."""
+    texts = [n.region] if n.region else []
+    texts += re.findall(r"[\[(【<]([^\])】>]{1,20})[\])】>]", n.title)
+    found = set()
+    for t in texts:
+        for region, aliases in config.REGION_ALIASES.items():
+            if any(a in t for a in aliases):
+                found.add(region)
+    return found
+
+
+def exclusion_reason(n: Notice, now: datetime) -> str | None:
+    """제외해야 하면 그 이유를, 포함하면 None을 돌려줍니다."""
+    if n.deadline and n.deadline < now:
+        return "마감"
+    if re.fullmatch(r"(?i)\s*(test|테스트|시험)\s*\d*\s*", n.title):
+        return "시험용 공고"
+    if has_keyword(n.title, config.OVERSEAS_KEYWORDS):
+        return "해외 사업"
+    regions = detect_regions(n)
+    if regions and not regions & config.ALLOWED_REGIONS:
+        return f"수행 불가 지역({', '.join(sorted(regions))})"
+    if n.budget is not None and n.budget <= config.MIN_BUDGET:
+        return "사업비 5천만 원 이하"
+    ai_ax = config.FIELD_RULES[0][1] + config.FIELD_RULES[1][1]
+    if has_keyword(n.title, config.UNRELATED_KEYWORDS) and not has_keyword(n.title, ai_ax):
+        return "무관 분야"
+    if n.source == "g2b" and (
+            has_keyword(n.title, config.G2B_EXCLUDE_KEYWORDS)
+            or (has_keyword(n.title, config.G2B_BUILD_KEYWORDS)
+                and not has_keyword(_g2b_text(n.title), config.G2B_CONTENT_KEYWORDS))):
+        return "구매·구축 용역"
+    if not is_relevant(n):
+        return "교육·R&D 아님" if n.source == "g2b" and has_keyword(n.title, config.G2B_KEYWORDS) else "키워드 무관"
+    return None
+
+
+def is_relevant(n: Notice) -> bool:
+    """사이트별 수집 범위에 맞는지 봅니다."""
+    if n.source == "g2b":
+        # 검색은 부분일치라서, 공고명에 AI/AX가 단어로 들어 있는지 다시 확인하고
+        # 교육 또는 R&D 관련 용역만 남깁니다.
+        text = _g2b_text(n.title)
+        return has_keyword(n.title, config.G2B_KEYWORDS) and (
+            has_keyword(text, config.G2B_FOCUS_KEYWORDS) or has_keyword(text, config.G2B_RND_KEYWORDS))
+    if n.source in ("bizinfo", "kstartup"):
+        text = " ".join([n.title, n.summary, n.extra.get("category", ""), n.extra.get("hashtags", "")])
+        keywords = config.MAIN_KEYWORDS + [k for _, kws in config.FIELD_RULES for k in kws]
+        return has_keyword(text, keywords)
+    return True  # NIPA·SMTECH·IRIS 는 키워드 없이 전체
+
+
+def classify(n: Notice) -> str:
+    text = f"{n.title} {n.extra.get('category', '')}"
+    for name, keywords in config.FIELD_RULES:
+        if has_keyword(text, keywords):
+            return name
+    if n.source in config.RND_SOURCES:
+        return "R&D 분야"
+    return config.DEFAULT_FIELD
+
+
+def _norm_title(t: str) -> str:
+    return re.sub(r"[\s\[\]()「」『』<>\"'·,.\-]", "", t)
+
+
+def select(notices: list[Notice], now: datetime | None = None):
+    """(포함 목록, [(제외 공고, 이유)]) 를 돌려줍니다. 사이트 간 중복 공고는 하나만 남깁니다."""
+    now = now or datetime.now()
+    kept, dropped, seen = [], [], set()
+    for n in notices:
+        reason = exclusion_reason(n, now)
+        if reason:
+            dropped.append((n, reason))
+            continue
+        key = _norm_title(n.title)
+        if key in seen:
+            dropped.append((n, "중복"))
+            continue
+        seen.add(key)
+        n.field_name = classify(n)
+        n.flags = []
+        if n.deadline and (n.deadline - now).days < config.SHORT_DEADLINE_DAYS:
+            n.flags.append("기한 짧음")
+        if n.source == "g2b" and has_keyword(n.title, config.G2B_FOCUS_KEYWORDS):
+            n.flags.append("교육")
+        elif n.source == "g2b" and has_keyword(_g2b_text(n.title), config.G2B_RND_KEYWORDS):
+            n.flags.append("R&D")
+        kept.append(n)
+    return kept, dropped
