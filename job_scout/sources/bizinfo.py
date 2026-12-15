@@ -1,8 +1,6 @@
 """기업마당 지원사업 공고.
 
-- 키 없이(기본): 기업마당 '지원사업 공고' 목록 페이지를 읽습니다.
-  ※ 개발 환경(해외)에서는 기업마당 접속이 막혀 있어 실제 페이지로 시험하지 못했습니다.
-     국내에서 처음 실행할 때 결과를 확인해 주세요.
+- 키 없이(기본): 기업마당 '지원사업 공고' 목록 페이지(진행 중 공고, 한 페이지 15건)를 읽습니다.
 - API: BIZINFO_API_KEY 환경변수(기업마당 API 인증키)가 있으면 API를 씁니다.
 """
 from __future__ import annotations
@@ -55,9 +53,8 @@ def collect_api(count: int = 500, fetch=http_get_json, **_) -> list[Notice]:
 # ---------------------------------------------------------------------------
 # 키 없이: 지원사업 공고 목록 페이지
 # ---------------------------------------------------------------------------
-WEB_LIST_URL = f"{SITE}/web/lay1/bbs/S1T122C128/AS/74/list.do"
-WEB_ROWS = 50
-WEB_MAX_PAGES = 20
+WEB_LIST_URL = f"{SITE}/sii/siia/selectSIIA200View.do"
+WEB_MAX_PAGES = 80  # 한 페이지 15건 고정. 진행 중 공고가 1,000건 남짓이라 넉넉히
 _PERIOD = re.compile(r"\d{4}[-.]\d{2}[-.]\d{2}|상시|예산|소진|마감시")
 
 
@@ -68,7 +65,7 @@ def parse_web(html: str) -> list[Notice]:
     """
     out = []
     for row in re.findall(r"<tr[^>]*>.*?</tr>", html, re.S):
-        link = re.search(r'<a[^>]+href="([^"]*pblancId=[^"]+)"[^>]*>(.*?)</a>', row, re.S)
+        link = re.search(r'<a[^>]+href\s*=\s*"([^"]*pblancId=[^"]+)"[^>]*>(.*?)</a>', row, re.S)
         if not link:
             continue
         cells_raw = re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)
@@ -81,7 +78,8 @@ def parse_web(html: str) -> list[Notice]:
         category = cells[ti - 1] if ti >= 1 and not cells[ti - 1].isdigit() else ""
         href = clean_text(link.group(1))
         if not href.startswith("http"):
-            href = SITE + (href if href.startswith("/") else "/web/lay1/bbs/S1T122C128/AS/74/" + href)
+            href = SITE + (href if href.startswith("/") else "/sii/siia/" + href)
+        pid = re.search(r"pblancId=([\w-]+)", href)
         out.append(Notice(
             source=SOURCE,
             title=clean_text(link.group(2)),
@@ -92,7 +90,7 @@ def parse_web(html: str) -> list[Notice]:
             deadline_text=period or "공고문 참조",
             summary=f"지원분야: {category}" if category else "공고문 참조",
             target="공고문 참조",
-            extra={"category": category},
+            extra={"category": category, "pblanc_id": pid.group(1) if pid else href},
         ))
     return out
 
@@ -101,15 +99,15 @@ def collect_web(fetch=http_text, **_) -> list[Notice]:
     seen: dict[str, Notice] = {}
     for page in range(1, WEB_MAX_PAGES + 1):
         try:
-            html = fetch(WEB_LIST_URL, {"rows": WEB_ROWS, "cpage": page})
+            html = fetch(WEB_LIST_URL, {"schEndAt": "N", "cpage": page})
         except OSError as e:  # 연결 끊김·시간 초과 등
             raise RuntimeError("기업마당 접속 실패. 해외 접속 차단일 수 있으니 국내 PC에서 실행해 주세요") from e
         rows = parse_web(html)
-        new = [n for n in rows if n.url not in seen]
+        new = [n for n in rows if n.extra["pblanc_id"] not in seen]
         if not new:
             break
         for n in new:
-            seen[n.url] = n
+            seen[n.extra["pblanc_id"]] = n
     if not seen:
         raise RuntimeError("기업마당 목록에서 공고를 찾지 못했습니다(사이트 구조 변경 또는 접속 차단 가능)")
     return list(seen.values())

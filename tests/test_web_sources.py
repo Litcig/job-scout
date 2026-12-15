@@ -97,9 +97,25 @@ def test_kstartup_collect_web_stops_when_no_new():
 
 
 BIZINFO_HTML = """<table><tbody>
-<tr><td>1</td><td>기술</td><td class="txt_l"><a href="/web/lay1/bbs/S1T122C128/AS/74/view.do?pblancId=PBLN_000000000113528" title="">[서울] 2027년 AI 바우처 지원사업 공급기업 모집</a></td>
-<td>2026-12-01 ~ 2027-01-15</td><td>과학기술정보통신부</td><td>정보통신산업진흥원</td><td>2026-12-01</td><td>1,234</td></tr>
-<tr><td>2</td><td>창업</td><td class="txt_l"><a href="view.do?pblancId=PBLN_2">상시 창업 패키지 바우처</a></td>
+<tr>
+  <td>1084</td>
+  <td>
+      기술
+  </td>
+  <td class="txt_l">
+    <a href= "/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&schEndAt=N&keyword=&pblancId=PBLN_000000000128408" title="페이지 이동">
+      [서울] 2027년 AI 바우처 지원사업 공급기업 모집
+    </a>
+  </td>
+  <td>
+      2026-12-01 ~ 2027-01-15
+  </td>
+  <td>과학기술정보통신부</td>
+  <td>정보통신산업진흥원</td>
+  <td>2026-12-01</td>
+  <td>1,234</td>
+</tr>
+<tr><td>2</td><td>창업</td><td class="txt_l"><a href="selectSIIA200Detail.do?pblancId=PBLN_2">상시 창업 패키지 바우처</a></td>
 <td>상시 접수</td><td>중소벤처기업부</td><td>창업진흥원</td><td>2026-11-01</td><td>99</td></tr>
 </tbody></table>"""
 
@@ -107,11 +123,12 @@ BIZINFO_HTML = """<table><tbody>
 def test_bizinfo_parse_web():
     a, b = bizinfo.parse_web(BIZINFO_HTML)
     assert a.title == "[서울] 2027년 AI 바우처 지원사업 공급기업 모집"
-    assert a.url == "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C128/AS/74/view.do?pblancId=PBLN_000000000113528"
+    assert a.url.startswith("https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?")
+    assert a.extra["pblanc_id"] == "PBLN_000000000128408"
     assert a.org == "과학기술정보통신부 / 정보통신산업진흥원"
     assert a.deadline == datetime(2027, 1, 15, 23, 59)
     assert a.summary == "지원분야: 기술"
-    assert b.deadline is None and b.url.endswith("/AS/74/view.do?pblancId=PBLN_2")
+    assert b.deadline is None and b.url == "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_2"
 
 
 def test_bizinfo_collect_web_errors_when_nothing_found():
@@ -127,3 +144,20 @@ def test_bizinfo_connection_error_is_friendly():
         raise ConnectionResetError(104, "Connection reset by peer")
     with pytest.raises(RuntimeError, match="국내 PC"):
         bizinfo.collect_web(fetch=boom)
+
+
+def test_bizinfo_collect_web_pages_until_no_new():
+    asked = []
+
+    def fake(url, params):
+        asked.append(params["cpage"])
+        if params["cpage"] == 1:
+            return BIZINFO_HTML
+        return BIZINFO_HTML.replace("PBLN_000000000128408", "PBLN_X").replace("PBLN_2", "PBLN_Y") if params["cpage"] == 2 else BIZINFO_HTML
+    assert len(bizinfo.collect_web(fetch=fake)) == 4
+    assert asked == [1, 2, 3]
+    assert url_ok(bizinfo.WEB_LIST_URL)
+
+
+def url_ok(u):
+    return u == "https://www.bizinfo.go.kr/sii/siia/selectSIIA200View.do"
