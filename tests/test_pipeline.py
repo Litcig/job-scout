@@ -174,3 +174,27 @@ def test_report_format():
 def test_last_date_in(text, expected):
     from job_scout.util import last_date_in
     assert last_date_in(text) == expected
+
+
+@pytest.mark.parametrize("title,expected", [
+    ("2027년 영등포구 AI교육 운영 용역", None),
+    ("VLA 기반 AI 로봇 자율작업 알고리즘 성능검증 연구", None),
+    ("「전문대학 혁신지원사업」전공 교과목 AI 연계 고도화 콘텐츠 개발 용역", None),  # 고도화+콘텐츠 → 교육
+    ("AI 융합인재 양성 교육과정 고도화 개발 용역", None),
+    ("미래교원 역량 강화를 위한 AI 마이크로티칭 랩 구축 사업", "구매·구축 용역"),
+    ("피지컬 AI 실습용 휴머노이드 로봇 구매 및 연계교육", "구매·구축 용역"),
+    ("AI 첨단강의실 인테리어 공사", "구매·구축 용역"),
+    ("[대학혁신] AI-NTree 및 토익캠프 위탁급식 용역", "구매·구축 용역"),
+    ("AI 기반 학사관리시스템 고도화", "구매·구축 용역"),
+    ("AI 전환(AX) 추진을 위한 ISP 수립 용역", "교육·R&D 아님"),
+    ("도시과학빅데이터‧AI연구원 슈퍼컴퓨터 서버실 7차 클러스터 구축", "구매·구축 용역"),  # 기관명 속 '연구'
+    ("AI연구원 홍보 영상 제작 용역", "교육·R&D 아님"),
+])
+def test_g2b_education_rnd_only(title, expected):
+    assert reason(n(title, source="g2b")) == expected
+
+
+def test_g2b_rnd_flag_and_missing_budget_shown():
+    kept, _ = filters.select([n("AI 알고리즘 성능검증 연구 용역", source="g2b", deadline=datetime(2027, 2, 1))], NOW)
+    assert kept[0].flags == ["R&D"]
+    assert "  - 예산: 미표기 (공고문 참조)" in report.build(kept, {}, NOW)

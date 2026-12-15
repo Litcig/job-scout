@@ -48,7 +48,7 @@ def build(kept: list[Notice], status: dict[str, str], now: datetime | None = Non
                 f"{i}) {n.title}{tags}",
                 f"  - 출처: {SITE_NAMES.get(n.source, n.source)}",
                 f"  - 발주부서: {n.org or '공고문 참조'}",
-                f"  - 예산: {format_krw(n.budget) or n.budget_text or '공고문 참조'}",
+                f"  - 예산: {format_krw(n.budget) or '미표기 (공고문 참조)'}",
                 f"  - 마감일: {_deadline(n)}",
                 f"  - 핵심과업: {n.summary or '공고문 참조'}",
                 f"  - 신청대상: {n.target or '공고문 참조'}",

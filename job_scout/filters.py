@@ -22,6 +22,11 @@ def has_keyword(text: str, keywords) -> bool:
     return False
 
 
+def _g2b_text(title: str) -> str:
+    """'AI연구원', '연구소' 같은 기관 이름 속 '연구'가 R&D로 잘못 잡히지 않게 지웁니다."""
+    return re.sub(r"연구(원|소|센터|단지|재단|회)", " ", title)
+
+
 def detect_regions(n: Notice) -> set[str]:
     """지역 필드나 공고명의 [서울]·(부산) 같은 표기에서 시·도를 찾습니다."""
     texts = [n.region] if n.region else []
@@ -50,16 +55,24 @@ def exclusion_reason(n: Notice, now: datetime) -> str | None:
     ai_ax = config.FIELD_RULES[0][1] + config.FIELD_RULES[1][1]
     if has_keyword(n.title, config.UNRELATED_KEYWORDS) and not has_keyword(n.title, ai_ax):
         return "무관 분야"
+    if n.source == "g2b" and (
+            has_keyword(n.title, config.G2B_EXCLUDE_KEYWORDS)
+            or (has_keyword(n.title, config.G2B_BUILD_KEYWORDS)
+                and not has_keyword(_g2b_text(n.title), config.G2B_CONTENT_KEYWORDS))):
+        return "구매·구축 용역"
     if not is_relevant(n):
-        return "키워드 무관"
+        return "교육·R&D 아님" if n.source == "g2b" and has_keyword(n.title, config.G2B_KEYWORDS) else "키워드 무관"
     return None
 
 
 def is_relevant(n: Notice) -> bool:
     """사이트별 수집 범위에 맞는지 봅니다."""
     if n.source == "g2b":
-        # API 검색은 부분일치라서, 공고명에 AI/AX가 단어로 들어 있는지 다시 확인합니다.
-        return has_keyword(n.title, config.G2B_KEYWORDS)
+        # 검색은 부분일치라서, 공고명에 AI/AX가 단어로 들어 있는지 다시 확인하고
+        # 교육 또는 R&D 관련 용역만 남깁니다.
+        text = _g2b_text(n.title)
+        return has_keyword(n.title, config.G2B_KEYWORDS) and (
+            has_keyword(text, config.G2B_FOCUS_KEYWORDS) or has_keyword(text, config.G2B_RND_KEYWORDS))
     if n.source in ("bizinfo", "kstartup"):
         text = " ".join([n.title, n.summary, n.extra.get("category", ""), n.extra.get("hashtags", "")])
         keywords = config.MAIN_KEYWORDS + [k for _, kws in config.FIELD_RULES for k in kws]
@@ -101,5 +114,7 @@ def select(notices: list[Notice], now: datetime | None = None):
             n.flags.append("기한 짧음")
         if n.source == "g2b" and has_keyword(n.title, config.G2B_FOCUS_KEYWORDS):
             n.flags.append("교육")
+        elif n.source == "g2b" and has_keyword(_g2b_text(n.title), config.G2B_RND_KEYWORDS):
+            n.flags.append("R&D")
         kept.append(n)
     return kept, dropped
