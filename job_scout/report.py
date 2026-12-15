@@ -25,16 +25,20 @@ def _deadline(n: Notice) -> str:
     return n.deadline_text or "미정(공고문 참조)"
 
 
-def build(kept: list[Notice], status: dict[str, str], now: datetime | None = None) -> str:
+def _count_line(i: int, key: str, name: str, kept, status, notes) -> str:
+    if status.get(key):
+        return f"{i}. {name} - 미수집 ({status[key]})"
+    count = sum(1 for n in kept if n.source == key)
+    line = f"{i}. {name} - {f'{count}개' if count else '없음'}"
+    return line + (f" ({notes[key]})" if notes and notes.get(key) else "")
+
+
+def build(kept: list[Notice], status: dict[str, str], now: datetime | None = None, notes=None) -> str:
     """status: 사이트 key -> '' (정상 수집) 또는 수집하지 못한 이유."""
     now = now or datetime.now()
     lines = [f"◎ 공고리서치 현황_{now:%y%m%d}"]
     for i, (key, name) in enumerate(config.SITES, 1):
-        count = sum(1 for n in kept if n.source == key)
-        if status.get(key):
-            lines.append(f"{i}. {name} - 미수집 ({status[key]})")
-        else:
-            lines.append(f"{i}. {name} - {f'{count}개' if count else '없음'}")
+        lines.append(_count_line(i, key, name, kept, status, notes))
 
     for field_name in config.FIELD_ORDER:
         group = sorted((n for n in kept if n.field_name == field_name), key=_sort_key)
@@ -59,16 +63,12 @@ def build(kept: list[Notice], status: dict[str, str], now: datetime | None = Non
     return "\n".join(lines) + "\n"
 
 
-def build_markdown(kept: list[Notice], status: dict[str, str], now: datetime | None = None) -> str:
+def build_markdown(kept: list[Notice], status: dict[str, str], now: datetime | None = None, notes=None) -> str:
     """GitHub에서 보기 좋은 보고서(공고 링크를 누를 수 있음)."""
     now = now or datetime.now()
     lines = [f"# ◎ 공고리서치 현황_{now:%y%m%d}", "", f"_마지막 업데이트: {now:%Y-%m-%d %H:%M}_", ""]
     for i, (key, name) in enumerate(config.SITES, 1):
-        count = sum(1 for n in kept if n.source == key)
-        if status.get(key):
-            lines.append(f"{i}. {name} - 미수집 ({status[key]})")
-        else:
-            lines.append(f"{i}. {name} - {f'{count}개' if count else '없음'}")
+        lines.append(_count_line(i, key, name, kept, status, notes))
 
     for field_name in config.FIELD_ORDER:
         group = sorted((n for n in kept if n.field_name == field_name), key=_sort_key)

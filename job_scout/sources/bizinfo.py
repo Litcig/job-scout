@@ -7,13 +7,16 @@ from __future__ import annotations
 
 import os
 import re
+import time
+import urllib.parse
 
 from ..models import Notice
-from ..util import clean_text, http_get_json, http_text, last_date_in
+from ..util import WebSession, clean_text, http_get_json, last_date_in
 
 SOURCE = "bizinfo"
 API_URL = "https://www.bizinfo.go.kr/uss/rss/bizinfoApi.do"
 SITE = "https://www.bizinfo.go.kr"
+LAST_NOTE = ""  # 이번 수집에 대한 참고 사항(예: 일부만 수집)
 
 
 def to_notice(it: dict) -> Notice:
@@ -95,13 +98,35 @@ def parse_web(html: str) -> list[Notice]:
     return out
 
 
-def collect_web(fetch=http_text, **_) -> list[Notice]:
+def _default_fetch():
+    session = WebSession()
+    session.retries = 3
+
+    def fetch(url, params):
+        return session.get(f"{url}?{urllib.parse.urlencode(params)}", timeout=40)
+    return fetch
+
+
+def collect_web(fetch=None, pause: float = 1.0, **_) -> list[Notice]:
+    """진행 중 공고를 최신순으로 페이지마다 읽습니다.
+
+    중간 페이지에서 연결이 끊기면(다시 시도 후에도) 그때까지 받은 공고를 돌려주고,
+    LAST_NOTE 에 '일부만 수집'이라고 남깁니다. 첫 페이지부터 실패하면 오류를 냅니다.
+    """
+    global LAST_NOTE
+    LAST_NOTE = ""
+    fetch = fetch or _default_fetch()
     seen: dict[str, Notice] = {}
     for page in range(1, WEB_MAX_PAGES + 1):
+        if page > 1 and pause:
+            time.sleep(pause)  # 사이트에 부담을 덜 주도록 잠깐 쉼
         try:
             html = fetch(WEB_LIST_URL, {"schEndAt": "N", "cpage": page})
         except OSError as e:  # 연결 끊김·시간 초과 등
-            raise RuntimeError("기업마당 접속 실패. 해외 접속 차단일 수 있으니 국내 PC에서 실행해 주세요") from e
+            if not seen:
+                raise RuntimeError("기업마당 접속 실패. 해외 접속 차단일 수 있으니 국내 PC에서 실행해 주세요") from e
+            LAST_NOTE = f"{page - 1}페이지까지만 수집, 이후 접속 끊김"
+            break
         rows = parse_web(html)
         new = [n for n in rows if n.extra["pblanc_id"] not in seen]
         if not new:
