@@ -1,0 +1,46 @@
+# 공고 자동 수집
+# - 평일 오후 4시 40분(한국 시간)에 자동으로 실행합니다. (GitHub 예약 실행은 몇 분~수십 분 늦을 수 있어, 5시 전에 끝나도록 앞당겨 둠)
+# - Actions 탭 > '공고 자동 수집' > 'Run workflow' 버튼으로 언제든 바로 실행할 수 있습니다.
+# - 결과: reports/README.md (최신 보고서), reports/공고리서치_YYMMDD.txt (날짜별 보고서)
+name: 공고 자동 수집
+
+on:
+  schedule:
+    - cron: "40 7 * * 1-5"  # UTC 기준. 한국 시간 = UTC + 9시간 → 평일 16:40
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TZ: Asia/Seoul  # 마감 판정과 보고서 날짜를 한국 시간으로
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 공고 수집
+        run: python -m job_scout --out reports
+
+      - name: 보고서 저장
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports
+          if git diff --cached --quiet; then
+            echo "바뀐 내용이 없습니다."
+            exit 0
+          fi
+          git commit -m "공고리서치 보고서 업데이트 ($(date '+%Y-%m-%d %H:%M'))"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push

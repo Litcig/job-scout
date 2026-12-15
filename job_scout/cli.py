@@ -51,5 +51,7 @@ def main(argv=None) -> int:
         out.mkdir(parents=True, exist_ok=True)
         path = out / f"공고리서치_{now:%y%m%d}.txt"
         path.write_text(text, encoding="utf-8")
-        print(f"저장: {path}", file=sys.stderr)
+        # GitHub에서 reports 폴더를 열면 바로 보이는 최신 보고서
+        (out / "README.md").write_text(report.build_markdown(kept, status, now), encoding="utf-8")
+        print(f"저장: {path}, {out / 'README.md'}", file=sys.stderr)
     return 0
