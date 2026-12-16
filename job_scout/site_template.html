@@ -26,6 +26,7 @@
   h1 { font-size: 22px; margin: 0; letter-spacing: -0.3px; }
   select { font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px;
     background: var(--card); color: var(--ink); }
+  .guide { margin-left: auto; }
   .meta { color: var(--sub); font-size: 13px; margin: 4px 0 16px; }
   .counts { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 8px; margin-bottom: 18px; }
   .count { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
@@ -77,6 +78,7 @@
   <header>
     <h1>공고리서치</h1>
     <select id="day" aria-label="날짜 선택"></select>
+    <a class="btn guide" href="guide.html">사용 설명서</a>
   </header>
   <div class="meta" id="meta"></div>
   <div class="counts" id="counts"></div>

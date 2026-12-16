@@ -365,4 +365,5 @@ def test_site_page_built_from_daily_data(tmp_path):
     (tmp_path / "data").mkdir()
     (tmp_path / "data" / "2026-12-15.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     html = site.build(tmp_path, tmp_path / "site").read_text(encoding="utf-8")
+    assert (tmp_path / "site" / "guide.html").exists() and "guide.html" in html
     assert "/*DATA*/" not in html and "충북교육청" in html and "<\\/" not in html.split("<script id")[0]
