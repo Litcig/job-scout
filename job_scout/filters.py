@@ -97,6 +97,25 @@ def classify(n: Notice) -> str:
     return config.DEFAULT_FIELD
 
 
+def fit_score(n: Notice) -> tuple[int, list[str]]:
+    """우리 팀 적합도 점수와 그 근거. 공고명·지원분야로만 판단하는 1차 점수입니다."""
+    text = " ".join([n.title, n.extra.get("category", ""), n.extra.get("hashtags", "")])
+    if n.source == "g2b":
+        text = _g2b_text(text)
+    score, reasons = 0, []
+    for points, reason, keywords in config.FIT_RULES + config.FIT_PENALTIES:
+        if has_keyword(text, keywords):
+            score += points
+            reasons.append(f"{reason}({points:+d})")
+    if n.source in config.RND_SOURCES and not any(r.startswith("사업화·R&D") for r in reasons):
+        score += 1
+        reasons.append("R&D(+1)")
+    if n.budget and n.budget >= 100_000_000:
+        score += 1
+        reasons.append("예산 1억 이상(+1)")
+    return score, reasons
+
+
 def _norm_title(t: str) -> str:
     return re.sub(r"[\s\[\]()「」『』<>\"'·,.\-]", "", t)
 
@@ -116,6 +135,7 @@ def select(notices: list[Notice], now: datetime | None = None):
             continue
         seen.add(key)
         n.field_name = classify(n)
+        n.fit, n.fit_reasons = fit_score(n)
         n.flags = []
         if n.deadline and (n.deadline - now).days < config.SHORT_DEADLINE_DAYS:
             n.flags.append("기한 짧음")

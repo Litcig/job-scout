@@ -1,13 +1,19 @@
 # 공고 자동 수집
-# - 평일 오후 4시 40분(한국 시간)에 자동으로 실행합니다. (GitHub 예약 실행은 몇 분~수십 분 늦을 수 있어, 5시 전에 끝나도록 앞당겨 둠)
+# - 평일 오후 5시(한국 시간) 직후에 자동으로 실행합니다. (GitHub 예약 실행은 몇 분~수십 분 늦을 수 있음)
+# - '전 영업일 17시 ~ 오늘 17시'에 새로 올라온 공고만, 우리 팀 적합도가 높은 순서로 보여줍니다.
 # - Actions 탭 > '공고 자동 수집' > 'Run workflow' 버튼으로 언제든 바로 실행할 수 있습니다.
 # - 결과: reports/README.md (최신 보고서), reports/공고리서치_YYMMDD.txt (날짜별 보고서)
 name: 공고 자동 수집
 
 on:
   schedule:
-    - cron: "40 7 * * 1-5"  # UTC 기준. 한국 시간 = UTC + 9시간 → 평일 16:40
+    - cron: "3 8 * * 1-5"  # UTC 기준. 한국 시간 = UTC + 9시간 → 평일 17:03
   workflow_dispatch:
+    inputs:
+      check_url:
+        description: "(점검용) 이 공고 링크의 첨부파일만 받아보기. 비워 두면 평소처럼 수집"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -19,7 +25,7 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     env:
       TZ: Asia/Seoul  # 마감 판정과 보고서 날짜를 한국 시간으로
     steps:
@@ -30,9 +36,39 @@ jobs:
           python-version: "3.12"
 
       - name: 공고 수집
+        if: ${{ !inputs.check_url }}
         run: python -m job_scout --out reports
 
+      # 적합도 높은 새 공고의 공고문·과업지시서를 받아 글자만 뽑아 둡니다(reports/docs/날짜/).
+      # 실패해도 보고서는 그대로 저장합니다.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: 첨부파일 도구 준비
+        continue-on-error: true
+        run: |
+          pip install PyMuPDF olefile
+          npm install --no-save playwright@1
+          npx playwright install --with-deps chromium
+
+      - name: (점검용) 공고 하나의 첨부파일 받아보기
+        if: ${{ inputs.check_url }}
+        env:
+          CHECK_URL: ${{ inputs.check_url }}
+        run: |
+          node tools/download_attachments.js "$CHECK_URL" /tmp/check
+          python tools/extract_text.py /tmp/check
+          for f in /tmp/check/*.txt; do echo "== $f"; head -c 600 "$f"; echo; done
+
+      - name: 첨부파일 받아 글자 뽑기
+        if: ${{ !inputs.check_url }}
+        continue-on-error: true
+        timeout-minutes: 20
+        run: python -m job_scout.attachments reports
+
       - name: 보고서 저장
+        if: ${{ !inputs.check_url }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -19,8 +19,17 @@ class Notice:
     summary: str = ""                # 핵심과업
     target: str = ""                 # 신청대상
     region: str = ""                 # 지역 정보(사이트가 주는 경우)
+    posted: datetime | None = None   # 공고 등록(게시) 일시. 사이트가 날짜만 주면 그날 00:00
+    posted_has_time: bool = False    # posted 에 시각까지 있는지
     extra: dict = field(default_factory=dict)
 
     # 선별 단계에서 채워지는 값
     field_name: str = ""             # 분야
     flags: list[str] = field(default_factory=list)  # '기한 짧음', '교육' 등
+    fit: int = 0                     # 우리 팀 적합도 점수(높을수록 적합)
+    fit_reasons: list[str] = field(default_factory=list)
+
+    @property
+    def key(self) -> str:
+        """이전에 보고한 공고인지 가려낼 때 쓰는 고유값."""
+        return f"{self.source}:{self.url or self.title}"

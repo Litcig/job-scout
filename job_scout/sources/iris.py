@@ -7,7 +7,7 @@ from __future__ import annotations
 import json
 
 from ..models import Notice
-from ..util import clean_text, http_text, parse_date
+from ..util import clean_text, http_text, parse_date, parse_posted
 
 SOURCE = "iris"
 SITE = "https://www.iris.go.kr"
@@ -33,6 +33,7 @@ def to_notice(it: dict, state: str) -> Notice:
             f"공고번호 {it['ancmNo']}" if it.get("ancmNo") else "",
         ] if x) or "공고문 참조",
         target="공고문 참조",
+        posted=parse_posted(it.get("ancmDe"))[0],
         extra={"ancm_id": it.get("ancmId", "")},
     )
 

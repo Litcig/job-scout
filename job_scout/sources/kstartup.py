@@ -9,7 +9,7 @@ import os
 import re
 
 from ..models import Notice
-from ..util import check_data_go_kr_error, clean_text, http_get_json, http_text, parse_date
+from ..util import check_data_go_kr_error, clean_text, http_get_json, http_text, parse_date, parse_posted
 
 SOURCE = "kstartup"
 API_URL = "https://apis.data.go.kr/B552735/kisedKstartupService01/getAnnouncementInformation01"
@@ -90,6 +90,7 @@ def parse_web(html: str) -> list[Notice]:
             deadline_text=f"{begin} ~ {end}".strip(" ~"),
             summary=" / ".join(x for x in [category, plain[0] if plain else ""] if x) or "공고문 참조",
             target="공고문 참조",
+            posted=parse_posted(pick("등록일자"))[0],
             extra={"category": category, "pbanc_sn": sn.group(1)},
         ))
     return out

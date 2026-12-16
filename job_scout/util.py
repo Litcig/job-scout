@@ -176,3 +176,19 @@ def last_date_in(text: str) -> datetime | None:
         return datetime(int(y), int(m), int(d), 23, 59)
     except ValueError:
         return None
+
+
+def parse_posted(value) -> tuple[datetime | None, bool]:
+    """등록일 글을 (일시, 시각 포함 여부)로 바꿉니다. 날짜만 있으면 그날 00:00."""
+    if not value:
+        return None, False
+    m = re.search(r"(\d{4})\s*[-./]\s*(\d{1,2})\s*[-./]\s*(\d{1,2})(?:\s+(\d{1,2}):(\d{2}))?", str(value))
+    if not m:
+        return None, False
+    y, mo, d, hh, mm = m.groups()
+    try:
+        if hh:
+            return datetime(int(y), int(mo), int(d), int(hh), int(mm)), True
+        return datetime(int(y), int(mo), int(d)), False
+    except ValueError:
+        return None, False

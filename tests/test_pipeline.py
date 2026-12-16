@@ -2,7 +2,7 @@ from datetime import datetime
 
 import pytest
 
-from job_scout import filters, report
+from job_scout import config, filters, report
 from job_scout.models import Notice
 from job_scout.sources import bizinfo, g2b, kstartup
 from job_scout.util import parse_krw
@@ -148,7 +148,8 @@ def test_kstartup_collect():
 def test_report_format():
     kept, _ = filters.select([
         n("AI 교육 운영 용역", source="g2b", budget=100_000_000, deadline=datetime(2027, 2, 1, 10, 0), org="충북교육청"),
-        n("창업 패키지 바우처 공급기업 모집", deadline=datetime(2026, 12, 20)),
+        n("AI 바우처 공급기업 모집", deadline=datetime(2026, 12, 20)),
+        n("창업 패키지 지원사업 안내", deadline=datetime(2027, 1, 20)),  # 적합도 낮음
     ], NOW)
     text = report.build(kept, {"nipa": "수집기 준비 중"}, NOW)
     lines = text.splitlines()
@@ -157,12 +158,17 @@ def test_report_format():
     assert lines[2] == "2. 기업마당 - 1개"
     assert lines[3] == "3. K-스타트업 - 없음"
     assert lines[4] == "4. NIPA - 미수집 (수집기 준비 중)"
-    assert "■ AI 분야 (1건)" in text and "■ 사업화 분야 (1건)" in text
-    assert "AI 교육 운영 용역 [교육]" in text
-    assert "  - 예산: 1억원" in text
-    assert "  - 마감일: 2027-02-01 10:00" in text
-    assert "[기한 짧음]" in text
-    assert text.index("AI 분야") < text.index("사업화 분야")
+    assert "◎ 나라장터 공고리서치_261215" in text
+    assert "◎ 지원사업 공고리서치_261215" in text
+    assert "◎ R&D 공고리서치_261215" in text
+    assert "● AI 분야" in text
+    assert "1. AI 교육 운영 용역" in text
+    assert "- 발주부서 : 충북교육청" in text
+    assert "- 예산 : 1억원" in text
+    assert "- 마감일 : 2027-02-01 10:00" in text
+    assert "- 신청대상 : 공고문 확인 필요" in text
+    assert "그 외 새 공고 1건 (적합도 낮음)" in text
+    assert text.index("나라장터 공고리서치") < text.index("지원사업 공고리서치") < text.index("R&D 공고리서치")
 
 
 @pytest.mark.parametrize("text,expected", [
@@ -197,7 +203,7 @@ def test_g2b_education_rnd_only(title, expected):
 def test_g2b_rnd_flag_and_missing_budget_shown():
     kept, _ = filters.select([n("AI 알고리즘 성능검증 연구 용역", source="g2b", deadline=datetime(2027, 2, 1))], NOW)
     assert kept[0].flags == ["R&D"]
-    assert "  - 예산: 미표기 (공고문 참조)" in report.build(kept, {}, NOW)
+    assert "- 예산 : 공고문 확인 필요" in report.build(kept, {}, NOW)
 
 
 def test_markdown_report_has_clickable_links():
@@ -207,8 +213,8 @@ def test_markdown_report_has_clickable_links():
     md = report.build_markdown(kept, {"bizinfo": "접속 실패"}, NOW)
     assert md.startswith("# ◎ 공고리서치 현황_261215")
     assert "2. 기업마당 - 미수집 (접속 실패)" in md
-    assert "### 1) ［서울］ AI 교육 운영 용역 `기한 짧음` `교육`" in md
-    assert "- **공고 링크**: [공고 바로가기](http://x)" in md
+    assert "1. [서울] AI 교육 운영 용역" in md  # 템플릿 상자 안
+    assert "- [［서울］ AI 교육 운영 용역](http://x)" in md  # 누를 수 있는 링크
 
 
 
@@ -223,3 +229,73 @@ def test_markdown_report_has_clickable_links():
 ])
 def test_bizinfo_region_overseas_keywords(title, source, expected):
     assert reason(n(title, source=source)) == expected
+
+
+# ---------------------------------------------------------------------------
+# 새 공고만 보기
+# ---------------------------------------------------------------------------
+from job_scout import window  # noqa: E402
+
+
+@pytest.mark.parametrize("now,start,end", [
+    (datetime(2026, 12, 16, 17, 3), datetime(2026, 12, 15, 17), datetime(2026, 12, 16, 17)),  # 수요일
+    (datetime(2026, 12, 14, 17, 3), datetime(2026, 12, 11, 17), datetime(2026, 12, 14, 17)),  # 월요일 → 금요일부터
+    (datetime(2026, 12, 16, 10, 0), datetime(2026, 12, 15, 17), datetime(2026, 12, 16, 10)),  # 17시 전 수동 실행
+    (datetime(2026, 12, 19, 12, 0), datetime(2026, 12, 18, 17), datetime(2026, 12, 19, 12)),  # 토요일
+])
+def test_window(now, start, end):
+    assert window.window(now) == (start, end)
+
+
+def test_is_new():
+    start, end = datetime(2026, 12, 15, 17), datetime(2026, 12, 16, 17)
+    timed = n("a", source="g2b")
+    timed.posted_has_time = True
+    timed.posted = datetime(2026, 12, 15, 16, 59)
+    assert not window.is_new(timed, start, end, set())
+    timed.posted = datetime(2026, 12, 15, 17, 30)
+    assert window.is_new(timed, start, end, set())
+    timed.posted = datetime(2026, 12, 16, 17, 1)
+    assert not window.is_new(timed, start, end, set())
+
+    dated = n("b")
+    dated.posted = datetime(2026, 12, 15)  # 날짜만: 전 영업일이면 후보
+    assert window.is_new(dated, start, end, set())
+    assert not window.is_new(dated, start, end, {dated.key})  # 어제 이미 보고함
+    dated.posted = datetime(2026, 12, 14)
+    assert not window.is_new(dated, start, end, set())
+
+    unknown = n("c")
+    assert window.is_new(unknown, start, end, set())
+    assert not window.is_new(unknown, start, end, {unknown.key})
+
+
+def test_seen_roundtrip(tmp_path):
+    window.save_seen(tmp_path, {"g2b:x", "nipa:y"})
+    assert window.load_seen(tmp_path) == {"g2b:x", "nipa:y"}
+
+
+@pytest.mark.parametrize("title,source,high", [
+    ("2026년 초중고 AI교육 성과 공유 주간 운영 위탁 용역", "g2b", True),
+    ("2026년 AI 바우처 지원사업 공급기업 모집", "bizinfo", True),
+    ("중소기업 AX 전환 지원사업 수행기관 모집", "kstartup", True),
+    ("2027년 인공지능 핵심기술 개발 과제 공고", "iris", True),
+    ("2026년 소상공인 AI 활용 교육 참가자 모집", "bizinfo", False),
+    ("2026년 예비창업패키지 예비창업자 모집", "kstartup", False),
+    ("2026년 수출바우처 설명회", "bizinfo", False),
+    ("2027년 소재부품 기술개발사업 공고", "smtech", False),
+])
+def test_fit_score(title, source, high):
+    score, reasons = filters.fit_score(n(title, source=source))
+    assert (score >= config.FIT_THRESHOLD) == high, (score, reasons)
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("2026/12/15 16:00", (datetime(2026, 12, 15, 16, 0), True)),
+    ("2026-12-14", (datetime(2026, 12, 14), False)),
+    ("2026.12.10", (datetime(2026, 12, 10), False)),
+    ("", (None, False)),
+])
+def test_parse_posted(text, expected):
+    from job_scout.util import parse_posted
+    assert parse_posted(text) == expected

@@ -14,7 +14,7 @@ from datetime import datetime, timedelta
 
 from .. import config
 from ..models import Notice
-from ..util import WebSession, check_data_go_kr_error, clean_text, http_get_json, parse_date, parse_krw
+from ..util import WebSession, check_data_go_kr_error, clean_text, http_get_json, parse_date, parse_krw, parse_posted
 
 SOURCE = "g2b"
 DEFAULT_BASE = "https://apis.data.go.kr/1230000/ad/BidPublicInfoService"
@@ -128,11 +128,14 @@ def web_to_notice(it: dict) -> Notice:
     posted = html.unescape(it.get("pbancPstgDt") or "")
     # 예: "2026/12/15 16:00<br/>(2026/12/23 10:00)" → 괄호 안이 입찰마감일시, "(-)"면 없음
     m = re.search(r"\((\d{4}/\d{2}/\d{2} \d{2}:\d{2})\)", posted)
-    no, ord_ = it.get("untyBidPbancNo", ""), it.get("untyBidPbancOrd", "000")
+    # 공고 화면 주소에는 입찰공고번호(bidPbancUntyNo, 예: R26BK...)를 씁니다. untyBidPbancNo(R26BM...)는 열리지 않습니다.
+    no = it.get("bidPbancUntyNo") or it.get("untyBidPbancNo", "")
+    ord_ = it.get("bidPbancUntyOrd") or it.get("untyBidPbancOrd", "000")
     url = it.get("linkInstPbancLnkUrl") or f"{SITE}/link/PNPE027_01/single/?bidPbancNo={no}&bidPbancOrd={ord_}"
     names = [clean_text(it.get("dmstNm")), clean_text(it.get("oderInstUntyGrpNm"))]
     kind = clean_text(it.get("prcmBsneSeCdNm"))
     method = clean_text(it.get("scsbdMthdNm"))
+    posted_at, has_time = parse_posted(posted.split("<br")[0])
     return Notice(
         source=SOURCE,
         title=clean_text(it.get("bidPbancNm")),
@@ -141,9 +144,11 @@ def web_to_notice(it: dict) -> Notice:
         budget=parse_krw(it.get("alotBgtAmt")) or parse_krw(it.get("prspPrce")),
         budget_text="공고문 참조",
         deadline=parse_date(m.group(1)) if m else None,
-        deadline_text=m.group(1) if m else "공고문 참조",
+        deadline_text=m.group(1) if m else "공고문 확인 필요",
         summary=" / ".join(x for x in [kind, method] if x) or "공고문 참조",
         target="입찰참가자격 공고문 참조",
+        posted=posted_at,
+        posted_has_time=has_time,
         extra={"bid_no": f"{no}-{ord_}", "kind": kind},
     )
 
