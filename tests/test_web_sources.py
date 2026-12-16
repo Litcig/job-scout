@@ -134,7 +134,7 @@ def test_bizinfo_parse_web():
 def test_bizinfo_collect_web_errors_when_nothing_found():
     import pytest
     with pytest.raises(RuntimeError, match="찾지 못했습니다"):
-        bizinfo.collect_web(fetch=lambda u, p: "<html></html>")
+        bizinfo.collect_web(fetch=lambda u, p: "<html></html>", pause=0)
 
 
 def test_bizinfo_connection_error_is_friendly():
@@ -143,7 +143,7 @@ def test_bizinfo_connection_error_is_friendly():
     def boom(url, params):
         raise ConnectionResetError(104, "Connection reset by peer")
     with pytest.raises(RuntimeError, match="국내 PC"):
-        bizinfo.collect_web(fetch=boom)
+        bizinfo.collect_web(fetch=boom, pause=0)
 
 
 def test_bizinfo_collect_web_pages_until_no_new():
@@ -154,10 +154,28 @@ def test_bizinfo_collect_web_pages_until_no_new():
         if params["cpage"] == 1:
             return BIZINFO_HTML
         return BIZINFO_HTML.replace("PBLN_000000000128408", "PBLN_X").replace("PBLN_2", "PBLN_Y") if params["cpage"] == 2 else BIZINFO_HTML
-    assert len(bizinfo.collect_web(fetch=fake)) == 4
-    assert asked == [1, 2, 3]
+    assert len(bizinfo.collect_web(fetch=fake, pause=0)) == 2
+    assert asked == [1]  # 15건이 안 되는 페이지 = 마지막 페이지라 바로 멈춤
     assert url_ok(bizinfo.WEB_LIST_URL)
 
 
 def url_ok(u):
     return u == "https://www.bizinfo.go.kr/sii/siia/selectSIIA200View.do"
+
+
+def test_bizinfo_keeps_pages_before_disconnect(monkeypatch):
+    monkeypatch.setattr(bizinfo, "WEB_PAGE_SIZE", 2)  # 첫 페이지가 꽉 찬 것으로 보게 함
+
+    def fake(url, params):
+        if params["cpage"] == 1:
+            return BIZINFO_HTML
+        raise ConnectionResetError(104, "reset")
+    out = bizinfo.collect_web(fetch=fake, pause=0)
+    assert len(out) == 2
+    assert bizinfo.LAST_NOTE == "1페이지까지만 수집, 이후 접속 끊김"
+
+
+def test_report_shows_note():
+    from job_scout import report
+    text = report.build([], {}, NOW, {"bizinfo": "1페이지까지만 수집, 이후 접속 끊김"})
+    assert "2. 기업마당 - 없음 (1페이지까지만 수집, 이후 접속 끊김)" in text
