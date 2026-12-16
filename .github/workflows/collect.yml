@@ -9,6 +9,11 @@ on:
   schedule:
     - cron: "3 8 * * 1-5"  # UTC 기준. 한국 시간 = UTC + 9시간 → 평일 17:03
   workflow_dispatch:
+    inputs:
+      check_url:
+        description: "(점검용) 이 공고 링크의 첨부파일만 받아보기. 비워 두면 평소처럼 수집"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -31,6 +36,7 @@ jobs:
           python-version: "3.12"
 
       - name: 공고 수집
+        if: ${{ !inputs.check_url }}
         run: python -m job_scout --out reports
 
       # 적합도 높은 새 공고의 공고문·과업지시서를 받아 글자만 뽑아 둡니다(reports/docs/날짜/).
@@ -46,12 +52,23 @@ jobs:
           npm install --no-save playwright@1
           npx playwright install --with-deps chromium
 
+      - name: (점검용) 공고 하나의 첨부파일 받아보기
+        if: ${{ inputs.check_url }}
+        env:
+          CHECK_URL: ${{ inputs.check_url }}
+        run: |
+          node tools/download_attachments.js "$CHECK_URL" /tmp/check
+          python tools/extract_text.py /tmp/check
+          for f in /tmp/check/*.txt; do echo "== $f"; head -c 600 "$f"; echo; done
+
       - name: 첨부파일 받아 글자 뽑기
+        if: ${{ !inputs.check_url }}
         continue-on-error: true
         timeout-minutes: 20
         run: python -m job_scout.attachments reports
 
       - name: 보고서 저장
+        if: ${{ !inputs.check_url }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
