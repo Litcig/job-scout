@@ -107,7 +107,7 @@ def fit_score(n: Notice) -> tuple[int, list[str]]:
     if n.source == "g2b":
         text = _g2b_text(text)
     score, reasons = 0, []
-    rules = config.FIT_RULES + ([] if n.source == "g2b" else config.FIT_PENALTIES)
+    rules = config.FIT_RULES + (config.G2B_FIT_RULES if n.source == "g2b" else config.FIT_PENALTIES)
     for points, reason, keywords in rules:
         if has_keyword(text, keywords):
             score += points
@@ -115,6 +115,12 @@ def fit_score(n: Notice) -> tuple[int, list[str]]:
     if n.source == "g2b" and "AI·AX(+3)" not in reasons and has_g2b_ai(text):
         score += 3
         reasons.insert(0, "AI·AX(+3)")
+    if n.source == "g2b" and has_keyword(text, config.G2B_PLATFORM_WORDS) and has_keyword(text, config.G2B_DEV_WORDS):
+        score += 2
+        reasons.append("플랫폼 개발(+2)")
+    if n.source == "g2b" and has_keyword(text, config.G2B_DOMAIN_PENALTY):
+        score -= 3
+        reasons.append("전문 분야(반도체·국방 등)(-3)")
     if n.source in config.RND_SOURCES and not any(r.startswith("사업화·R&D") for r in reasons):
         score += 1
         reasons.append("R&D(+1)")

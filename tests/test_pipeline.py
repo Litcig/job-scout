@@ -367,3 +367,28 @@ def test_site_page_built_from_daily_data(tmp_path):
     html = site.build(tmp_path, tmp_path / "site").read_text(encoding="utf-8")
     assert (tmp_path / "site" / "guide.html").exists() and "guide.html" in html
     assert "/*DATA*/" not in html and "충북교육청" in html and "<\\/" not in html.split("<script id")[0]
+
+
+@pytest.mark.parametrize("title,included", [
+    # 나라장터 용역 판단 골든셋(팀 판단)에서 뽑은 예
+    ("AI 스마트 민원 챗봇 구축 용역", True),
+    ("온라인 AX 수준진단 솔루션 개발 용역", True),
+    ("빅데이터혁신융합대학사업_2026년 동계 AI 해커톤 프로그램 운영 용역", True),
+    ("(국고-ANCHOR사업) 2026학년도 DSC 공유대학 ‘AI기반 지역문제 해결 캡스톤 경진대회’프로그램 외", True),
+    ("2026년 수원시 중소기업 AX 지원 사업", True),
+    ("지능형 AX 고도화 사업 개인정보 영향평가 용역", False),
+    ("AI 기반 교통관리시스템 구축 사업관리 용역", False),
+    ("[청년] 청년도약 인재양성 부트캠프 제조AI 반도체·모빌리티 중급, 고급 교육 운영 용역 업체 선정", False),
+    ("(2단계) AI, 빅데이터 기반 기뢰전작전지원체계 구축사업", False),
+    ("AI 교육 플랫폼 보상체계 및 게이미피케이션 기획·디자인", False),
+])
+def test_g2b_golden_set_examples(title, included):
+    x = n(title, source="g2b", budget=100_000_000)
+    kept, _ = filters.select([x], NOW)
+    assert (bool(kept) and kept[0].fit >= config.FIT_THRESHOLD) == included
+
+
+def test_g2b_platform_development_bonus():
+    x = n("AI 학습 플랫폼 개발 용역", source="g2b")
+    filters.select([x], NOW)
+    assert "플랫폼 개발(+2)" in x.fit_reasons
