@@ -416,3 +416,17 @@ def test_g2b_bid_limits_go_to_special_notes():
     text = report.build(kept, {}, NOW)
     assert "※ 투찰제한(지역) : 서울특별시 (본사 소재지 기준)" in text
     assert "※ 투찰제한(업종) : [ 정보통신공사업(0036)과" in text
+
+
+def test_failed_site_keeps_earlier_result_same_day():
+    from job_scout.cli import keep_previous
+    a = n("AI 교육 운영 용역", source="g2b", budget=100_000_000, deadline=datetime(2027, 1, 20))
+    kept, _ = filters.select([a], NOW)
+    before = report.to_site_data(kept, {}, NOW)
+    before["updated"] = "2026-12-15 14:22"
+    after = report.to_site_data([], {"g2b": "timed out"}, NOW)
+    merged = keep_previous(after, before, {"g2b"})
+    assert [i["title"] for i in merged["groups"][0]["items"]] == ["AI 교육 운영 용역"]
+    g2b_count = merged["counts"][0]
+    assert g2b_count["count"] == 1 and g2b_count["kept"] and "14:22 수집 결과 표시" in g2b_count["note"]
+    assert keep_previous(after, None, {"g2b"})["groups"][0]["items"] == []
