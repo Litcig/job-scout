@@ -1,9 +1,9 @@
 {
  "date": "2026-12-16",
- "updated": "2026-12-16 14:22",
+ "updated": "2026-12-16 14:36",
  "window": [
   "12/15(화) 17:00",
-  "12/16(수) 14:22"
+  "12/16(수) 14:36"
  ],
  "counts": [
   {
@@ -284,8 +284,25 @@
   {
    "site": "기업마당",
    "source": "bizinfo",
+   "title": "2026년 스타트업 법률 및 규제애로 해소 유공 포상 후보자 모집 공고",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128420",
+   "org": "중소벤처기업부 / 창업진흥원",
+   "budget": "",
+   "deadline": "2026-12-31",
+   "deadline_iso": "2026-12-31T23:59:00",
+   "posted": "2026-12-16T00:00:00",
+   "posted_has_time": false,
+   "field": "사업화 분야",
+   "fit": 0,
+   "fit_reasons": [],
+   "flags": [],
+   "special": ""
+  },
+  {
+   "site": "기업마당",
+   "source": "bizinfo",
    "title": "2027년 대한민국 중소기업인대회 유공자 포상 연장 공고",
-   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128392",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=3&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128392",
    "org": "중소벤처기업부 / 직접수행",
    "budget": "",
    "deadline": "2026-12-31",
@@ -301,8 +318,25 @@
   {
    "site": "기업마당",
    "source": "bizinfo",
+   "title": "2027년 1분기(56차) 사업재편지원사업 참여기업 모집 공고",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128411",
+   "org": "산업통상부 / 한국경영혁신중소기업협회",
+   "budget": "",
+   "deadline": "2027-01-14",
+   "deadline_iso": "2027-01-14T23:59:00",
+   "posted": "2026-12-16T00:00:00",
+   "posted_has_time": false,
+   "field": "사업화 분야",
+   "fit": 0,
+   "fit_reasons": [],
+   "flags": [],
+   "special": ""
+  },
+  {
+   "site": "기업마당",
+   "source": "bizinfo",
    "title": "2027년 1차 국가신약개발사업 신규지원 대상과제 통합 공고",
-   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128404",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128404",
    "org": "보건복지부 / 국가신약개발사업단",
    "budget": "",
    "deadline": "2027-01-14",
@@ -319,7 +353,7 @@
    "site": "기업마당",
    "source": "bizinfo",
    "title": "소상공인 경영안정 바우처 지원사업 시행 수정 공고",
-   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128398",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=3&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128398",
    "org": "중소벤처기업부 / 소상공인시장진흥공단",
    "budget": "",
    "deadline": "예산 소진시까지",
