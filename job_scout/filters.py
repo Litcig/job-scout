@@ -63,7 +63,7 @@ def exclusion_reason(n: Notice, now: datetime) -> str | None:
     if regions and not regions & config.ALLOWED_REGIONS:
         return f"수행 불가 지역({', '.join(sorted(regions))})"
     if n.budget is not None and n.budget <= config.MIN_BUDGET:
-        return "사업비 5천만 원 이하"
+        return BUDGET_REASON
     ai_ax = config.FIELD_RULES[0][1] + config.FIELD_RULES[1][1]
     if has_keyword(n.title, config.UNRELATED_KEYWORDS) and not has_keyword(n.title, ai_ax):
         return "무관 분야"
@@ -152,3 +152,24 @@ def select(notices: list[Notice], now: datetime | None = None):
             n.flags.append("R&D")
         kept.append(n)
     return kept, dropped
+
+
+BUDGET_REASON = "사업비 5천만 원 이하"
+
+
+def budget_watch(dropped) -> list[Notice]:
+    """예산 기준(5천만 원 이하)으로만 빠진 공고 중 적합도가 높은 것. 보고서 '참고' 칸에 보여줍니다."""
+    out, seen = [], set()
+    for n, reason in dropped:
+        if reason != BUDGET_REASON or _norm_title(n.title) in seen:
+            continue
+        if n.source == "g2b" and (has_keyword(n.title, config.G2B_EXCLUDE_KEYWORDS) or not is_relevant(n)):
+            continue  # 예산이 아니어도 빠졌을 공고
+        if n.source in ("bizinfo", "kstartup") and not is_relevant(n):
+            continue
+        n.field_name = classify(n)
+        n.fit, n.fit_reasons = fit_score(n)
+        if n.fit >= config.FIT_THRESHOLD:
+            seen.add(_norm_title(n.title))
+            out.append(n)
+    return out

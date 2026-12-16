@@ -308,3 +308,20 @@ def test_fit_score(title, source, high):
 def test_parse_posted(text, expected):
     from job_scout.util import parse_posted
     assert parse_posted(text) == expected
+
+
+def test_budget_watch_lists_high_fit_small_budget():
+    kept, dropped = filters.select([
+        n("[글로컬][AI기본교육] 2026 동계방학 AI 교수학습 설계 집중캠프 운영 업체 선정", source="g2b",
+          budget=30_000_000, deadline=datetime(2026, 12, 29, 14), org="건국대학교"),
+        n("2026 사무용품 구매", source="g2b", budget=10_000_000),          # 예산 아니어도 빠질 공고
+        n("동네 축제 지원사업 안내", budget=10_000_000),                  # 적합도 낮음
+    ], NOW)
+    assert kept == []
+    watch = filters.budget_watch(dropped)
+    assert [w.title[:12] for w in watch] == ["[글로컬][AI기본교육"]
+    text = report.build(kept, {}, NOW, watch=watch)
+    assert "참고: 예산 5천만 원 이하라 제외했지만 적합도 높은 공고 1건" in text
+    assert "예산 3,000만원" in text
+    md = report.build_markdown(kept, {}, NOW, watch=watch)
+    assert "## 참고: 예산 5천만 원 이하 (1건)" in md

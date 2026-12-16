@@ -95,14 +95,22 @@ def _header(kept, status, now, notes, span):
     return lines
 
 
+def _watch_line(n: Notice) -> str:
+    return (f"[{SITE_NAMES.get(n.source)}] {n.title} / {n.org or '발주처 확인 필요'} / "
+            f"예산 {format_krw(n.budget)} / 마감 {_deadline(n)}")
+
+
 def build(kept: list[Notice], status: dict[str, str], now: datetime | None = None, notes=None,
-          span: tuple[datetime, datetime] | None = None) -> str:
+          span: tuple[datetime, datetime] | None = None, watch: list[Notice] | None = None) -> str:
     """메신저에 그대로 붙여넣을 수 있는 글."""
     now = now or datetime.now()
     high, low = _split(kept)
     lines = _header(kept, status, now, notes, span)
     for title, sites, *opts in GROUPS:
         lines += ["", "", template_block(title, sites, *opts, [n for n in high if n.source in sites], now)]
+    if watch:
+        lines += ["", "", f"--- 참고: 예산 5천만 원 이하라 제외했지만 적합도 높은 공고 {len(watch)}건 (직접 확인) ---"]
+        lines += [f"- {_watch_line(n)} {n.url}" for n in sorted(watch, key=_sort_key)]
     if low:
         lines += ["", "", f"--- 그 외 새 공고 {len(low)}건 (적합도 낮음) ---"]
         lines += [f"- [{SITE_NAMES.get(n.source)}] {n.title} (점수 {n.fit}) {n.url}" for n in low]
@@ -110,7 +118,7 @@ def build(kept: list[Notice], status: dict[str, str], now: datetime | None = Non
 
 
 def build_markdown(kept: list[Notice], status: dict[str, str], now: datetime | None = None, notes=None,
-                   span: tuple[datetime, datetime] | None = None) -> str:
+                   span: tuple[datetime, datetime] | None = None, watch: list[Notice] | None = None) -> str:
     """GitHub에서 보는 보고서. 템플릿 글은 복사하기 쉽게 상자 안에 넣고, 링크는 따로 누를 수 있게 둡니다."""
     now = now or datetime.now()
     high, low = _split(kept)
@@ -124,6 +132,12 @@ def build_markdown(kept: list[Notice], status: dict[str, str], now: datetime | N
         if items:
             lines.append("")
             lines += [f"- [{n.title.replace('[', '［').replace(']', '］')}]({n.url})" for n in sorted(items, key=_sort_key)]
+    if watch:
+        lines += ["", "---", "", f"## 참고: 예산 5천만 원 이하 ({len(watch)}건)", "",
+                  "_예산 기준으로 제외했지만 적합도가 높은 공고입니다. 노션 자동 정리에는 넣지 않으니 직접 확인해 주세요._", ""]
+        lines += [f"- [{n.title.replace('[', '［').replace(']', '］')}]({n.url}) · {SITE_NAMES.get(n.source)} · "
+                  f"{n.org or '발주처 확인 필요'} · 예산 {format_krw(n.budget)} · 마감 {_deadline(n)}"
+                  for n in sorted(watch, key=_sort_key)]
     if low:
         lines += ["", "---", "", "<details>", f"<summary>그 외 새 공고 {len(low)}건 (적합도 낮음, 눌러서 펼치기)</summary>", ""]
         lines += [f"- {SITE_NAMES.get(n.source)} · 점수 {n.fit} · [{n.title.replace('[', '［').replace(']', '］')}]({n.url})"

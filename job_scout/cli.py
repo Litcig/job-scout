@@ -62,7 +62,8 @@ def main(argv=None) -> int:
             window.save_seen(out, seen | {n.key for n in collected})
         collected = fresh
     kept, dropped = filters.select(collected, now)
-    text = report.build(kept, status, now, notes, span)
+    watch = filters.budget_watch(dropped)
+    text = report.build(kept, status, now, notes, span, watch)
     if args.show_excluded and dropped:
         text += "\n--- 제외된 공고 ---\n" + "\n".join(f"- [{r}] {n.title}" for n, r in dropped) + "\n"
     print(text)
@@ -71,7 +72,7 @@ def main(argv=None) -> int:
         path = out / f"공고리서치_{now:%y%m%d}.txt"
         path.write_text(text, encoding="utf-8")
         # GitHub에서 reports 폴더를 열면 바로 보이는 최신 보고서
-        (out / "README.md").write_text(report.build_markdown(kept, status, now, notes, span), encoding="utf-8")
+        (out / "README.md").write_text(report.build_markdown(kept, status, now, notes, span, watch), encoding="utf-8")
         # 자동 정리(클로드)가 읽는 '적합도 높은 새 공고' 목록
         (out / "latest.json").write_text(json.dumps(
             {"date": f"{now:%Y-%m-%d}", "window": [d.isoformat() for d in span] if span else None,
