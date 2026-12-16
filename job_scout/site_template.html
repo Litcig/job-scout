@@ -42,7 +42,10 @@
   .bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
   .bar p { margin: 0; color: var(--sub); font-size: 13px; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+  .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 6px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .posted { flex: none; text-align: right; font-size: 12px; line-height: 1.4; color: var(--sub); }
+  .posted b { display: block; font-size: 13px; color: var(--ink); font-weight: 600; }
   .tag { font-size: 12px; padding: 2px 8px; border-radius: 6px; background: var(--muted-soft); color: var(--sub); }
   .tag.site { background: var(--accent-soft); color: var(--accent); }
   .tag.hot { background: var(--warn-soft); color: var(--warn); font-weight: 600; }
@@ -102,6 +105,17 @@ function dday(n) {
   return diff <= 0 ? "D-day" : "D-" + diff;
 }
 
+const WD = "일월화수목금토";
+function posted(n) {
+  const box = el("div", "posted");
+  if (!n.posted) { box.append(el("b", null, "등록일 미표기")); return box; }
+  const d = new Date(n.posted);
+  const p2 = (x) => String(x).padStart(2, "0");
+  box.append(el("b", null, d.getFullYear() + "." + p2(d.getMonth() + 1) + "." + p2(d.getDate()) + "(" + WD[d.getDay()] + ")"));
+  box.append(el("span", null, n.posted_has_time ? p2(d.getHours()) + ":" + p2(d.getMinutes()) + " 등록" : "시간 미표기"));
+  return box;
+}
+
 function card(n, opt = {}) {
   const c = el("div", "card");
   const tags = el("div", "tags");
@@ -111,7 +125,8 @@ function card(n, opt = {}) {
   if (n.flags && n.flags.includes("기한 짧음")) tags.append(el("span", "tag hot", "기한 짧음 " + (dd || "")));
   else if (dd) tags.append(el("span", "tag", dd));
   if (!opt.watch) tags.append(el("span", "tag fit", "적합도 " + n.fit + "점"));
-  c.append(tags, el("p", "title", n.title));
+  const head = el("div", "head"); head.append(tags, posted(n));
+  c.append(head, el("p", "title", n.title));
   const dl = el("dl");
   for (const [k, v] of [["발주처", n.org || "공고문 확인 필요"], ["예산", n.budget || "공고문 확인 필요"], ["마감일", n.deadline]]) {
     dl.append(el("dt", null, k), el("dd", null, v));
@@ -156,7 +171,8 @@ function low() {
   const ul = el("ul", "low card");
   day.low.forEach((n) => {
     const li = el("li"), a = el("a", null, n.title); a.href = n.url; a.target = "_blank"; a.rel = "noopener";
-    li.append(a, el("small", null, "  " + n.site + " · " + n.fit + "점")); ul.append(li);
+    const p = posted(n), when = [...p.childNodes].map((x) => x.textContent).join(" ");
+    li.append(a, el("small", null, "  " + n.site + " · " + n.fit + "점 · " + when)); ul.append(li);
   });
   m.append(ul);
 }

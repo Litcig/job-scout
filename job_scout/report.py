@@ -179,7 +179,8 @@ def _item(n: Notice, now: datetime, group=None) -> dict:
         "site": SITE_NAMES.get(n.source), "source": n.source, "title": n.title, "url": n.url,
         "org": n.org, "budget": format_krw(n.budget), "deadline": _deadline(n),
         "deadline_iso": n.deadline.isoformat() if n.deadline else None,
-        "posted": n.posted.isoformat() if n.posted else None, "field": n.field_name,
+        "posted": n.posted.isoformat() if n.posted else None, "posted_has_time": n.posted_has_time,
+        "field": n.field_name,
         "fit": n.fit, "fit_reasons": [r.split("(")[0] for r in n.fit_reasons], "flags": n.flags,
         "special": _special(n, now),
     }
