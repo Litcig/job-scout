@@ -1,0 +1,326 @@
+{
+ "date": "2026-12-16",
+ "updated": "2026-12-16 14:01",
+ "window": [
+  "12/15(화) 17:00",
+  "12/16(수) 14:01"
+ ],
+ "counts": [
+  {
+   "site": "나라장터",
+   "count": 4,
+   "status": "",
+   "note": ""
+  },
+  {
+   "site": "기업마당",
+   "count": 0,
+   "status": "",
+   "note": ""
+  },
+  {
+   "site": "K-스타트업",
+   "count": 0,
+   "status": "",
+   "note": ""
+  },
+  {
+   "site": "NIPA",
+   "count": 0,
+   "status": "",
+   "note": ""
+  },
+  {
+   "site": "SMTECH",
+   "count": 0,
+   "status": "",
+   "note": ""
+  },
+  {
+   "site": "IRIS",
+   "count": 0,
+   "status": "",
+   "note": ""
+  }
+ ],
+ "groups": [
+  {
+   "title": "나라장터",
+   "items": [
+    {
+     "site": "나라장터",
+     "source": "g2b",
+     "title": "제3기 AX 교육",
+     "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01907531&bidPbancOrd=000",
+     "org": "분당서울대학교병원",
+     "budget": "1억 6,600만원",
+     "deadline": "공고문 확인 필요",
+     "deadline_iso": null,
+     "posted": "2026-12-16T09:08:00",
+     "field": "AX 분야",
+     "fit": 6,
+     "fit_reasons": [
+      "AI·AX",
+      "교육 운영",
+      "예산 1억 이상"
+     ],
+     "flags": [
+      "교육"
+     ],
+     "special": "",
+     "group": "나라장터",
+     "template": "◎ 나라장터 공고리서치_261216\n\n● AX 분야\n\n1. 제3기 AX 교육\n- 발주부서 : 분당서울대학교병원\n- 예산 : 1억 6,600만원\n- 마감일 : 공고문 확인 필요\n- 핵심과업 : 일반용역 / 협상에의한계약"
+    },
+    {
+     "site": "나라장터",
+     "source": "g2b",
+     "title": "지능형 AX 고도화 사업",
+     "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01907899&bidPbancOrd=000",
+     "org": "국민건강보험공단 / 조달청",
+     "budget": "107억 5,188만원",
+     "deadline": "2026-12-29 10:00",
+     "deadline_iso": "2026-12-29T10:00:00",
+     "posted": "2026-12-16T10:39:00",
+     "field": "AX 분야",
+     "fit": 5,
+     "fit_reasons": [
+      "AI·AX",
+      "사업화·R&D·솔루션",
+      "예산 1억 이상"
+     ],
+     "flags": [
+      "기한 짧음"
+     ],
+     "special": "기한 짧음 (마감까지 13일)",
+     "group": "나라장터",
+     "template": "◎ 나라장터 공고리서치_261216\n\n● AX 분야\n\n1. 지능형 AX 고도화 사업\n- 발주부서 : 국민건강보험공단 / 조달청\n- 예산 : 107억 5,188만원\n- 마감일 : 2026-12-29 10:00\n- 핵심과업 : 일반용역 / 협상에의한계약\n\n※ 기한 짧음 (마감까지 13일)"
+    },
+    {
+     "site": "나라장터",
+     "source": "g2b",
+     "title": "AI 기반 식품정보시스템 통합 구축(1차)",
+     "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01906046&bidPbancOrd=000",
+     "org": "식품의약품안전처 / 조달청",
+     "budget": "87억 8,554만원",
+     "deadline": "2027-01-26 10:00",
+     "deadline_iso": "2027-01-26T10:00:00",
+     "posted": "2026-12-15T17:21:00",
+     "field": "AI 분야",
+     "fit": 5,
+     "fit_reasons": [
+      "AI·AX",
+      "사업화·R&D·솔루션",
+      "예산 1억 이상"
+     ],
+     "flags": [],
+     "special": "",
+     "group": "나라장터",
+     "template": "◎ 나라장터 공고리서치_261216\n\n● AI 분야\n\n1. AI 기반 식품정보시스템 통합 구축(1차)\n- 발주부서 : 식품의약품안전처 / 조달청\n- 예산 : 87억 8,554만원\n- 마감일 : 2027-01-26 10:00\n- 핵심과업 : 일반용역 / 협상에의한계약"
+    },
+    {
+     "site": "나라장터",
+     "source": "g2b",
+     "title": "특성화지방대학(글로컬대학) AX 전환 및 구현 방안 수립 컨설팅 용역",
+     "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01906594&bidPbancOrd=000",
+     "org": "대구한의대학교",
+     "budget": "1억원",
+     "deadline": "공고문 확인 필요",
+     "deadline_iso": null,
+     "posted": "2026-12-15T17:14:00",
+     "field": "AX 분야",
+     "fit": 4,
+     "fit_reasons": [
+      "AI·AX",
+      "예산 1억 이상"
+     ],
+     "flags": [],
+     "special": "",
+     "group": "나라장터",
+     "template": "◎ 나라장터 공고리서치_261216\n\n● AX 분야\n\n1. 특성화지방대학(글로컬대학) AX 전환 및 구현 방안 수립 컨설팅 용역\n- 발주부서 : 대구한의대학교\n- 예산 : 1억원\n- 마감일 : 공고문 확인 필요\n- 핵심과업 : 일반용역 / 협상에의한계약"
+    }
+   ],
+   "template": "◎ 나라장터 공고리서치_261216\n\n● AI 분야\n\n1. AI 기반 식품정보시스템 통합 구축(1차)\n- 발주부서 : 식품의약품안전처 / 조달청\n- 예산 : 87억 8,554만원\n- 마감일 : 2027-01-26 10:00\n- 핵심과업 : 일반용역 / 협상에의한계약\n\n● AX 분야\n\n1. 제3기 AX 교육\n- 발주부서 : 분당서울대학교병원\n- 예산 : 1억 6,600만원\n- 마감일 : 공고문 확인 필요\n- 핵심과업 : 일반용역 / 협상에의한계약\n\n2. 지능형 AX 고도화 사업\n- 발주부서 : 국민건강보험공단 / 조달청\n- 예산 : 107억 5,188만원\n- 마감일 : 2026-12-29 10:00\n- 핵심과업 : 일반용역 / 협상에의한계약\n\n※ 기한 짧음 (마감까지 13일)\n\n3. 특성화지방대학(글로컬대학) AX 전환 및 구현 방안 수립 컨설팅 용역\n- 발주부서 : 대구한의대학교\n- 예산 : 1억원\n- 마감일 : 공고문 확인 필요\n- 핵심과업 : 일반용역 / 협상에의한계약"
+  },
+  {
+   "title": "지원사업",
+   "items": [],
+   "template": "◎ 지원사업 공고리서치_261216\n\n적합도 높은 새 공고 없음"
+  },
+  {
+   "title": "R&D",
+   "items": [],
+   "template": "◎ R&D 공고리서치_261216\n\n적합도 높은 새 공고 없음"
+  }
+ ],
+ "watch": [
+  {
+   "site": "나라장터",
+   "source": "g2b",
+   "title": "입학 전 & 전교생 대상 AI 역량 강화를 위한 UAIC 1·2단계 인증 콘텐츠 개발 및 운영 용역",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01907010&bidPbancOrd=000",
+   "org": "울산대학교 산학협력단",
+   "budget": "4,898만원",
+   "deadline": "2026-12-28 10:00",
+   "deadline_iso": "2026-12-28T10:00:00",
+   "posted": "2026-12-15T18:41:00",
+   "field": "AI 분야",
+   "fit": 5,
+   "fit_reasons": [
+    "AI·AX",
+    "교육 운영"
+   ],
+   "flags": [],
+   "special": "",
+   "watch_reason": "사업비 5천만 원 이하(예산 4,898만원)"
+  },
+  {
+   "site": "나라장터",
+   "source": "g2b",
+   "title": "[글로컬][AI기본교육] 2026 동계방학 AI 교수학습 설계 집중캠프 운영 업체 선정",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01907829&bidPbancOrd=000",
+   "org": "건국대학교",
+   "budget": "3,000만원",
+   "deadline": "2026-12-29 14:00",
+   "deadline_iso": "2026-12-29T14:00:00",
+   "posted": "2026-12-16T10:22:00",
+   "field": "AI 분야",
+   "fit": 5,
+   "fit_reasons": [
+    "AI·AX",
+    "교육 운영"
+   ],
+   "flags": [],
+   "special": "",
+   "watch_reason": "사업비 5천만 원 이하(예산 3,000만원)"
+  },
+  {
+   "site": "나라장터",
+   "source": "g2b",
+   "title": "2026년 전문대학 혁신지원사업 DIT AX 글로벌 역량강화 프로그램 용역",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01908564&bidPbancOrd=000",
+   "org": "동의과학대학교 산학협력단",
+   "budget": "5,000만원",
+   "deadline": "공고문 확인 필요",
+   "deadline_iso": null,
+   "posted": "2026-12-16T13:39:00",
+   "field": "AX 분야",
+   "fit": 5,
+   "fit_reasons": [
+    "AI·AX",
+    "교육 운영"
+   ],
+   "flags": [],
+   "special": "",
+   "watch_reason": "해외 사업 - 해외에서 수행·진출하는 사업으로 보임('글로벌')"
+  },
+  {
+   "site": "나라장터",
+   "source": "g2b",
+   "title": "서울요양원 AI 스마트 사회복지시설 실증사업 CCTV 망분리 솔루션 구축",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01905014&bidPbancOrd=001",
+   "org": "국민건강보험공단 본부 서울요양원",
+   "budget": "3,000만원",
+   "deadline": "2026-12-22 10:00",
+   "deadline_iso": "2026-12-22T10:00:00",
+   "posted": "2026-12-16T11:58:00",
+   "field": "AI 분야",
+   "fit": 4,
+   "fit_reasons": [
+    "AI·AX",
+    "사업화·R&D·솔루션"
+   ],
+   "flags": [],
+   "special": "",
+   "watch_reason": "사업비 5천만 원 이하(예산 3,000만원)"
+  }
+ ],
+ "low": [
+  {
+   "site": "NIPA",
+   "source": "nipa",
+   "title": "2027년 디지털콘텐츠기업 성장지원센터 운영 사업수행기관 모집 공고",
+   "url": "https://www.nipa.kr/home/2-2/17036",
+   "org": "정보통신산업진흥원(NIPA)",
+   "budget": "",
+   "deadline": "2027-01-15 15:00",
+   "deadline_iso": "2027-01-15T15:00:00",
+   "posted": "2026-12-16T00:00:00",
+   "field": "사업화 분야",
+   "fit": 2,
+   "fit_reasons": [
+    "공급기업·수행기관"
+   ],
+   "flags": [],
+   "special": ""
+  },
+  {
+   "site": "IRIS",
+   "source": "iris",
+   "title": "[2027년 제1차] 국가신약개발사업 신규지원 대상과제 통합공고",
+   "url": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=023737&ancmPrg=ancmPre",
+   "org": "과학기술정보통신부 > 재단법인 국가신약개발재단",
+   "budget": "",
+   "deadline": "2027-01-14",
+   "deadline_iso": "2027-01-14T23:59:00",
+   "posted": "2026-12-15T00:00:00",
+   "field": "R&D 분야",
+   "fit": 1,
+   "fit_reasons": [
+    "R&D"
+   ],
+   "flags": [],
+   "special": ""
+  },
+  {
+   "site": "기업마당",
+   "source": "bizinfo",
+   "title": "2027년 대한민국 중소기업인대회 유공자 포상 연장 공고",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128392",
+   "org": "중소벤처기업부 / 직접수행",
+   "budget": "",
+   "deadline": "2026-12-31",
+   "deadline_iso": "2026-12-31T23:59:00",
+   "posted": "2026-12-15T00:00:00",
+   "field": "사업화 분야",
+   "fit": 0,
+   "fit_reasons": [],
+   "flags": [],
+   "special": ""
+  },
+  {
+   "site": "기업마당",
+   "source": "bizinfo",
+   "title": "2027년 1차 국가신약개발사업 신규지원 대상과제 통합 공고",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128404",
+   "org": "보건복지부 / 국가신약개발사업단",
+   "budget": "",
+   "deadline": "2027-01-14",
+   "deadline_iso": "2027-01-14T23:59:00",
+   "posted": "2026-12-15T00:00:00",
+   "field": "R&D 분야",
+   "fit": 0,
+   "fit_reasons": [],
+   "flags": [],
+   "special": ""
+  },
+  {
+   "site": "기업마당",
+   "source": "bizinfo",
+   "title": "소상공인 경영안정 바우처 지원사업 시행 수정 공고",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128398",
+   "org": "중소벤처기업부 / 소상공인시장진흥공단",
+   "budget": "",
+   "deadline": "예산 소진시까지",
+   "deadline_iso": null,
+   "posted": "2026-12-15T00:00:00",
+   "field": "사업화 분야",
+   "fit": -1,
+   "fit_reasons": [
+    "공급기업·수행기관",
+    "소상공인 대상"
+   ],
+   "flags": [],
+   "special": ""
+  }
+ ]
+}
