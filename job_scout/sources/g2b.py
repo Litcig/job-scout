@@ -232,6 +232,9 @@ def add_bid_limits(notices, session=None, pause: float = 0.3, budget_seconds: fl
         if str(d.get("ErrorCode", "0")) != "0":
             continue
         n.extra["bid_limits"] = limits_from_detail(d)
+        if (d.get("dmItemMap") or {}).get("rgnLmtYn") == "Y":
+            n.extra["bid_regions"] = [_plain(x.get("bidLmtUntyNm")) for x in d.get("dmItemLmtList1") or []
+                                      if x.get("bidLmtUntyNm")]
         done += 1
         time.sleep(pause)
     return done

@@ -107,6 +107,7 @@ def main(argv=None) -> int:
     got = g2b_source.add_bid_limits(shown)
     if got:
         print(f"[g2b] 투찰제한 확인 {got}건", file=sys.stderr)
+    kept, watch = filters.apply_bid_regions(kept, watch)
     text = report.build(kept, status, now, notes, span, watch)
     if args.show_excluded and dropped:
         text += "\n--- 제외된 공고 ---\n" + "\n".join(f"- [{r}] {n.title}" for n, r in dropped) + "\n"

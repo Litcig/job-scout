@@ -47,7 +47,8 @@ def test_region_rules():
     assert reason(n("[서울] AI 바우처 지원사업")) is None
     assert reason(n("[충북] AX 공급기업 모집")) is None
     assert reason(n("AI 바우처", source="kstartup", region="전국")) is None
-    assert reason(n("AI 바우처", source="kstartup", region="경기")).startswith("수행 불가 지역")
+    assert reason(n("AI 바우처", source="kstartup", region="경기")) is None  # 수도권 가능
+    assert reason(n("AI 바우처", source="kstartup", region="대전")).startswith("수행 불가 지역")
     assert reason(n("AI 바우처 지원사업")) is None  # 지역 정보 없으면 포함
 
 
@@ -430,3 +431,31 @@ def test_failed_site_keeps_earlier_result_same_day():
     g2b_count = merged["counts"][0]
     assert g2b_count["count"] == 1 and g2b_count["kept"] and "14:22 수집 결과 표시" in g2b_count["note"]
     assert keep_previous(after, None, {"g2b"})["groups"][0]["items"] == []
+
+
+@pytest.mark.parametrize("org,expected", [
+    ("전북특별자치도교육청", "수행 불가 지역(전북)"),
+    ("창원대학교 산학협력단", "수행 불가 지역(경남)"),
+    ("서울특별시 영등포구", None),
+    ("수원시", None),             # 경기(수도권)
+    ("충주시 건국대학교", None),     # 충북
+    ("한국정보통신진흥협회", None),   # 위치를 모르면 포함
+    ("계약자재부 / 한국남부발전주식회사", None),       # '발전주식회사' 속 '전주' 아님
+    ("한국인터넷진흥원 / 조달청 광주지방조달청", None),  # 조달청은 계약만 맡음
+    ("순천향대학교 산학협력단", None),                 # '순천' 아님
+    ("세종대학교", None),                           # 서울
+    ("세종특별자치시교육청 / 조달청", "수행 불가 지역(세종)"),
+])
+def test_g2b_region_from_org(org, expected):
+    assert reason(n("AI 교육 운영 용역", source="g2b", org=org)) == expected
+
+
+def test_g2b_bid_region_limit_moves_to_watch():
+    a = n("AI 교육 운영 용역", source="g2b", budget=100_000_000, org="한국AI협회")
+    b = n("AI 챗봇 구축 용역", source="g2b", budget=100_000_000, org="한국AI재단")
+    kept, _ = filters.select([a, b], NOW)
+    a.extra["bid_regions"] = ["대구광역시"]
+    b.extra["bid_regions"] = ["서울특별시", "경기도"]
+    kept, watch = filters.apply_bid_regions(kept, [])
+    assert [x.title for x in kept] == ["AI 챗봇 구축 용역"]
+    assert watch[0].extra["watch_reason"].startswith("투찰 지역제한 - 대구광역시")
