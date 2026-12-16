@@ -77,5 +77,9 @@ def main(argv=None) -> int:
         (out / "latest.json").write_text(json.dumps(
             {"date": f"{now:%Y-%m-%d}", "window": [d.isoformat() for d in span] if span else None,
              "notices": report.to_json(kept, now, span)}, ensure_ascii=False, indent=1), encoding="utf-8")
+        # 웹페이지(GitHub Pages)용 날짜별 데이터
+        (out / "data").mkdir(exist_ok=True)
+        (out / "data" / f"{now:%Y-%m-%d}.json").write_text(json.dumps(
+            report.to_site_data(kept, status, now, notes, span, watch), ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"저장: {path}, {out / 'README.md'}", file=sys.stderr)
     return 0

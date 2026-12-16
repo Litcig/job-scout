@@ -345,3 +345,23 @@ def test_link_outside_template_and_short_deadline_not_scored():
     assert "※ 기한 짧음 (마감까지 5일)" in block
     assert "적합도" not in block
     assert "- AI 교육 운영 용역: http://x" in text
+
+
+def test_site_page_built_from_daily_data(tmp_path):
+    import json
+    from job_scout import site
+    kept, dropped = filters.select([
+        n("AI 교육 운영 용역", source="g2b", budget=100_000_000, deadline=datetime(2026, 12, 20), org="충북교육청"),
+        n("해외 AI 교육 운영 용역", source="g2b", budget=100_000_000),
+    ], NOW)
+    watch = filters.watch_list(dropped, NOW)
+    data = report.to_site_data(kept, {"nipa": "접속 실패"}, NOW, watch=watch)
+    g2b = data["groups"][0]
+    assert g2b["title"] == "나라장터" and len(g2b["items"]) == 1
+    assert g2b["items"][0]["template"].startswith("◎ 나라장터 공고리서치_261215")
+    assert "http" not in g2b["items"][0]["template"]  # 링크는 템플릿 밖 버튼으로
+    assert data["watch"][0]["watch_reason"].startswith("해외 사업")
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data" / "2026-12-15.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    html = site.build(tmp_path, tmp_path / "site").read_text(encoding="utf-8")
+    assert "/*DATA*/" not in html and "충북교육청" in html and "<\\/" not in html.split("<script id")[0]

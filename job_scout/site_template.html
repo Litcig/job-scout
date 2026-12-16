@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>공고리서치</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #fff; --ink: #1d2433; --sub: #5d6678; --line: #e4e7ec;
+    --accent: #2f5bea; --accent-soft: #eaf0ff; --warn: #c2410c; --warn-soft: #fff1e7;
+    --ok: #15803d; --ok-soft: #e9f7ee; --muted-soft: #f1f3f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12151b; --card: #1b2029; --ink: #e8ebf1; --sub: #9aa3b5; --line: #2b323e;
+      --accent: #7c9bff; --accent-soft: #1f2a48; --warn: #fb923c; --warn-soft: #3a2416;
+      --ok: #4ade80; --ok-soft: #173024; --muted-soft: #232935;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 20px 16px 60px; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 6px; }
+  h1 { font-size: 22px; margin: 0; letter-spacing: -0.3px; }
+  select { font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--card); color: var(--ink); }
+  .meta { color: var(--sub); font-size: 13px; margin: 4px 0 16px; }
+  .counts { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 8px; margin-bottom: 18px; }
+  .count { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  .count b { display: block; font-size: 20px; }
+  @media (max-width: 520px) { .count { padding: 8px 10px; } .count b { font-size: 17px; } .counts { grid-template-columns: repeat(3, 1fr); } }
+  .count span { color: var(--sub); font-size: 13px; }
+  .count.fail b { font-size: 14px; color: var(--warn); }
+  nav { display: flex; gap: 6px; overflow-x: auto; position: sticky; top: 0; background: var(--bg);
+    padding: 8px 0; z-index: 2; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+  nav button { flex: none; font: inherit; border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    padding: 7px 14px; border-radius: 999px; cursor: pointer; }
+  nav button.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  nav button i { font-style: normal; opacity: .65; margin-left: 4px; }
+  .bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .bar p { margin: 0; color: var(--sub); font-size: 13px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+  .tag { font-size: 12px; padding: 2px 8px; border-radius: 6px; background: var(--muted-soft); color: var(--sub); }
+  .tag.site { background: var(--accent-soft); color: var(--accent); }
+  .tag.hot { background: var(--warn-soft); color: var(--warn); font-weight: 600; }
+  .tag.fit { background: var(--ok-soft); color: var(--ok); }
+  .title { font-weight: 650; font-size: 16px; margin: 0 0 8px; word-break: keep-all; overflow-wrap: anywhere; }
+  dl { display: grid; grid-template-columns: 64px 1fr; gap: 2px 10px; margin: 0 0 10px; font-size: 14px; }
+  dt { color: var(--sub); } dd { margin: 0; }
+  .reason { background: var(--warn-soft); color: var(--warn); border-radius: 8px; padding: 6px 10px; font-size: 14px; margin-bottom: 10px; }
+  .why { color: var(--sub); font-size: 13px; margin-bottom: 10px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn { font: inherit; font-size: 14px; padding: 7px 12px; border-radius: 8px; cursor: pointer; text-decoration: none;
+    border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  pre { white-space: pre-wrap; background: var(--muted-soft); border-radius: 8px; padding: 12px; font-size: 13px;
+    margin: 10px 0 0; font-family: inherit; }
+  details summary { cursor: pointer; color: var(--sub); font-size: 13px; margin-top: 8px; }
+  .empty { text-align: center; color: var(--sub); padding: 40px 0; }
+  .low a { color: var(--ink); }
+  .low li { margin-bottom: 6px; }
+  .low small { color: var(--sub); }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: var(--bg);
+    padding: 8px 16px; border-radius: 999px; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .toast.show { opacity: 1; }
+  footer { color: var(--sub); font-size: 12px; margin-top: 30px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>공고리서치</h1>
+    <select id="day" aria-label="날짜 선택"></select>
+  </header>
+  <div class="meta" id="meta"></div>
+  <div class="counts" id="counts"></div>
+  <nav id="tabs"></nav>
+  <main id="main"></main>
+  <footer>평일 오후 5시 이후 자동 업데이트 · 적합도는 공고명으로 매긴 1차 점수예요. 최종 판단은 공고문을 보고 해 주세요.</footer>
+</div>
+<div class="toast" id="toast">복사했어요</div>
+<script id="data" type="application/json">/*DATA*/[]</script>
+<script>
+const DAYS = JSON.parse(document.getElementById("data").textContent);
+const $ = (s) => document.querySelector(s);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+let day = null, tab = 0;
+
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 1400); }
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); }
+  catch (e) { const a = el("textarea"); a.value = text; document.body.append(a); a.select(); document.execCommand("copy"); a.remove(); }
+  toast("복사했어요");
+}
+function dday(n) {
+  if (!n.deadline_iso) return null;
+  const d = new Date(n.deadline_iso), base = new Date(day.date + "T00:00:00");
+  const diff = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - base) / 86400000);
+  return diff <= 0 ? "D-day" : "D-" + diff;
+}
+
+function card(n, opt = {}) {
+  const c = el("div", "card");
+  const tags = el("div", "tags");
+  tags.append(el("span", "tag site", n.site));
+  if (n.field) tags.append(el("span", "tag", n.field));
+  const dd = dday(n);
+  if (n.flags && n.flags.includes("기한 짧음")) tags.append(el("span", "tag hot", "기한 짧음 " + (dd || "")));
+  else if (dd) tags.append(el("span", "tag", dd));
+  if (!opt.watch) tags.append(el("span", "tag fit", "적합도 " + n.fit + "점"));
+  c.append(tags, el("p", "title", n.title));
+  const dl = el("dl");
+  for (const [k, v] of [["발주처", n.org || "공고문 확인 필요"], ["예산", n.budget || "공고문 확인 필요"], ["마감일", n.deadline]]) {
+    dl.append(el("dt", null, k), el("dd", null, v));
+  }
+  c.append(dl);
+  if (opt.watch) c.append(el("div", "reason", "사유: " + n.watch_reason));
+  else if (n.fit_reasons && n.fit_reasons.length) c.append(el("div", "why", "적합도 근거: " + n.fit_reasons.join(", ")));
+  const btns = el("div", "btns");
+  const go = el("a", "btn primary", "공고 바로가기"); go.href = n.url; go.target = "_blank"; go.rel = "noopener";
+  btns.append(go);
+  if (n.template) { const b = el("button", "btn", "템플릿 복사"); b.onclick = () => copy(n.template); btns.append(b); }
+  c.append(btns);
+  if (n.template) { const det = el("details"); det.append(el("summary", null, "템플릿 미리보기"), el("pre", null, n.template)); c.append(det); }
+  return c;
+}
+
+function sections() {
+  const s = day.groups.map((g) => ({ name: g.title, count: g.items.length, render: () => group(g) }));
+  s.push({ name: "참고", count: day.watch.length, render: watch });
+  s.push({ name: "그 외", count: day.low.length, render: low });
+  return s;
+}
+function group(g) {
+  const m = $("#main");
+  const bar = el("div", "bar");
+  bar.append(el("p", null, "적합도 높은 새 공고 " + g.items.length + "건"));
+  if (g.items.length) { const b = el("button", "btn", g.title + " 템플릿 전체 복사"); b.onclick = () => copy(g.template); bar.append(b); }
+  m.append(bar);
+  if (!g.items.length) m.append(el("div", "empty", "적합도 높은 새 공고가 없어요"));
+  g.items.forEach((n) => m.append(card(n)));
+}
+function watch() {
+  const m = $("#main");
+  const bar = el("div", "bar"); bar.append(el("p", null, "적합도는 높지만 해외·지역·예산 사유로 빠진 공고예요. 노션 자동 정리에는 들어가지 않아요.")); m.append(bar);
+  if (!day.watch.length) m.append(el("div", "empty", "해당 공고가 없어요"));
+  day.watch.forEach((n) => m.append(card(n, { watch: true })));
+}
+function low() {
+  const m = $("#main");
+  const bar = el("div", "bar"); bar.append(el("p", null, "새로 올라왔지만 적합도가 낮은 공고예요.")); m.append(bar);
+  if (!day.low.length) { m.append(el("div", "empty", "해당 공고가 없어요")); return; }
+  const ul = el("ul", "low card");
+  day.low.forEach((n) => {
+    const li = el("li"), a = el("a", null, n.title); a.href = n.url; a.target = "_blank"; a.rel = "noopener";
+    li.append(a, el("small", null, "  " + n.site + " · " + n.fit + "점")); ul.append(li);
+  });
+  m.append(ul);
+}
+
+function render() {
+  $("#meta").textContent = (day.window ? "새 공고 기준 " + day.window[0] + " ~ " + day.window[1] + " 등록 · " : "") + "업데이트 " + day.updated;
+  const counts = $("#counts"); counts.replaceChildren();
+  day.counts.forEach((c) => {
+    const box = el("div", "count" + (c.status ? " fail" : ""));
+    box.append(el("b", null, c.status ? "미수집" : c.count + "건"), el("span", null, c.site));
+    if (c.status) box.title = c.status;
+    counts.append(box);
+  });
+  const s = sections(), tabs = $("#tabs"); tabs.replaceChildren();
+  s.forEach((x, i) => {
+    const b = el("button", i === tab ? "on" : "", x.name); b.append(el("i", null, x.count));
+    b.onclick = () => { tab = i; render(); }; tabs.append(b);
+  });
+  $("#main").replaceChildren(); s[tab].render();
+}
+
+if (!DAYS.length) { $("#main").append(el("div", "empty", "아직 보고서가 없어요")); }
+else {
+  const sel = $("#day");
+  DAYS.forEach((d, i) => { const o = el("option", null, d.date); o.value = i; sel.append(o); });
+  sel.onchange = () => { day = DAYS[sel.value]; render(); };
+  day = DAYS[0];
+  const first = day.groups.findIndex((g) => g.items.length); tab = first < 0 ? 0 : first;
+  render();
+}
+</script>
+</body>
+</html>

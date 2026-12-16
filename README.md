@@ -9,14 +9,18 @@ AI/AX 채용 공고를 모아 직무를 분석하는 도구
 
 ## 📋 최신 보고서 보기 (설치 필요 없음)
 
-👉 **https://github.com/Litcig/job-scout/tree/main/reports** 를 열면 최신 보고서가 바로 보입니다.
+👉 **웹페이지: https://litcig.github.io/job-scout/** (링크만 있으면 누구나 볼 수 있음, 휴대폰 OK)
+- 탭(나라장터 · 지원사업 · R&D · 참고 · 그 외), 공고별 **[템플릿 복사]**·**[공고 바로가기]** 버튼, 지난 60일 날짜 선택
+- 처음 한 번만: 저장소 **Settings → Pages → Source** 를 **GitHub Actions** 로 바꿔 두어야 페이지가 올라갑니다.
+
+GitHub 안에서 보려면 **https://github.com/Litcig/job-scout/tree/main/reports** 를 열어도 됩니다.
 
 - **자동 수집**: 평일 오후 5시 직후 GitHub가 자동으로 수집해서 위 링크의 보고서를 업데이트합니다. (GitHub 사정으로 몇 분~수십 분 늦을 수 있습니다)
 - **새 공고만**: 전 영업일 17시 ~ 오늘 17시에 올라온 공고만 봅니다. 월요일은 금요일 17시부터(금·토·일)입니다. 공휴일은 따로 계산하지 않습니다.
 - **적합도 높은 공고만 본문에**: 우리 팀 적합도 점수가 높은 공고만 노션 템플릿 모양(◎ 나라장터 / 지원사업 / R&D 공고리서치)으로 보여주고, 나머지는 아래에 접어 둡니다.
 - **노션 자동 정리**: 적합도 높은 공고는 공고문·과업지시서를 자동으로 받아 글자를 뽑아 두고(`reports/docs`), 클로드 예약 작업이 공고문 파싱 스킬 형식으로 정리해 노션 「아카이빙 DB」에 올립니다. 방법은 [AUTOMATION.md](AUTOMATION.md).
 - **지금 바로 수집**: https://github.com/Litcig/job-scout/actions/workflows/collect.yml 에서 **Run workflow** → 초록색 **Run workflow** 버튼을 누르면, 5분쯤 뒤 보고서가 업데이트됩니다.
-- **지난 보고서**: `reports` 폴더의 `공고리서치_YYMMDD.txt` 파일에 날짜별로 남습니다.
+- **지난 보고서**: `reports` 폴더의 `공고리서치_YYMMDD.txt` 파일(웹페이지용 데이터는 `reports/data/날짜.json`)에 날짜별로 남습니다.
 
 ---
 
