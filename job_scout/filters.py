@@ -126,7 +126,7 @@ def fit_score(n: Notice) -> tuple[int, list[str]]:
         reasons.append("R&D(+1)")
     if n.budget and n.budget >= 100_000_000:
         score += 1
-        reasons.append("예산 1억 이상(+1)")
+        reasons.append("사업비 1억 이상(+1)")
     return score, reasons
 
 
@@ -168,7 +168,7 @@ OVERSEAS_REASON = "해외 사업"
 def _watch_reason(n: Notice, reason: str) -> str | None:
     """'참고' 칸에 보여줄 '적합하지 않은 사유' 한 줄. 참고 대상이 아닌 제외 이유면 None."""
     if reason == BUDGET_REASON:
-        return f"사업비 5천만 원 이하(예산 {format_krw(n.budget)})"
+        return f"사업비 5천만 원 이하({format_krw(n.budget)})"
     if reason == OVERSEAS_REASON:
         kw = next((k for k in config.OVERSEAS_KEYWORDS if has_keyword(n.title, [k])), "해외")
         return f"해외 사업 - 해외에서 수행·진출하는 사업으로 보임('{kw}')"
