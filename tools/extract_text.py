@@ -8,6 +8,7 @@
 """
 from __future__ import annotations
 
+import html
 import re
 import struct
 import sys
@@ -93,7 +94,7 @@ def hwpx_text(path: Path) -> str:
         xml = z.read(n).decode("utf-8", "ignore")
         for para in re.findall(r"<hp:p[ >].*?</hp:p>", xml, re.S):
             t = "".join(re.findall(r"<hp:t[^>]*>(.*?)</hp:t>", para, re.S))
-            t = re.sub(r"<[^>]+>", "", t).strip()
+            t = html.unescape(re.sub(r"<[^>]+>", "", t)).strip()
             if t:
                 out.append(t)
     return "\n".join(out)
@@ -101,11 +102,14 @@ def hwpx_text(path: Path) -> str:
 
 def docx_text(path: Path) -> str:
     xml = zipfile.ZipFile(path).read("word/document.xml").decode("utf-8", "ignore")
-    return "\n".join(re.sub(r"<[^>]+>", "", p) for p in re.findall(r"<w:p[ >].*?</w:p>", xml, re.S))
+    return "\n".join(html.unescape(re.sub(r"<[^>]+>", "", p)) for p in re.findall(r"<w:p[ >].*?</w:p>", xml, re.S))
 
 
 def pdf_text(path: Path) -> str:
-    import fitz  # PyMuPDF
+    try:
+        import pymupdf as fitz
+    except ImportError:
+        import fitz  # PyMuPDF 옛 이름
     doc = fitz.open(str(path))
     return "\n".join(f"\n[{i}P]\n{page.get_text()}" for i, page in enumerate(doc, 1))
 
