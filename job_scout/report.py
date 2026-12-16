@@ -72,7 +72,7 @@ def template_block(title: str, sites, show_target, task_hint, items, now) -> str
                 "",
                 f"{i}. {n.title}",
                 f"- 발주부서 : {n.org or '공고문 확인 필요'}",
-                f"- 예산 : {format_krw(n.budget) or '공고문 확인 필요'}",
+                f"- 사업비 : {format_krw(n.budget) or '공고문 확인 필요'}",
                 f"- 마감일 : {_deadline(n)}",
                 f"- 핵심과업 : {summary}",
             ]
@@ -103,7 +103,7 @@ WATCH_TITLE = "참고: 적합도는 높지만 적합하지 않은 사유가 있�
 
 def _watch_line(n: Notice) -> str:
     return (f"[{SITE_NAMES.get(n.source)}] {n.title} / {n.org or '발주처 확인 필요'} / "
-            f"예산 {format_krw(n.budget) or '확인 필요'} / 마감 {_deadline(n)}")
+            f"사업비 {format_krw(n.budget) or '확인 필요'} / 마감 {_deadline(n)}")
 
 
 def _fit_text(n: Notice) -> str:
@@ -151,7 +151,7 @@ def build_markdown(kept: list[Notice], status: dict[str, str], now: datetime | N
         lines += ["", "---", "", f"## {WATCH_TITLE} ({len(watch)}건)", "",
                   "_노션 자동 정리에는 넣지 않으니 사유를 보고 직접 판단해 주세요._", ""]
         lines += [f"- [{_md_title(n)}]({n.url}) · {SITE_NAMES.get(n.source)} · "
-                  f"{n.org or '발주처 확인 필요'} · 예산 {format_krw(n.budget) or '확인 필요'} · 마감 {_deadline(n)}  \n"
+                  f"{n.org or '발주처 확인 필요'} · 사업비 {format_krw(n.budget) or '확인 필요'} · 마감 {_deadline(n)}  \n"
                   f"  **사유: {n.extra.get('watch_reason', '')}**"
                   for n in sorted(watch, key=_sort_key)]
     if low:
