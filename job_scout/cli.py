@@ -62,7 +62,7 @@ def main(argv=None) -> int:
             window.save_seen(out, seen | {n.key for n in collected})
         collected = fresh
     kept, dropped = filters.select(collected, now)
-    watch = filters.budget_watch(dropped)
+    watch = filters.watch_list(dropped, now)
     text = report.build(kept, status, now, notes, span, watch)
     if args.show_excluded and dropped:
         text += "\n--- 제외된 공고 ---\n" + "\n".join(f"- [{r}] {n.title}" for n, r in dropped) + "\n"

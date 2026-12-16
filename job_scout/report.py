@@ -10,11 +10,12 @@ from .util import format_krw
 SITE_NAMES = dict(config.SITES)
 WEEKDAYS = "월화수목금토일"
 
-# 노션 템플릿 3종: (제목, 사이트들, 링크 줄 표시, 신청대상 줄 표시, 핵심과업 빈칸 안내)
+# 노션 템플릿 3종: (제목, 사이트들, 신청대상 줄 표시, 핵심과업 빈칸 안내)
+# 링크는 템플릿 글 안에 넣지 않고, 글 밖에 '바로가기'로 따로 둡니다.
 GROUPS = [
-    ("나라장터", ["g2b"], True, False, "과업지시서 확인 필요"),
-    ("지원사업", ["bizinfo", "kstartup"], True, True, "공고문 확인 필요"),
-    ("R&D", ["nipa", "smtech", "iris"], True, False, "공고문 확인 필요"),
+    ("나라장터", ["g2b"], False, "과업지시서 확인 필요"),
+    ("지원사업", ["bizinfo", "kstartup"], True, "공고문 확인 필요"),
+    ("R&D", ["nipa", "smtech", "iris"], False, "공고문 확인 필요"),
 ]
 
 
@@ -44,15 +45,18 @@ def _count_line(i, key, name, kept, status, notes) -> str:
     return line + (f" ({notes[key]})" if notes and notes.get(key) else "")
 
 
-def _special(n: Notice) -> str:
-    parts = list(n.flags)
-    if n.posted:
-        parts.append(f"등록 {n.posted:%m/%d}")
-    parts.append("적합도 " + ", ".join(n.fit_reasons))
-    return " / ".join(parts)
+def _special(n: Notice, now: datetime) -> str:
+    """※ 특이사항 줄. 지금은 '기한 짧음'만 표시합니다(점수에는 넣지 않음). 없으면 빈 글자."""
+    if "기한 짧음" in n.flags and n.deadline:
+        return f"기한 짧음 (마감까지 {max((n.deadline.date() - now.date()).days, 0)}일)"
+    return "기한 짧음" if "기한 짧음" in n.flags else ""
 
 
-def template_block(title: str, sites, show_link, show_target, task_hint, items, now) -> str:
+def _md_title(n: Notice) -> str:
+    return n.title.replace("[", "［").replace("]", "］")
+
+
+def template_block(title: str, sites, show_target, task_hint, items, now) -> str:
     """노션 템플릿 모양의 글 한 덩어리."""
     lines = [f"◎ {title} 공고리서치_{now:%y%m%d}"]
     if not items:
@@ -72,11 +76,10 @@ def template_block(title: str, sites, show_link, show_target, task_hint, items, 
                 f"- 마감일 : {_deadline(n)}",
                 f"- 핵심과업 : {summary}",
             ]
-            if show_link:
-                lines.append(f"- 링크 : {n.url}")
             if show_target:
                 lines.append(f"- 신청대상 : {n.target if n.target and n.target != '공고문 참조' else '공고문 확인 필요'}")
-            lines += ["", f"※ {_special(n)}"]
+            if _special(n, now):
+                lines += ["", f"※ {_special(n, now)}"]
     return "\n".join(lines)
 
 
@@ -95,9 +98,16 @@ def _header(kept, status, now, notes, span):
     return lines
 
 
+WATCH_TITLE = "참고: 적합도는 높지만 적합하지 않은 사유가 있는 공고"
+
+
 def _watch_line(n: Notice) -> str:
     return (f"[{SITE_NAMES.get(n.source)}] {n.title} / {n.org or '발주처 확인 필요'} / "
-            f"예산 {format_krw(n.budget)} / 마감 {_deadline(n)}")
+            f"예산 {format_krw(n.budget) or '확인 필요'} / 마감 {_deadline(n)}")
+
+
+def _fit_text(n: Notice) -> str:
+    return f"적합도 {n.fit}점: " + ", ".join(r.split("(")[0] for r in n.fit_reasons)
 
 
 def build(kept: list[Notice], status: dict[str, str], now: datetime | None = None, notes=None,
@@ -107,10 +117,15 @@ def build(kept: list[Notice], status: dict[str, str], now: datetime | None = Non
     high, low = _split(kept)
     lines = _header(kept, status, now, notes, span)
     for title, sites, *opts in GROUPS:
-        lines += ["", "", template_block(title, sites, *opts, [n for n in high if n.source in sites], now)]
+        items = [n for n in high if n.source in sites]
+        lines += ["", "", template_block(title, sites, *opts, items, now)]
+        if items:
+            lines += ["", "바로가기"]
+            lines += [f"- {n.title}: {n.url}" for n in sorted(items, key=_sort_key)]
     if watch:
-        lines += ["", "", f"--- 참고: 예산 5천만 원 이하라 제외했지만 적합도 높은 공고 {len(watch)}건 (직접 확인) ---"]
-        lines += [f"- {_watch_line(n)} {n.url}" for n in sorted(watch, key=_sort_key)]
+        lines += ["", "", f"--- {WATCH_TITLE} {len(watch)}건 (직접 확인) ---"]
+        for n in sorted(watch, key=_sort_key):
+            lines += [f"- {_watch_line(n)}", f"  사유: {n.extra.get('watch_reason', '')}", f"  바로가기: {n.url}"]
     if low:
         lines += ["", "", f"--- 그 외 새 공고 {len(low)}건 (적합도 낮음) ---"]
         lines += [f"- [{SITE_NAMES.get(n.source)}] {n.title} (점수 {n.fit}) {n.url}" for n in low]
@@ -130,17 +145,18 @@ def build_markdown(kept: list[Notice], status: dict[str, str], now: datetime | N
         lines += ["", "---", "", f"## {title} ({len(items)}건)", "", "```text",
                   template_block(title, sites, *opts, items, now), "```"]
         if items:
-            lines.append("")
-            lines += [f"- [{n.title.replace('[', '［').replace(']', '］')}]({n.url})" for n in sorted(items, key=_sort_key)]
+            lines += ["", "**바로가기**", ""]
+            lines += [f"- [{_md_title(n)}]({n.url}) · {_fit_text(n)}" for n in sorted(items, key=_sort_key)]
     if watch:
-        lines += ["", "---", "", f"## 참고: 예산 5천만 원 이하 ({len(watch)}건)", "",
-                  "_예산 기준으로 제외했지만 적합도가 높은 공고입니다. 노션 자동 정리에는 넣지 않으니 직접 확인해 주세요._", ""]
-        lines += [f"- [{n.title.replace('[', '［').replace(']', '］')}]({n.url}) · {SITE_NAMES.get(n.source)} · "
-                  f"{n.org or '발주처 확인 필요'} · 예산 {format_krw(n.budget)} · 마감 {_deadline(n)}"
+        lines += ["", "---", "", f"## {WATCH_TITLE} ({len(watch)}건)", "",
+                  "_노션 자동 정리에는 넣지 않으니 사유를 보고 직접 판단해 주세요._", ""]
+        lines += [f"- [{_md_title(n)}]({n.url}) · {SITE_NAMES.get(n.source)} · "
+                  f"{n.org or '발주처 확인 필요'} · 예산 {format_krw(n.budget) or '확인 필요'} · 마감 {_deadline(n)}  \n"
+                  f"  **사유: {n.extra.get('watch_reason', '')}**"
                   for n in sorted(watch, key=_sort_key)]
     if low:
         lines += ["", "---", "", "<details>", f"<summary>그 외 새 공고 {len(low)}건 (적합도 낮음, 눌러서 펼치기)</summary>", ""]
-        lines += [f"- {SITE_NAMES.get(n.source)} · 점수 {n.fit} · [{n.title.replace('[', '［').replace(']', '］')}]({n.url})"
+        lines += [f"- {SITE_NAMES.get(n.source)} · 점수 {n.fit} · [{_md_title(n)}]({n.url})"
                   for n in low]
         lines += ["", "</details>"]
     return "\n".join(lines) + "\n"
