@@ -176,6 +176,67 @@ def collect_web(days: int = 30, now: datetime | None = None, session=None) -> li
     return list(notices.values())
 
 
+DETAIL_URL = f"{SITE}/pn/pnp/pnpe/ItemBidPbac/selectItemAnncMngV.do"
+
+
+def _plain(value) -> str:
+    """공고 화면의 HTML 조각을 글자만 남깁니다."""
+    text = html.unescape(html.unescape(str(value or "")))
+    text = re.sub(r"<br\s*/?>", " ", text)
+    text = re.sub(r"<[^>]+>", "", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def limits_from_detail(d: dict) -> list[str]:
+    """공고 상세의 '투찰제한' 항목 중 실제로 제한이 걸린 것만 한 줄씩 돌려줍니다."""
+    m = d.get("dmItemMap") or {}
+    out = []
+    if m.get("rgnLmtYn") == "Y":
+        regions = [_plain(x.get("bidLmtUntyNm")) for x in d.get("dmItemLmtList1") or []]
+        region = ", ".join(r for r in regions if r) or _plain(m.get("rgnLmtCn")).strip("[] ")
+        out.append(f"투찰제한(지역) : {region or '공고서 참조'} (본사 소재지 기준)")
+    if m.get("lcnsLmtYn") == "Y":
+        out.append(f"투찰제한(업종) : {_plain(m.get('intpLmtCn')) or '공고서 참조'}")
+    if m.get("prfmncLmtYn") == "Y":
+        out.append("투찰제한(실적) : 실적 제한 있음 (공고서 참조)")
+    return out
+
+
+def add_bid_limits(notices, session=None, pause: float = 0.3, budget_seconds: float = 240) -> int:
+    """나라장터 공고의 투찰제한(지역·업종·실적)을 상세 화면에서 읽어 n.extra['bid_limits'] 에 넣습니다.
+
+    보여줄 공고(적합도 높은 공고 등)에만 씁니다. 실패한 공고는 건너뜁니다. 읽은 공고 수를 돌려줍니다.
+    """
+    import time
+    targets = [n for n in notices if n.source == SOURCE and "bidPbancNo=" in n.url]
+    if not targets:
+        return 0
+    s = session or WebSession()
+    s.retries = 2  # 끊긴 요청은 한 번만 다시 시도하고 넘어갑니다.
+    done, start = 0, time.monotonic()
+    try:
+        s.get(f"{SITE}/")
+    except Exception:
+        return 0
+    for n in targets:
+        if time.monotonic() - start > budget_seconds:
+            break  # 너무 오래 걸리면 나머지는 건너뜁니다(보고서는 그대로 만듦).
+        m = re.search(r"bidPbancNo=(\w+)&bidPbancOrd=(\d+)", n.url)
+        if not m:
+            continue
+        try:
+            d = s.post_json(DETAIL_URL, {"dmItemMap": {"bidPbancNo": m[1], "bidPbancOrd": m[2]}},
+                            headers=WEB_HEADERS, timeout=20)
+        except Exception:
+            continue
+        if str(d.get("ErrorCode", "0")) != "0":
+            continue
+        n.extra["bid_limits"] = limits_from_detail(d)
+        done += 1
+        time.sleep(pause)
+    return done
+
+
 def collect(days: int = 30, now: datetime | None = None, **_) -> list[Notice]:
     if os.environ.get("DATA_GO_KR_API_KEY"):
         return collect_api(days=days, now=now)

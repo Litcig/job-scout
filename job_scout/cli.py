@@ -10,6 +10,7 @@ import json
 
 from . import config, filters, report, window
 from .sources import COLLECTORS
+from .sources import g2b as g2b_source
 
 
 def main(argv=None) -> int:
@@ -63,6 +64,11 @@ def main(argv=None) -> int:
         collected = fresh
     kept, dropped = filters.select(collected, now)
     watch = filters.watch_list(dropped, now)
+    # 보여줄 나라장터 공고만 상세 화면에서 투찰제한(지역·업종·실적)을 읽어 특이사항에 넣습니다.
+    shown = [n for n in kept if n.fit >= config.FIT_THRESHOLD] + watch
+    got = g2b_source.add_bid_limits(shown)
+    if got:
+        print(f"[g2b] 투찰제한 확인 {got}건", file=sys.stderr)
     text = report.build(kept, status, now, notes, span, watch)
     if args.show_excluded and dropped:
         text += "\n--- 제외된 공고 ---\n" + "\n".join(f"- [{r}] {n.title}" for n, r in dropped) + "\n"

@@ -55,6 +55,8 @@
   dl { display: grid; grid-template-columns: 64px 1fr; gap: 2px 10px; margin: 0 0 10px; font-size: 14px; }
   dt { color: var(--sub); } dd { margin: 0; }
   .reason { background: var(--warn-soft); color: var(--warn); border-radius: 8px; padding: 6px 10px; font-size: 14px; margin-bottom: 10px; }
+  .limits { background: var(--muted-soft); border-radius: 8px; padding: 6px 10px; font-size: 13px; margin-bottom: 10px; }
+  .limits div + div { margin-top: 2px; }
   .why { color: var(--sub); font-size: 13px; margin-bottom: 10px; }
   .btns { display: flex; flex-wrap: wrap; gap: 8px; }
   .btn { font: inherit; font-size: 14px; padding: 7px 12px; border-radius: 8px; cursor: pointer; text-decoration: none;
@@ -134,6 +136,11 @@ function card(n, opt = {}) {
     dl.append(el("dt", null, k), el("dd", null, v));
   }
   c.append(dl);
+  if (n.bid_limits && n.bid_limits.length) {
+    const box = el("div", "limits");
+    n.bid_limits.forEach((x) => box.append(el("div", null, "※ " + x)));
+    c.append(box);
+  }
   if (opt.watch) c.append(el("div", "reason", "사유: " + n.watch_reason));
   else if (n.fit_reasons && n.fit_reasons.length) c.append(el("div", "why", "적합도 근거: " + n.fit_reasons.join(", ")));
   const btns = el("div", "btns");

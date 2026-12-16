@@ -45,11 +45,17 @@ def _count_line(i, key, name, kept, status, notes) -> str:
     return line + (f" ({notes[key]})" if notes and notes.get(key) else "")
 
 
+def _specials(n: Notice, now: datetime) -> list[str]:
+    """※ 특이사항. '기한 짧음'(점수에는 넣지 않음)과 나라장터 투찰제한(지역·업종·실적)."""
+    out = []
+    if "기한 짧음" in n.flags:
+        out.append(f"기한 짧음 (마감까지 {max((n.deadline.date() - now.date()).days, 0)}일)" if n.deadline else "기한 짧음")
+    out += n.extra.get("bid_limits", [])
+    return out
+
+
 def _special(n: Notice, now: datetime) -> str:
-    """※ 특이사항 줄. 지금은 '기한 짧음'만 표시합니다(점수에는 넣지 않음). 없으면 빈 글자."""
-    if "기한 짧음" in n.flags and n.deadline:
-        return f"기한 짧음 (마감까지 {max((n.deadline.date() - now.date()).days, 0)}일)"
-    return "기한 짧음" if "기한 짧음" in n.flags else ""
+    return " / ".join(_specials(n, now))
 
 
 def _md_title(n: Notice) -> str:
@@ -78,8 +84,10 @@ def template_block(title: str, sites, show_target, task_hint, items, now) -> str
             ]
             if show_target:
                 lines.append(f"- 신청대상 : {n.target if n.target and n.target != '공고문 참조' else '공고문 확인 필요'}")
-            if _special(n, now):
-                lines += ["", f"※ {_special(n, now)}"]
+            specials = _specials(n, now)
+            if specials:
+                lines.append("")
+                lines += [f"※ {x}" for x in specials]
     return "\n".join(lines)
 
 
@@ -182,7 +190,7 @@ def _item(n: Notice, now: datetime, group=None) -> dict:
         "posted": n.posted.isoformat() if n.posted else None, "posted_has_time": n.posted_has_time,
         "field": n.field_name,
         "fit": n.fit, "fit_reasons": [r.split("(")[0] for r in n.fit_reasons], "flags": n.flags,
-        "special": _special(n, now),
+        "special": _special(n, now), "bid_limits": n.extra.get("bid_limits", []),
     }
     if group:
         title, sites, *opts = group
