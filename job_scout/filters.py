@@ -42,6 +42,10 @@ def detect_regions(n: Notice) -> set[str]:
         for region, aliases in config.REGION_ALIASES.items():
             if any(a in t for a in aliases):
                 found.add(region)
+    if n.source == "g2b" and n.org:
+        # 나라장터는 수요기관 위치에서 용역을 수행하는 경우가 많아, 수요기관 이름의 시·도·시군도 봅니다.
+        # (공고기관인 'OO지방조달청'은 계약만 맡는 곳이라 보지 않습니다.)
+        found |= org_regions(n.org.split(" / ")[0])
     if n.source in ("bizinfo", "kstartup"):
         # 지원사업은 '대구 AI 창업', '경북AI센터'처럼 괄호 없이 지역을 쓰기도 합니다.
         # 지역 이름 뒤가 띄어쓰기·영문·숫자·'시/도/구/군' 등일 때만 지역으로 봅니다. ('부산대학교'는 제외)
@@ -49,6 +53,25 @@ def detect_regions(n: Notice) -> set[str]:
             for a in aliases:
                 if re.search(rf"(?<![가-힣]){a}(?=$|[^가-힣]|시|도|광역|특별|구|군)", n.title):
                     found.add(region)
+    return found
+
+
+def org_regions(org: str) -> set[str]:
+    """기관 이름 속 시·도·시군 이름. '발전주식회사'의 '전주', '순천향대'의 '순천'처럼 다른 낱말 속 글자는 무시합니다."""
+    if not org or "조달청" in org:
+        return set()
+    found = set()
+    for region, aliases in config.REGION_ALIASES.items():
+        if region == "전국":
+            continue
+        for a in aliases:
+            tail = "(?=특별|시)" if a == "세종" else ""  # '세종대학교'(서울)는 세종시가 아님
+            if re.search(rf"(?<![가-힣]){a}{tail}", org):
+                found.add(region)
+    for region, cities in config.CITY_REGIONS.items():
+        for c in cities:
+            if re.search(rf"(?<![가-힣]){c}(?=시|군|대|과학|보건|교육|의료|산업|$|[^가-힣])", org):
+                found.add(region)
     return found
 
 
@@ -84,6 +107,10 @@ def is_relevant(n: Notice) -> bool:
         return has_g2b_ai(n.title) and (
             has_keyword(text, config.G2B_FOCUS_KEYWORDS) or has_keyword(text, config.G2B_RND_KEYWORDS)
             or has_keyword(n.title, config.G2B_SOLUTION_KEYWORDS))
+    if n.source == "g2b" and n.org:
+        # 나라장터는 수요기관 위치에서 용역을 수행하는 경우가 많아, 수요기관 이름의 시·도·시군도 봅니다.
+        # (공고기관인 'OO지방조달청'은 계약만 맡는 곳이라 보지 않습니다.)
+        found |= org_regions(n.org.split(" / ")[0])
     if n.source in ("bizinfo", "kstartup"):
         text = " ".join([n.title, n.summary, n.extra.get("category", ""), n.extra.get("hashtags", "")])
         keywords = config.MAIN_KEYWORDS + [k for _, kws in config.FIELD_RULES for k in kws]
@@ -173,7 +200,7 @@ def _watch_reason(n: Notice, reason: str) -> str | None:
         kw = next((k for k in config.OVERSEAS_KEYWORDS if has_keyword(n.title, [k])), "해외")
         return f"해외 사업 - 해외에서 수행·진출하는 사업으로 보임('{kw}')"
     if reason.startswith("수행 불가 지역"):
-        return reason.replace("수행 불가 지역(", "수행 불가 지역 - ").rstrip(")") + " 소재·수행 사업 (서울·충북·전국만 가능)"
+        return reason.replace("수행 불가 지역(", "수행 불가 지역 - ").rstrip(")") + f" 소재·수행 사업 ({config.ALLOWED_REGION_TEXT}만 가능)"
     return None
 
 
@@ -198,3 +225,21 @@ def watch_list(dropped, now: datetime | None = None) -> list[Notice]:
             n.extra["watch_reason"] = why
             out.append(n)
     return out
+
+
+def _region_of(name: str) -> set[str]:
+    return org_regions(name)
+
+
+def apply_bid_regions(kept: list[Notice], watch: list[Notice]):
+    """나라장터 투찰 지역제한(본사 소재지)이 우리 가능 지역을 하나도 포함하지 않으면 참고 목록으로 옮깁니다."""
+    stay = []
+    for n in kept:
+        names = n.extra.get("bid_regions") or []
+        regions = set().union(*(_region_of(x) for x in names)) if names else set()
+        if names and regions and not regions & config.ALLOWED_REGIONS:
+            n.extra["watch_reason"] = f"투찰 지역제한 - {', '.join(names)} 업체만 입찰 가능 (본사 소재지 기준)"
+            watch = watch + [n]
+        else:
+            stay.append(n)
+    return stay, watch
