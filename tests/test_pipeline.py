@@ -164,7 +164,7 @@ def test_report_format():
     assert "● AI 분야" in text
     assert "1. AI 교육 운영 용역" in text
     assert "- 발주부서 : 충북교육청" in text
-    assert "- 예산 : 1억원" in text
+    assert "- 사업비 : 1억원" in text
     assert "- 마감일 : 2027-02-01 10:00" in text
     assert "- 신청대상 : 공고문 확인 필요" in text
     assert "그 외 새 공고 1건 (적합도 낮음)" in text
@@ -208,7 +208,7 @@ def test_g2b_education_rnd_only(title, expected):
 def test_g2b_rnd_flag_and_missing_budget_shown():
     kept, _ = filters.select([n("AI 알고리즘 성능검증 연구 용역", source="g2b", deadline=datetime(2027, 2, 1))], NOW)
     assert kept[0].flags == ["R&D"]
-    assert "- 예산 : 공고문 확인 필요" in report.build(kept, {}, NOW)
+    assert "- 사업비 : 공고문 확인 필요" in report.build(kept, {}, NOW)
 
 
 def test_markdown_report_has_clickable_links():
@@ -324,14 +324,14 @@ def test_watch_list_shows_high_fit_with_reason():
     watch = filters.watch_list(dropped, NOW)
     reasons = {w.title[:5]: w.extra["watch_reason"] for w in watch}
     assert len(watch) == 3
-    assert reasons["[글로컬]"] == "사업비 5천만 원 이하(예산 3,000만원)"
+    assert reasons["[글로컬]"] == "사업비 5천만 원 이하(3,000만원)"
     assert reasons["베트남 현"].startswith("해외 사업 - ") and "'베트남'" in reasons["베트남 현"]
     assert reasons["[부산] "].startswith("수행 불가 지역 - 부산")
     text = report.build(kept, {}, NOW, watch=watch)
     assert "참고: 적합도는 높지만 적합하지 않은 사유가 있는 공고 3건" in text
-    assert "  사유: 사업비 5천만 원 이하(예산 3,000만원)" in text
+    assert "  사유: 사업비 5천만 원 이하(3,000만원)" in text
     md = report.build_markdown(kept, {}, NOW, watch=watch)
-    assert "**사유: 사업비 5천만 원 이하(예산 3,000만원)**" in md
+    assert "**사유: 사업비 5천만 원 이하(3,000만원)**" in md
 
 
 def test_link_outside_template_and_short_deadline_not_scored():
@@ -392,3 +392,27 @@ def test_g2b_platform_development_bonus():
     x = n("AI 학습 플랫폼 개발 용역", source="g2b")
     filters.select([x], NOW)
     assert "플랫폼 개발(+2)" in x.fit_reasons
+
+
+def test_g2b_bid_limits_go_to_special_notes():
+    detail = {
+        "dmItemMap": {
+            "rgnLmtYn": "Y", "rgnLmtCn": "[서울특별시]", "lcnsLmtYn": "Y", "prfmncLmtYn": "N",
+            "intpLmtCn": "&lt;p&gt;[ &lt;a href=&#x27;http://x&#x27;&gt;정보통신공사업&#40;0036&#41;&lt;/a&gt;과 "
+                         "&lt;a href=&#x27;http://y&#x27;&gt;소프트웨어사업자&#40;컴퓨터관련서비스사업&#41;&#40;1468&#41;&lt;/a&gt; ] "
+                         "업종을 등록한 업체 &lt;/p&gt;",
+        },
+        "dmItemLmtList1": [{"bidLmtUntyNm": "서울특별시"}],
+    }
+    limits = g2b.limits_from_detail(detail)
+    assert limits == [
+        "투찰제한(지역) : 서울특별시 (본사 소재지 기준)",
+        "투찰제한(업종) : [ 정보통신공사업(0036)과 소프트웨어사업자(컴퓨터관련서비스사업)(1468) ] 업종을 등록한 업체",
+    ]
+    assert g2b.limits_from_detail({"dmItemMap": {"rgnLmtYn": "N", "lcnsLmtYn": "N"}}) == []
+    x = n("AI 챗봇 구축 용역", source="g2b", budget=100_000_000, deadline=datetime(2027, 3, 1))
+    kept, _ = filters.select([x], NOW)
+    x.extra["bid_limits"] = limits
+    text = report.build(kept, {}, NOW)
+    assert "※ 투찰제한(지역) : 서울특별시 (본사 소재지 기준)" in text
+    assert "※ 투찰제한(업종) : [ 정보통신공사업(0036)과" in text
