@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>공고리서치 사용 설명서</title>
+<style>
+  :root { --bg: #f6f7f9; --card: #fff; --ink: #1d2433; --sub: #5d6678; --line: #e4e7ec;
+    --accent: #2f5bea; --accent-soft: #eaf0ff; --warn: #c2410c; --warn-soft: #fff1e7; --ok: #15803d; --ok-soft: #e9f7ee; --muted-soft: #f1f3f6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #12151b; --card: #1b2029; --ink: #e8ebf1; --sub: #9aa3b5; --line: #2b323e;
+      --accent: #7c9bff; --accent-soft: #1f2a48; --warn: #fb923c; --warn-soft: #3a2416; --ok: #4ade80; --ok-soft: #173024; --muted-soft: #232935; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.7 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 20px 16px 60px; }
+  a { color: var(--accent); }
+  .back { display: inline-block; font-size: 14px; margin-bottom: 14px; text-decoration: none; }
+  h1 { font-size: 24px; margin: 0 0 6px; letter-spacing: -0.3px; }
+  .lead { color: var(--sub); margin: 0 0 20px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin-bottom: 12px; }
+  h2 { font-size: 17px; margin: 0 0 8px; }
+  ul, ol { margin: 6px 0; padding-left: 20px; }
+  li { margin-bottom: 4px; }
+  .note { border-radius: 8px; padding: 10px 12px; margin-top: 10px; font-size: 14px; }
+  .note.warn { background: var(--warn-soft); color: var(--warn); }
+  .note.info { background: var(--accent-soft); color: var(--accent); }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; margin-top: 6px; }
+  td, th { border-bottom: 1px solid var(--line); padding: 6px 4px; text-align: left; vertical-align: top; }
+  th { color: var(--sub); font-weight: 500; }
+  .tag { font-size: 12px; padding: 2px 8px; border-radius: 6px; background: var(--muted-soft); color: var(--sub); white-space: nowrap; }
+  .tag.hot { background: var(--warn-soft); color: var(--warn); font-weight: 600; }
+  .tag.fit { background: var(--ok-soft); color: var(--ok); }
+  .tag.site { background: var(--accent-soft); color: var(--accent); }
+  b.red { color: var(--warn); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← 공고리서치로 돌아가기</a>
+  <h1>공고리서치 사용 설명서</h1>
+  <p class="lead">정부지원사업·용역 공고 6개 사이트에서 우리 팀에 맞는 <b>새 공고</b>를 매일 자동으로 모아 보여주는 페이지예요.</p>
+
+  <section>
+    <h2>1. 언제 바뀌나요?</h2>
+    <ul>
+      <li><b>평일 오후 5시 3분 수집이 끝나면 페이지가 자동으로 바뀌어요.</b> GitHub 사정으로 몇 분~수십 분 늦을 수 있어요.</li>
+      <li>보여주는 공고: <b>전 영업일 17:00 ~ 오늘 17:00</b>에 새로 올라온 공고
+        <ul>
+          <li>예) 수요일 페이지 = 화요일 17:00 ~ 수요일 17:00 등록 공고</li>
+          <li>월요일 페이지 = 금요일 17:00부터 (금·토·일 포함)</li>
+        </ul>
+      </li>
+      <li>오후 5시 전에 보이는 내용은 중간 확인용이에요. <b>5시 3분 수집 때 오늘 17:00까지 올라온 공고로 다시 정리돼요.</b></li>
+      <li>공휴일은 따로 계산하지 않아요. 연휴 다음 날에는 전 영업일 기준으로 보여줘요.</li>
+      <li>지난 날짜는 맨 위 <b>날짜 선택</b> 칸에서 골라 볼 수 있어요. (최근 60일)</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>2. 어떤 사이트를 보나요?</h2>
+    <table>
+      <tr><th>탭</th><th>사이트</th></tr>
+      <tr><td>나라장터</td><td>나라장터 — AI·AX 교육·R&amp;D 용역, AI 플랫폼·솔루션 구축·고도화 용역 (구매·시설 제외)</td></tr>
+      <tr><td>지원사업</td><td>기업마당, K-스타트업</td></tr>
+      <tr><td>R&amp;D</td><td>NIPA, SMTECH, IRIS</td></tr>
+    </table>
+    <p>지역은 <b>서울·충북·전국</b>, 사업비는 <b>5천만 원 초과</b>(예산이 안 나온 공고는 포함)만 기본으로 보여줘요.</p>
+  </section>
+
+  <section>
+    <h2>3. 화면 보는 법</h2>
+    <ol>
+      <li><b>맨 위 숫자 칸</b>: 사이트별로 오늘 적합도 높은 새 공고가 몇 건인지 보여줘요.</li>
+      <li><b>탭</b>: 나라장터 · 지원사업 · R&amp;D · 참고 · 그 외</li>
+      <li><b>공고 카드</b>
+        <ul>
+          <li>왼쪽 위 표시: <span class="tag site">사이트</span> <span class="tag">분야</span> <span class="tag hot">기한 짧음 D-6</span> <span class="tag fit">적합도 7점</span></li>
+          <li>오른쪽 위: 공고 <b>등록 일자와 시간</b> (날짜만 알려주는 사이트는 '시간 미표기')</li>
+          <li>발주처 · 예산 · 마감일 · 적합도 근거</li>
+          <li><b>[공고 바로가기]</b>: 원래 공고 페이지 열기</li>
+          <li><b>[템플릿 복사]</b>: 공고리서치 양식(◎ 나라장터 공고리서치_날짜 …)으로 복사돼요. 메신저나 노션에 바로 붙여넣으면 돼요.</li>
+          <li><b>[○○ 템플릿 전체 복사]</b>: 그 탭의 공고를 한 번에 복사</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="note info">'기한 짧음'은 마감까지 14일 미만이라는 표시예요. 적합도 점수에는 넣지 않아요.</div>
+  </section>
+
+  <section>
+    <h2>4. 적합도 점수 (만점 9점)</h2>
+    <table>
+      <tr><th>항목</th><th>점수</th></tr>
+      <tr><td>AI·AX 관련 (AI, AX, 생성형, LLM, 디지털전환 등)</td><td>+3</td></tr>
+      <tr><td>교육 운영 (교육, 강의, 연수, 캠프, 역량강화 등)</td><td>+2</td></tr>
+      <tr><td>공급기업·수행기관 (바우처, 공급기업, 운영기관 모집 등)</td><td>+2</td></tr>
+      <tr><td>사업화·R&amp;D·솔루션 (R&amp;D, 플랫폼, 구축, 고도화 등)</td><td>+1</td></tr>
+      <tr><td>예산 1억 원 이상</td><td>+1</td></tr>
+    </table>
+    <ul>
+      <li><b>4점 이상</b>이면 각 탭에 보여줘요. 3점 이하는 '그 외' 탭에 있어요.</li>
+      <li>지원사업·R&amp;D 공고는 소상공인(-3), 초기·예비창업(-2), 개인·학생 대상(-2), 설명회 같은 행사(-1)면 점수를 깎아요.</li>
+      <li><b>공고명만 보고 매긴 1차 점수</b>예요. 최종 판단은 공고문을 보고 해 주세요.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>5. '참고' 탭</h2>
+    <p>적합도는 높지만 <b>적합하지 않은 사유</b>가 있어 빠진 공고예요. 사유를 보고 직접 판단해 주세요.</p>
+    <ul>
+      <li>해외 사업 — 공고명에 '글로벌', '국외', '해외' 등이 있어 해외에서 수행·진출하는 사업으로 보이는 경우</li>
+      <li>수행 불가 지역 — 서울·충북·전국 외 지역 사업</li>
+      <li>사업비 5천만 원 이하</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>6. 노션 자동 정리</h2>
+    <p>적합도 높은 새 공고는 평일 저녁(오후 6시 13분 시작)에 공고문·과업지시서를 읽어 노션 「아카이빙 DB」에 공고리서치 양식 + 유의사항 + 체크리스트로 정리돼요. 지원이 불가능한 조건이 확실한 공고는 올리지 않아요.</p>
+  </section>
+
+  <section>
+    <h2>7. 꼭 알아주세요</h2>
+    <div class="note warn">
+      <b>'미수집'이 며칠 계속 보이면 페이지 담당자에게 알려주세요.</b><br>
+      각 사이트의 공식 API가 아니라 웹페이지를 읽는 방식이라, 사이트가 화면 구조를 바꾸면 그 사이트만 못 불러올 수 있어요.
+      그런 날은 맨 위 숫자 칸에 <b class="red">미수집</b>이 표시되고, 다른 사이트는 그대로 수집돼요. 하루 정도는 사이트 일시 장애일 수 있어요.
+    </div>
+    <ul>
+      <li><b>링크는 하나로 고정</b>이에요. 내용이 바뀌어도 주소는 그대로라 즐겨찾기해 두고 쓰시면 돼요. 예전 화면이 보이면 새로고침해 주세요.</li>
+      <li>링크만 있으면 로그인 없이 볼 수 있어요. 공개된 공고만 모으지만, 외부에 퍼뜨리지는 말아 주세요.</li>
+      <li>기준(키워드, 지역, 금액 등) 변경이 필요하면 담당자에게 말씀해 주세요.</li>
+    </ul>
+  </section>
+</div>
+</body>
+</html>

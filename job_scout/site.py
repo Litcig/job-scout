@@ -10,6 +10,7 @@ from pathlib import Path
 
 KEEP_DAYS = 60
 TEMPLATE = Path(__file__).with_name("site_template.html")
+GUIDE = Path(__file__).with_name("site_guide.html")
 
 
 def build(reports: Path, out: Path) -> Path:
@@ -20,6 +21,7 @@ def build(reports: Path, out: Path) -> Path:
     html = TEMPLATE.read_text(encoding="utf-8").replace("/*DATA*/[]", data)
     out.mkdir(parents=True, exist_ok=True)
     (out / "index.html").write_text(html, encoding="utf-8")
+    (out / "guide.html").write_text(GUIDE.read_text(encoding="utf-8"), encoding="utf-8")
     (out / ".nojekyll").write_text("", encoding="utf-8")
     return out / "index.html"
 
