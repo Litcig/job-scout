@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import sys
+import time
 from datetime import datetime
 from pathlib import Path
 
@@ -11,6 +12,36 @@ import json
 from . import config, filters, report, window
 from .sources import COLLECTORS
 from .sources import g2b as g2b_source
+
+
+RETRIES = 2
+RETRY_WAIT = 60  # 초
+
+
+def keep_previous(site: dict, previous: dict | None, failed: set[str]) -> dict:
+    """수집에 실패한 사이트는 같은 날 앞서 성공한 결과를 그대로 보여줍니다(페이지가 비지 않게)."""
+    if not previous or not failed:
+        return site
+    import copy
+    site = copy.deepcopy(site)
+    names = {name: key for key, name in config.SITES}
+    old_counts = {c["site"]: c for c in previous.get("counts", [])}
+    for c in site["counts"]:
+        key = names.get(c["site"])
+        old = old_counts.get(c["site"])
+        if key in failed and old and not old.get("status"):
+            c["count"] = old["count"]
+            c["note"] = f"이번 수집 실패 - {previous.get('updated', '')[-5:]} 수집 결과 표시"
+            c["kept"] = True
+    kept_keys = {names[c["site"]] for c in site["counts"] if c.get("kept")}
+    if not kept_keys:
+        return site
+    old_groups = {g["title"]: g for g in previous.get("groups", [])}
+    for g in site["groups"]:
+        g["items"] += [i for i in old_groups.get(g["title"], {}).get("items", []) if i.get("source") in kept_keys]
+    site["watch"] += [i for i in previous.get("watch", []) if i.get("source") in kept_keys]
+    site["low"] += [i for i in previous.get("low", []) if i.get("source") in kept_keys]
+    return site
 
 
 def main(argv=None) -> int:
@@ -38,16 +69,23 @@ def main(argv=None) -> int:
         if key not in wanted:
             status[key] = "이번 실행에서 제외"
             continue
-        try:
-            items = COLLECTORS[key].collect(days=args.days, now=now)
-            note = getattr(COLLECTORS[key], "LAST_NOTE", "")
-            if note:
-                notes[key] = note
-            print(f"[{key}] {len(items)}건 수집" + (f" ({note})" if note else ""), file=sys.stderr)
-            collected.extend(items)
-        except Exception as e:  # 한 사이트가 실패해도 나머지는 계속합니다
-            status[key] = str(e)
-            print(f"[{key}] 수집 실패: {e}", file=sys.stderr)
+        # 사이트가 잠깐 안 될 때가 있어서, 실패하면 1분·2분 뒤 다시 시도합니다.
+        for attempt in range(RETRIES + 1):
+            try:
+                items = COLLECTORS[key].collect(days=args.days, now=now)
+                note = getattr(COLLECTORS[key], "LAST_NOTE", "")
+                if note:
+                    notes[key] = note
+                print(f"[{key}] {len(items)}건 수집" + (f" ({note})" if note else ""), file=sys.stderr)
+                collected.extend(items)
+                status.pop(key, None)
+                break
+            except Exception as e:  # 한 사이트가 실패해도 나머지는 계속합니다
+                status[key] = str(e)
+                print(f"[{key}] 수집 실패({attempt + 1}번째): {e}", file=sys.stderr)
+                if attempt < RETRIES:
+                    time.sleep(RETRY_WAIT * (attempt + 1))
+    failed = {k for k in status if k in COLLECTORS and k in wanted}
 
     out = Path(args.out) if args.out != "-" else None
     span = None
@@ -85,7 +123,9 @@ def main(argv=None) -> int:
              "notices": report.to_json(kept, now, span)}, ensure_ascii=False, indent=1), encoding="utf-8")
         # 웹페이지(GitHub Pages)용 날짜별 데이터
         (out / "data").mkdir(exist_ok=True)
-        (out / "data" / f"{now:%Y-%m-%d}.json").write_text(json.dumps(
-            report.to_site_data(kept, status, now, notes, span, watch), ensure_ascii=False, indent=1), encoding="utf-8")
+        day_file = out / "data" / f"{now:%Y-%m-%d}.json"
+        previous = json.loads(day_file.read_text(encoding="utf-8")) if day_file.exists() else None
+        site = keep_previous(report.to_site_data(kept, status, now, notes, span, watch), previous, failed)
+        day_file.write_text(json.dumps(site, ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"저장: {path}, {out / 'README.md'}", file=sys.stderr)
     return 0
