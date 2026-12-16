@@ -179,3 +179,9 @@ def test_report_shows_note():
     from job_scout import report
     text = report.build([], {}, NOW, {"bizinfo": "1페이지까지만 수집, 이후 접속 끊김"})
     assert "2. 기업마당 - 없음 (1페이지까지만 수집, 이후 접속 끊김)" in text
+
+
+def test_g2b_link_uses_bid_notice_number():
+    from job_scout.sources import g2b as g
+    n = g.web_to_notice(g2b_row(bidPbancUntyNo="R26BK01907531", bidPbancUntyOrd="000"))
+    assert "bidPbancNo=R26BK01907531&bidPbancOrd=000" in n.url

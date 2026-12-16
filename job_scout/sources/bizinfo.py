@@ -11,7 +11,7 @@ import time
 import urllib.parse
 
 from ..models import Notice
-from ..util import WebSession, clean_text, http_get_json, last_date_in
+from ..util import WebSession, clean_text, http_get_json, last_date_in, parse_posted
 
 SOURCE = "bizinfo"
 API_URL = "https://www.bizinfo.go.kr/uss/rss/bizinfoApi.do"
@@ -79,6 +79,7 @@ def parse_web(html: str) -> list[Notice]:
         period = cells[pi] if pi is not None else ""
         after = cells[pi + 1:pi + 3] if pi is not None else []
         orgs = [c for c in after if c and not re.fullmatch(r"[\d,.-]+", c)]
+        reg = next((c for c in (cells[pi + 1:] if pi is not None else []) if re.fullmatch(r"\d{4}[-.]\d{2}[-.]\d{2}", c)), "")
         category = cells[ti - 1] if ti >= 1 and not cells[ti - 1].isdigit() else ""
         href = clean_text(link.group(1))
         if not href.startswith("http"):
@@ -94,6 +95,7 @@ def parse_web(html: str) -> list[Notice]:
             deadline_text=period or "공고문 참조",
             summary=f"지원분야: {category}" if category else "공고문 참조",
             target="공고문 참조",
+            posted=parse_posted(reg)[0],
             extra={"category": category, "pblanc_id": pid.group(1) if pid else href},
         ))
     return out

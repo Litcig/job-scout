@@ -7,7 +7,7 @@ from __future__ import annotations
 import re
 
 from ..models import Notice
-from ..util import clean_text, http_text, last_date_in
+from ..util import clean_text, http_text, last_date_in, parse_posted
 
 SOURCE = "smtech"
 SITE = "https://www.smtech.go.kr"
@@ -43,6 +43,7 @@ def parse(html: str) -> tuple[list[Notice], int]:
             deadline_text=period,
             summary=f"R&D 사업: {program} ({status})" if program else f"R&D 공고 ({status})",
             target="공고문 참조",
+            posted=parse_posted(clean_text(cells[5]) if len(cells) > 5 else "")[0],
             extra={"category": f"R&D {program}", "status": status},
         ))
     return out, total

@@ -7,7 +7,7 @@ from __future__ import annotations
 import re
 
 from ..models import Notice
-from ..util import clean_text, http_text, last_date_in
+from ..util import clean_text, http_text, last_date_in, parse_posted
 
 SOURCE = "nipa"
 SITE = "https://www.nipa.kr"
@@ -29,6 +29,8 @@ def parse(html: str) -> tuple[list[Notice], int]:
             continue
         program = clean_text((re.search(r'class="box[^"]*">(.*?)</span>', row, re.S) or [None, ""])[1])
         period = clean_text((re.search(r"신청기간\s*:\s*(.*?)</span>", row, re.S) or [None, ""])[1])
+        cells = re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)
+        reg = clean_text(cells[-1]) if cells else ""
         title = clean_text(re.sub(r"<!--.*?-->", "", link.group(2), flags=re.S))
         out.append(Notice(
             source=SOURCE,
@@ -40,6 +42,7 @@ def parse(html: str) -> tuple[list[Notice], int]:
             deadline_text=period or status,
             summary=f"사업: {program}" if program else "공고문 참조",
             target="공고문 참조",
+            posted=parse_posted(reg)[0],
             extra={"category": program, "status": status},
         ))
     return out, len(rows)
