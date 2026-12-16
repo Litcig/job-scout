@@ -172,3 +172,44 @@ def to_json(kept: list[Notice], now: datetime, span) -> list[dict]:
         "fit": n.fit, "fit_reasons": n.fit_reasons, "flags": n.flags,
         "group": next(t for t, sites, *_ in GROUPS if n.source in sites),
     } for n in sorted(high, key=_sort_key)]
+
+
+def _item(n: Notice, now: datetime, group=None) -> dict:
+    d = {
+        "site": SITE_NAMES.get(n.source), "source": n.source, "title": n.title, "url": n.url,
+        "org": n.org, "budget": format_krw(n.budget), "deadline": _deadline(n),
+        "deadline_iso": n.deadline.isoformat() if n.deadline else None,
+        "posted": n.posted.isoformat() if n.posted else None, "field": n.field_name,
+        "fit": n.fit, "fit_reasons": [r.split("(")[0] for r in n.fit_reasons], "flags": n.flags,
+        "special": _special(n, now),
+    }
+    if group:
+        title, sites, *opts = group
+        d["group"] = title
+        d["template"] = template_block(title, sites, *opts, [n], now)
+    if n.extra.get("watch_reason"):
+        d["watch_reason"] = n.extra["watch_reason"]
+    return d
+
+
+def to_site_data(kept: list[Notice], status: dict[str, str], now: datetime, notes=None,
+                 span=None, watch: list[Notice] | None = None) -> dict:
+    """웹페이지(GitHub Pages)가 읽는 하루치 보고서 데이터."""
+    high, low = _split(kept)
+    groups = []
+    for g in GROUPS:
+        items = sorted((n for n in high if n.source in g[1]), key=_sort_key)
+        groups.append({"title": g[0], "items": [_item(n, now, g) for n in items],
+                       "template": template_block(*g, items, now)})
+    counts = []
+    for key, name in config.SITES:
+        high_n = sum(1 for n in high if n.source == key)
+        counts.append({"site": name, "count": high_n, "status": (status or {}).get(key, ""),
+                       "note": (notes or {}).get(key, "")})
+    return {
+        "date": f"{now:%Y-%m-%d}", "updated": f"{now:%Y-%m-%d %H:%M}",
+        "window": [_when(span[0]), _when(span[1])] if span else None,
+        "counts": counts, "groups": groups,
+        "watch": [_item(n, now) for n in sorted(watch or [], key=_sort_key)],
+        "low": [_item(n, now) for n in low],
+    }
