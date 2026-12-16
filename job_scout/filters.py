@@ -22,6 +22,11 @@ def has_keyword(text: str, keywords) -> bool:
     return False
 
 
+def has_g2b_ai(title: str) -> bool:
+    """'AI', 'AX' 단어 또는 'HyperAI', 'OpenAI' 처럼 소문자 뒤에 붙은 AI 도 인정합니다."""
+    return has_keyword(title, config.G2B_KEYWORDS) or bool(re.search(r"(?<=[a-z])AI(?![A-Za-z])", title))
+
+
 def _g2b_text(title: str) -> str:
     """'AI연구원', '연구소' 같은 기관 이름 속 '연구'가 R&D로 잘못 잡히지 않게 지웁니다."""
     return re.sub(r"연구(원|소|센터|단지|재단|회)", " ", title)
@@ -62,13 +67,10 @@ def exclusion_reason(n: Notice, now: datetime) -> str | None:
     ai_ax = config.FIELD_RULES[0][1] + config.FIELD_RULES[1][1]
     if has_keyword(n.title, config.UNRELATED_KEYWORDS) and not has_keyword(n.title, ai_ax):
         return "무관 분야"
-    if n.source == "g2b" and (
-            has_keyword(n.title, config.G2B_EXCLUDE_KEYWORDS)
-            or (has_keyword(n.title, config.G2B_BUILD_KEYWORDS)
-                and not has_keyword(_g2b_text(n.title), config.G2B_CONTENT_KEYWORDS))):
-        return "구매·구축 용역"
+    if n.source == "g2b" and has_keyword(n.title, config.G2B_EXCLUDE_KEYWORDS):
+        return "구매·시설 용역"
     if not is_relevant(n):
-        return "교육·R&D 아님" if n.source == "g2b" and has_keyword(n.title, config.G2B_KEYWORDS) else "키워드 무관"
+        return "교육·R&D·AI솔루션 아님" if n.source == "g2b" and has_keyword(n.title, config.G2B_KEYWORDS) else "키워드 무관"
     return None
 
 
@@ -76,10 +78,11 @@ def is_relevant(n: Notice) -> bool:
     """사이트별 수집 범위에 맞는지 봅니다."""
     if n.source == "g2b":
         # 검색은 부분일치라서, 공고명에 AI/AX가 단어로 들어 있는지 다시 확인하고
-        # 교육 또는 R&D 관련 용역만 남깁니다.
+        # 교육·R&D 관련 또는 AI 플랫폼·솔루션 구축·고도화 용역만 남깁니다.
         text = _g2b_text(n.title)
-        return has_keyword(n.title, config.G2B_KEYWORDS) and (
-            has_keyword(text, config.G2B_FOCUS_KEYWORDS) or has_keyword(text, config.G2B_RND_KEYWORDS))
+        return has_g2b_ai(n.title) and (
+            has_keyword(text, config.G2B_FOCUS_KEYWORDS) or has_keyword(text, config.G2B_RND_KEYWORDS)
+            or has_keyword(n.title, config.G2B_SOLUTION_KEYWORDS))
     if n.source in ("bizinfo", "kstartup"):
         text = " ".join([n.title, n.summary, n.extra.get("category", ""), n.extra.get("hashtags", "")])
         keywords = config.MAIN_KEYWORDS + [k for _, kws in config.FIELD_RULES for k in kws]
@@ -103,10 +106,14 @@ def fit_score(n: Notice) -> tuple[int, list[str]]:
     if n.source == "g2b":
         text = _g2b_text(text)
     score, reasons = 0, []
-    for points, reason, keywords in config.FIT_RULES + config.FIT_PENALTIES:
+    rules = config.FIT_RULES + ([] if n.source == "g2b" else config.FIT_PENALTIES)
+    for points, reason, keywords in rules:
         if has_keyword(text, keywords):
             score += points
             reasons.append(f"{reason}({points:+d})")
+    if n.source == "g2b" and "AI·AX(+3)" not in reasons and has_g2b_ai(text):
+        score += 3
+        reasons.insert(0, "AI·AX(+3)")
     if n.source in config.RND_SOURCES and not any(r.startswith("사업화·R&D") for r in reasons):
         score += 1
         reasons.append("R&D(+1)")
