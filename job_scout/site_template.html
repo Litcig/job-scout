@@ -162,7 +162,7 @@ function group(g) {
 }
 function watch() {
   const m = $("#main");
-  const bar = el("div", "bar"); bar.append(el("p", null, "적합도는 높지만 해외·지역·예산 사유로 빠진 공고예요. 노션 자동 정리에는 들어가지 않아요.")); m.append(bar);
+  const bar = el("div", "bar"); bar.append(el("p", null, "적합도는 높지만 해외·지역·예산 사유로 빠진 공고예요.")); m.append(bar);
   if (!day.watch.length) m.append(el("div", "empty", "해당 공고가 없어요"));
   day.watch.forEach((n) => m.append(card(n, { watch: true })));
 }
