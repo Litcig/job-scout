@@ -361,6 +361,7 @@ def test_site_page_built_from_daily_data(tmp_path):
     assert g2b["items"][0]["template"].startswith("◎ 나라장터 공고리서치_261215")
     assert "http" not in g2b["items"][0]["template"]  # 링크는 템플릿 밖 버튼으로
     assert data["watch"][0]["watch_reason"].startswith("해외 사업")
+    assert "posted_has_time" in g2b["items"][0]
     (tmp_path / "data").mkdir()
     (tmp_path / "data" / "2026-12-15.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     html = site.build(tmp_path, tmp_path / "site").read_text(encoding="utf-8")
