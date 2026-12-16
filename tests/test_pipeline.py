@@ -308,3 +308,40 @@ def test_fit_score(title, source, high):
 def test_parse_posted(text, expected):
     from job_scout.util import parse_posted
     assert parse_posted(text) == expected
+
+
+def test_watch_list_shows_high_fit_with_reason():
+    kept, dropped = filters.select([
+        n("[글로컬][AI기본교육] 2026 동계방학 AI 교수학습 설계 집중캠프 운영 업체 선정", source="g2b",
+          budget=30_000_000, deadline=datetime(2026, 12, 29, 14), org="건국대학교"),
+        n("베트남 현지 AI 교육 운영 용역", source="g2b", budget=200_000_000),  # 해외 수행
+        n("[부산] AI 바우처 공급기업 모집"),                                # 지역
+        n("2026 사무용품 구매", source="g2b", budget=10_000_000),          # 예산 아니어도 빠질 공고
+        n("동네 축제 지원사업 안내", budget=10_000_000),                  # 적합도 낮음
+        n("해외 AI 교육 운영 용역", source="g2b", deadline=datetime(2026, 12, 1)),  # 마감
+    ], NOW)
+    assert kept == []
+    watch = filters.watch_list(dropped, NOW)
+    reasons = {w.title[:5]: w.extra["watch_reason"] for w in watch}
+    assert len(watch) == 3
+    assert reasons["[글로컬]"] == "사업비 5천만 원 이하(예산 3,000만원)"
+    assert reasons["베트남 현"].startswith("해외 사업 - ") and "'베트남'" in reasons["베트남 현"]
+    assert reasons["[부산] "].startswith("수행 불가 지역 - 부산")
+    text = report.build(kept, {}, NOW, watch=watch)
+    assert "참고: 적합도는 높지만 적합하지 않은 사유가 있는 공고 3건" in text
+    assert "  사유: 사업비 5천만 원 이하(예산 3,000만원)" in text
+    md = report.build_markdown(kept, {}, NOW, watch=watch)
+    assert "**사유: 사업비 5천만 원 이하(예산 3,000만원)**" in md
+
+
+def test_link_outside_template_and_short_deadline_not_scored():
+    a = n("AI 교육 운영 용역", source="g2b", budget=100_000_000, deadline=datetime(2026, 12, 20))
+    b = n("AI 교육 운영 용역2", source="g2b", budget=100_000_000, deadline=datetime(2027, 3, 20))
+    kept, _ = filters.select([a, b], NOW)
+    assert a.fit == b.fit  # 기한 짧음은 점수에 넣지 않음
+    text = report.build(kept, {}, NOW)
+    block = text[text.index("◎ 나라장터"):text.index("바로가기")]
+    assert "링크" not in block and "http" not in block
+    assert "※ 기한 짧음 (마감까지 5일)" in block
+    assert "적합도" not in block
+    assert "- AI 교육 운영 용역: http://x" in text

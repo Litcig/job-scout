@@ -9,6 +9,7 @@ from datetime import datetime
 
 from . import config
 from .models import Notice
+from .util import format_krw
 
 
 def has_keyword(text: str, keywords) -> bool:
@@ -51,19 +52,19 @@ def detect_regions(n: Notice) -> set[str]:
     return found
 
 
-def exclusion_reason(n: Notice, now: datetime) -> str | None:
-    """제외해야 하면 그 이유를, 포함하면 None을 돌려줍니다."""
+def exclusion_reason(n: Notice, now: datetime, skip=()) -> str | None:
+    """제외해야 하면 그 이유를, 포함하면 None을 돌려줍니다. skip 에 든 검사(overseas, region, budget)는 건너뜁니다."""
     if n.deadline and n.deadline < now:
         return "마감"
     if re.fullmatch(r"(?i)\s*(test|테스트|시험)\s*\d*\s*", n.title):
         return "시험용 공고"
-    if has_keyword(n.title, config.OVERSEAS_KEYWORDS):
-        return "해외 사업"
+    if "overseas" not in skip and has_keyword(n.title, config.OVERSEAS_KEYWORDS):
+        return OVERSEAS_REASON
     regions = detect_regions(n)
-    if regions and not regions & config.ALLOWED_REGIONS:
+    if "region" not in skip and regions and not regions & config.ALLOWED_REGIONS:
         return f"수행 불가 지역({', '.join(sorted(regions))})"
-    if n.budget is not None and n.budget <= config.MIN_BUDGET:
-        return "사업비 5천만 원 이하"
+    if "budget" not in skip and n.budget is not None and n.budget <= config.MIN_BUDGET:
+        return BUDGET_REASON
     ai_ax = config.FIELD_RULES[0][1] + config.FIELD_RULES[1][1]
     if has_keyword(n.title, config.UNRELATED_KEYWORDS) and not has_keyword(n.title, ai_ax):
         return "무관 분야"
@@ -152,3 +153,42 @@ def select(notices: list[Notice], now: datetime | None = None):
             n.flags.append("R&D")
         kept.append(n)
     return kept, dropped
+
+
+BUDGET_REASON = "사업비 5천만 원 이하"
+OVERSEAS_REASON = "해외 사업"
+
+
+def _watch_reason(n: Notice, reason: str) -> str | None:
+    """'참고' 칸에 보여줄 '적합하지 않은 사유' 한 줄. 참고 대상이 아닌 제외 이유면 None."""
+    if reason == BUDGET_REASON:
+        return f"사업비 5천만 원 이하(예산 {format_krw(n.budget)})"
+    if reason == OVERSEAS_REASON:
+        kw = next((k for k in config.OVERSEAS_KEYWORDS if has_keyword(n.title, [k])), "해외")
+        return f"해외 사업 - 해외에서 수행·진출하는 사업으로 보임('{kw}')"
+    if reason.startswith("수행 불가 지역"):
+        return reason.replace("수행 불가 지역(", "수행 불가 지역 - ").rstrip(")") + " 소재·수행 사업 (서울·충북·전국만 가능)"
+    return None
+
+
+def watch_list(dropped, now: datetime | None = None) -> list[Notice]:
+    """적합도는 높지만 해외·지역·예산 같은 '적합하지 않은 사유'로 빠진 공고. 보고서 '참고' 칸에 사유와 함께 보여줍니다.
+
+    그 사유가 없었어도 다른 이유(마감, 무관 분야, 구매·시설 등)로 빠졌을 공고는 넣지 않습니다.
+    각 공고의 사유는 n.extra["watch_reason"] 에 넣습니다.
+    """
+    now = now or datetime.now()
+    out, seen = [], set()
+    for n, reason in dropped:
+        why = _watch_reason(n, reason)
+        if not why or _norm_title(n.title) in seen:
+            continue
+        if exclusion_reason(n, now, skip=("overseas", "region", "budget")):
+            continue
+        n.field_name = classify(n)
+        n.fit, n.fit_reasons = fit_score(n)
+        if n.fit >= config.FIT_THRESHOLD:
+            seen.add(_norm_title(n.title))
+            n.extra["watch_reason"] = why
+            out.append(n)
+    return out
