@@ -2,37 +2,7 @@
  "date": "2026-12-16",
  "window": [
   "2026-12-15T17:00:00",
-  "2026-12-16T12:33:29.862256"
+  "2026-12-16T13:23:32.381248"
  ],
- "notices": [
-  {
-   "site": "나라장터",
-   "source": "g2b",
-   "title": "제3기 AX 교육",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01907531&bidPbancOrd=000",
-   "org": "분당서울대학교병원",
-   "budget": "1억 6,600만원",
-   "deadline": "공고문 확인 필요",
-   "posted": "2026-12-16T09:08:00",
-   "field": "AX 분야",
-   "fit": 6,
-   "fit_reasons": [
-    "AI·AX(+3)",
-    "교육 운영(+2)",
-    "예산 1억 이상(+1)"
-   ],
-   "flags": [
-    "교육"
-   ],
-   "group": "나라장터",
-   "docs_dir": "docs/2026-12-16/01",
-   "docs": [
-    "1. 입찰공고(2026-0857).hwp.txt",
-    "1. 입찰공고(2026-0857).pdf.txt",
-    "2. 제안요청서.hwp.txt",
-    "3. 과업지시서.pdf.txt"
-   ],
-   "docs_note": ""
-  }
- ]
+ "notices": []
 }
