@@ -1,0 +1,266 @@
+{
+ "date": "2026-12-17",
+ "updated": "2026-12-17 03:45",
+ "window": [
+  "12/16(수) 17:00",
+  "12/17(목) 03:45"
+ ],
+ "counts": [
+  {
+   "site": "나라장터",
+   "count": 1,
+   "status": "",
+   "note": ""
+  },
+  {
+   "site": "기업마당",
+   "count": 0,
+   "status": "",
+   "note": ""
+  },
+  {
+   "site": "K-스타트업",
+   "count": 0,
+   "status": "",
+   "note": ""
+  },
+  {
+   "site": "NIPA",
+   "count": 0,
+   "status": "",
+   "note": ""
+  },
+  {
+   "site": "SMTECH",
+   "count": 0,
+   "status": "",
+   "note": ""
+  },
+  {
+   "site": "IRIS",
+   "count": 0,
+   "status": "",
+   "note": ""
+  }
+ ],
+ "groups": [
+  {
+   "title": "나라장터",
+   "items": [
+    {
+     "site": "나라장터",
+     "source": "g2b",
+     "title": "송원대학교 차세대 종합정보시스템 고도화 용역(취·창업 AI Career Pathway 및 통합 학생관리 체계 구축)",
+     "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01910171&bidPbancOrd=000",
+     "org": "송원대학교",
+     "budget": "8,000만원",
+     "deadline": "2026-12-28 10:00",
+     "deadline_iso": "2026-12-28T10:00:00",
+     "posted": "2026-12-16T19:35:00",
+     "posted_has_time": true,
+     "field": "AI 분야",
+     "fit": 8,
+     "fit_reasons": [
+      "AI·AX",
+      "사업화·R&D·솔루션",
+      "창업·기업 지원",
+      "플랫폼 개발"
+     ],
+     "flags": [
+      "기한 짧음",
+      "교육"
+     ],
+     "special": "기한 짧음 (마감까지 11일) / 투찰제한(업종) : [ 소프트웨어사업자(컴퓨터관련서비스사업)(1468) ] 업종을 등록한 업체",
+     "bid_limits": [
+      "투찰제한(업종) : [ 소프트웨어사업자(컴퓨터관련서비스사업)(1468) ] 업종을 등록한 업체"
+     ],
+     "group": "나라장터",
+     "template": "◎ 나라장터 공고리서치_261217\n\n● AI 분야\n\n1. 송원대학교 차세대 종합정보시스템 고도화 용역(취·창업 AI Career Pathway 및 통합 학생관리 체계 구축)\n- 발주부서 : 송원대학교\n- 사업비 : 8,000만원\n- 마감일 : 2026-12-28 10:00\n- 핵심과업 : 일반용역 / 협상에의한계약\n\n※ 기한 짧음 (마감까지 11일)\n※ 투찰제한(업종) : [ 소프트웨어사업자(컴퓨터관련서비스사업)(1468) ] 업종을 등록한 업체"
+    }
+   ],
+   "template": "◎ 나라장터 공고리서치_261217\n\n● AI 분야\n\n1. 송원대학교 차세대 종합정보시스템 고도화 용역(취·창업 AI Career Pathway 및 통합 학생관리 체계 구축)\n- 발주부서 : 송원대학교\n- 사업비 : 8,000만원\n- 마감일 : 2026-12-28 10:00\n- 핵심과업 : 일반용역 / 협상에의한계약\n\n※ 기한 짧음 (마감까지 11일)\n※ 투찰제한(업종) : [ 소프트웨어사업자(컴퓨터관련서비스사업)(1468) ] 업종을 등록한 업체"
+  },
+  {
+   "title": "지원사업",
+   "items": [],
+   "template": "◎ 지원사업 공고리서치_261217\n\n적합도 높은 새 공고 없음"
+  },
+  {
+   "title": "R&D",
+   "items": [],
+   "template": "◎ R&D 공고리서치_261217\n\n적합도 높은 새 공고 없음"
+  }
+ ],
+ "watch": [
+  {
+   "site": "나라장터",
+   "source": "g2b",
+   "title": "(긴급)앵커 사업 AI융합전공 싱가포르 피지컬 AI·미래산업 혁신 글로벌 연수 프로그램 운영 용역",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01909828&bidPbancOrd=000",
+   "org": "제주한라대학교산학협력단",
+   "budget": "1억 6,000만원",
+   "deadline": "공고문 확인 필요",
+   "deadline_iso": null,
+   "posted": "2026-12-16T17:35:00",
+   "posted_has_time": true,
+   "field": "AI 분야",
+   "fit": 6,
+   "fit_reasons": [
+    "AI·AX",
+    "교육 운영",
+    "사업비 1억 이상"
+   ],
+   "flags": [],
+   "special": "",
+   "bid_limits": [],
+   "watch_reason": "해외 사업 - 해외에서 수행·진출하는 사업으로 보임('글로벌')"
+  },
+  {
+   "site": "나라장터",
+   "source": "g2b",
+   "title": "앵커 사업 관련 AI 이커머스 인재양성 해외 교육 프로그램 운영 용역",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01909672&bidPbancOrd=001",
+   "org": "제주한라대학교산학협력단",
+   "budget": "6,700만원",
+   "deadline": "공고문 확인 필요",
+   "deadline_iso": null,
+   "posted": "2026-12-16T17:12:00",
+   "posted_has_time": true,
+   "field": "AI 분야",
+   "fit": 5,
+   "fit_reasons": [
+    "AI·AX",
+    "교육 운영"
+   ],
+   "flags": [],
+   "special": "",
+   "bid_limits": [],
+   "watch_reason": "해외 사업 - 해외에서 수행·진출하는 사업으로 보임('해외')"
+  },
+  {
+   "site": "나라장터",
+   "source": "g2b",
+   "title": "[앵커사업 1-1] AI 졸음운전 감지 시스템 시제품 제작 용역",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01909848&bidPbancOrd=000",
+   "org": "한라대학교",
+   "budget": "5,000만원",
+   "deadline": "2026-12-28 10:00",
+   "deadline_iso": "2026-12-28T10:00:00",
+   "posted": "2026-12-16T17:42:00",
+   "posted_has_time": true,
+   "field": "AI 분야",
+   "fit": 4,
+   "fit_reasons": [
+    "AI·AX",
+    "사업화·R&D·솔루션"
+   ],
+   "flags": [],
+   "special": "투찰제한(지역) : 강원특별자치도 (본사 소재지 기준) / 투찰제한(업종) : [ 산업디자인전문회사(종합디자인분야)(4444) ] 업종을 등록한 업체",
+   "bid_limits": [
+    "투찰제한(지역) : 강원특별자치도 (본사 소재지 기준)",
+    "투찰제한(업종) : [ 산업디자인전문회사(종합디자인분야)(4444) ] 업종을 등록한 업체"
+   ],
+   "watch_reason": "사업비 5천만 원 이하(5,000만원)"
+  }
+ ],
+ "low": [
+  {
+   "site": "NIPA",
+   "source": "nipa",
+   "title": "2027년 디지털콘텐츠기업 성장지원센터 운영 사업수행기관 모집 공고",
+   "url": "https://www.nipa.kr/home/2-2/17036",
+   "org": "정보통신산업진흥원(NIPA)",
+   "budget": "",
+   "deadline": "2027-01-15 15:00",
+   "deadline_iso": "2027-01-15T15:00:00",
+   "posted": "2026-12-16T00:00:00",
+   "posted_has_time": false,
+   "field": "사업화 분야",
+   "fit": 2,
+   "fit_reasons": [
+    "공급기업·수행기관"
+   ],
+   "flags": [],
+   "special": "",
+   "bid_limits": []
+  },
+  {
+   "site": "K-스타트업",
+   "source": "kstartup",
+   "title": "「2027년 초격차 스타트업 프로젝트」민간검증 트랙 대ㆍ중견기업 추천공고",
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180000",
+   "org": "창업진흥원",
+   "budget": "",
+   "deadline": "2026-12-29",
+   "deadline_iso": "2026-12-29T23:59:00",
+   "posted": "2026-12-16T00:00:00",
+   "posted_has_time": false,
+   "field": "사업화 분야",
+   "fit": 1,
+   "fit_reasons": [
+    "사업화·R&D·솔루션"
+   ],
+   "flags": [
+    "기한 짧음"
+   ],
+   "special": "기한 짧음 (마감까지 12일)",
+   "bid_limits": []
+  },
+  {
+   "site": "IRIS",
+   "source": "iris",
+   "title": "2027년도 스케일업 기술사업화 프로그램 2단계(R&D지원) 신규과제 공고",
+   "url": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025337&ancmPrg=ancmIng",
+   "org": "산업통상부 > 한국산업기술진흥원",
+   "budget": "",
+   "deadline": "2026-12-31",
+   "deadline_iso": "2026-12-31T23:59:00",
+   "posted": "2026-12-16T00:00:00",
+   "posted_has_time": false,
+   "field": "R&D 분야",
+   "fit": 1,
+   "fit_reasons": [
+    "사업화·R&D·솔루션"
+   ],
+   "flags": [],
+   "special": "",
+   "bid_limits": []
+  },
+  {
+   "site": "기업마당",
+   "source": "bizinfo",
+   "title": "2026년 스타트업 법률 및 규제애로 해소 유공 포상 후보자 모집 공고",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128420",
+   "org": "중소벤처기업부 / 창업진흥원",
+   "budget": "",
+   "deadline": "2026-12-31",
+   "deadline_iso": "2026-12-31T23:59:00",
+   "posted": "2026-12-16T00:00:00",
+   "posted_has_time": false,
+   "field": "사업화 분야",
+   "fit": 0,
+   "fit_reasons": [],
+   "flags": [],
+   "special": "",
+   "bid_limits": []
+  },
+  {
+   "site": "기업마당",
+   "source": "bizinfo",
+   "title": "2027년 1분기(56차) 사업재편지원사업 참여기업 모집 공고",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128411",
+   "org": "산업통상부 / 한국경영혁신중소기업협회",
+   "budget": "",
+   "deadline": "2027-01-14",
+   "deadline_iso": "2027-01-14T23:59:00",
+   "posted": "2026-12-16T00:00:00",
+   "posted_has_time": false,
+   "field": "사업화 분야",
+   "fit": 0,
+   "fit_reasons": [],
+   "flags": [],
+   "special": "",
+   "bid_limits": []
+  }
+ ]
+}
