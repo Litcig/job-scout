@@ -42,6 +42,15 @@ def test_overseas_excluded():
     assert reason(n("2027 글로벌 AI 진출 지원사업")) == "해외 사업"
 
 
+@pytest.mark.parametrize("title", [
+    "2026/27년 EIPP 필리핀 전자정부 클라우드 고도화 및 AI 행정 서비스 역량 강화",
+    "몽골 AI 행정 시스템 구축 ODA 사업",
+    "KOICA 우즈베키스탄 디지털 정부 역량강화 용역",
+])
+def test_overseas_countries_and_oda(title):
+    assert reason(n(title, source="g2b", budget=200_000_000)) == "해외 사업"
+
+
 def test_region_rules():
     assert reason(n("[부산] AI 바우처 지원사업")).startswith("수행 불가 지역")
     assert reason(n("[서울] AI 바우처 지원사업")) is None
