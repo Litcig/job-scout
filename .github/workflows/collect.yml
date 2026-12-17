@@ -1,5 +1,5 @@
 # 공고 자동 수집
-# - 평일 오후 5시(한국 시간) 직후에 자동으로 실행합니다. (GitHub 예약 실행은 몇 분~수십 분 늦을 수 있음)
+# - 평일 09시~19시(한국 시간) 매시간 자동으로 실행합니다. 17시 이후 실행이 그날 최종 정리입니다. (GitHub 예약 실행은 늦을 수 있음)
 # - '전 영업일 17시 ~ 오늘 17시'에 새로 올라온 공고만, 우리 팀 적합도가 높은 순서로 보여줍니다.
 # - Actions 탭 > '공고 자동 수집' > 'Run workflow' 버튼으로 언제든 바로 실행할 수 있습니다.
 # - 결과: reports/README.md (최신 보고서), reports/공고리서치_YYMMDD.txt (날짜별 보고서)
@@ -8,7 +8,10 @@ name: 공고 자동 수집
 
 on:
   schedule:
-    - cron: "3 8 * * 1-5"  # UTC 기준. 한국 시간 = UTC + 9시간 → 평일 17:03
+    # UTC 기준(한국 시간 = UTC + 9시간) → 평일 09:07 ~ 19:07 매시간.
+    # 17시 전 실행은 중간 결과, 17시 이후 실행이 그날 최종 정리입니다. GitHub 사정으로 늦게 돌아도
+    # 그날 기준(전 영업일 17:00 ~ 그날 17:00)은 바뀌지 않고, 빠진 날은 다음 실행이 채웁니다.
+    - cron: "7 0-10 * * 1-5"
   workflow_dispatch:
     inputs:
       check_url:
@@ -53,7 +56,11 @@ jobs:
 
       - name: 첨부파일 도구 준비
         continue-on-error: true
+        # 첨부파일 받기는 무거워서 17시 이후 실행(또는 점검용 실행)에서만 준비합니다.
+        env:
+          CHECK_URL: ${{ inputs.check_url }}
         run: |
+          if [ -z "$CHECK_URL" ] && [ "$(date +%H)" -lt 17 ]; then echo "17시 전이라 건너뜀"; exit 0; fi
           pip install PyMuPDF olefile
           npm install --no-save playwright@1
           npx playwright install --with-deps chromium
@@ -71,7 +78,9 @@ jobs:
         if: ${{ !inputs.check_url }}
         continue-on-error: true
         timeout-minutes: 20
-        run: python -m job_scout.attachments reports
+        run: |
+          if [ "$(date +%H)" -lt 17 ]; then echo "17시 전이라 건너뜀"; exit 0; fi
+          python -m job_scout.attachments reports
 
       - name: 보고서 저장
         if: ${{ !inputs.check_url }}
