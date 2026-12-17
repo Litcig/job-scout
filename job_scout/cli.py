@@ -14,6 +14,44 @@ from .sources import COLLECTORS
 from .sources import g2b as g2b_source
 
 
+def _report(notices, rep_now, now, span, status, notes, failed, out, show_excluded, latest, day=None):
+    """한 보고서(하루치)를 만들어 저장합니다. latest=True 면 README·latest.json(가장 최근 보고서)도 바꿉니다."""
+    day = day or rep_now.date()
+    kept, dropped = filters.select(notices, now)
+    watch = filters.watch_list(dropped, now)
+    # 보여줄 나라장터 공고만 상세 화면에서 투찰제한(지역·업종·실적)을 읽어 특이사항에 넣습니다.
+    shown = [n for n in kept if n.fit >= config.FIT_THRESHOLD] + watch
+    got = g2b_source.add_bid_limits(shown)
+    if got:
+        print(f"[g2b] 투찰제한 확인 {got}건", file=sys.stderr)
+    kept, watch = filters.apply_bid_regions(kept, watch)
+    stamp = datetime.combine(day, rep_now.time())
+    text = report.build(kept, status, stamp, notes, span, watch)
+    if show_excluded and dropped:
+        text += "\n--- 제외된 공고 ---\n" + "\n".join(f"- [{r}] {n.title}" for n, r in dropped) + "\n"
+    print(text)
+    if not out:
+        return
+    out.mkdir(parents=True, exist_ok=True)
+    path = out / f"공고리서치_{day:%y%m%d}.txt"
+    path.write_text(text, encoding="utf-8")
+    if latest:
+        # GitHub에서 reports 폴더를 열면 바로 보이는 최신 보고서
+        (out / "README.md").write_text(report.build_markdown(kept, status, stamp, notes, span, watch), encoding="utf-8")
+        (out / "latest.json").write_text(json.dumps(
+            {"date": f"{day:%Y-%m-%d}", "window": [d.isoformat() for d in span] if span else None,
+             "notices": report.to_json(kept, stamp, span)}, ensure_ascii=False, indent=1), encoding="utf-8")
+    # 웹페이지(GitHub Pages)용 날짜별 데이터
+    (out / "data").mkdir(exist_ok=True)
+    day_file = out / "data" / f"{day:%Y-%m-%d}.json"
+    previous = json.loads(day_file.read_text(encoding="utf-8")) if day_file.exists() else None
+    site = keep_previous(report.to_site_data(kept, status, stamp, notes, span, watch), previous, failed)
+    site["updated"] = f"{now:%Y-%m-%d %H:%M}"
+    site["final"] = span is not None and now >= window.cutoff(day)
+    day_file.write_text(json.dumps(site, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"저장: {path}", file=sys.stderr)
+
+
 RETRIES = 2
 RETRY_WAIT = 60  # 초
 
@@ -88,45 +126,40 @@ def main(argv=None) -> int:
     failed = {k for k in status if k in COLLECTORS and k in wanted}
 
     out = Path(args.out) if args.out != "-" else None
-    span = None
-    if not args.all:
-        span = window.window(now)
-        seen = window.load_seen(out) if out else set()
-        fresh = [n for n in collected if window.is_new(n, *span, seen)]
-        print(f"새 공고: {len(fresh)}건 / 전체 {len(collected)}건 "
+    if args.all:
+        _report(collected, now, now, None, status, notes, failed, out, args.show_excluded, latest=True)
+        return 0
+
+    seen = window.load_seen(out) if out else {}
+    finalized = window.load_finalized(out) if out else None
+    closing = window.days_to_close(now, finalized) if out else []
+    preview = window.preview_day(now)
+    if not out:  # 저장 없이 볼 때는 지금 기준 하나만
+        closing, preview = [], preview or window.last_closed_day(now)
+    # 1) 17시 마감이 지난 날: 그날 기준(전 영업일 17시 ~ 그날 17시)으로 정리하고 '보고 완료'로 기록
+    for day in closing:
+        span = window.report_window(day)
+        before = window.seen_before(seen, day)
+        fresh = [n for n in collected if window.is_new(n, *span, before)]
+        print(f"[{day}] 마감 정리: 새 공고 {len(fresh)}건 ({span[0]:%m-%d %H:%M} ~ {span[1]:%m-%d %H:%M})", file=sys.stderr)
+        rep_now = now if now.date() == day else span[1]
+        _report(fresh, rep_now, now, span, status, notes, failed, out, args.show_excluded,
+                latest=(preview is None and day == closing[-1]))
+        tag = f"{day:%Y-%m-%d}"
+        for n in collected:  # 그날 이후 등록된 공고는 다음 보고서 몫이라 기록하지 않습니다
+            if n.key not in seen and (n.posted is None or n.posted.date() <= day):
+                seen[n.key] = tag
+        window.save_seen(out, seen)
+        window.save_finalized(out, day)
+    # 2) 아직 17시 전인 다음 보고서: 전 영업일 17시 ~ 지금 (미리보기, 기록하지 않음)
+    if preview is not None:
+        end = window.cutoff(preview)
+        span = (window.previous_business_day(end).replace(hour=config.CUTOFF_HOUR), min(now, end))
+        if not out and window.last_closed_day(now) == preview:
+            span = window.report_window(preview)
+        before = window.seen_before(seen, preview)
+        fresh = [n for n in collected if window.is_new(n, *span, before)]
+        print(f"[{preview}] 새 공고: {len(fresh)}건 / 전체 {len(collected)}건 "
               f"({span[0]:%m-%d %H:%M} ~ {span[1]:%m-%d %H:%M})", file=sys.stderr)
-        # 평일 17시 이후 실행만 '보고 완료'로 기록합니다. 그 전에 돌린 수동 실행은 미리보기라서,
-        # 17시 정규 실행에서 같은 공고가 빠지지 않게 기록하지 않습니다.
-        if out and window.is_official_run(now):
-            window.save_seen(out, seen | {n.key for n in collected})
-        collected = fresh
-    kept, dropped = filters.select(collected, now)
-    watch = filters.watch_list(dropped, now)
-    # 보여줄 나라장터 공고만 상세 화면에서 투찰제한(지역·업종·실적)을 읽어 특이사항에 넣습니다.
-    shown = [n for n in kept if n.fit >= config.FIT_THRESHOLD] + watch
-    got = g2b_source.add_bid_limits(shown)
-    if got:
-        print(f"[g2b] 투찰제한 확인 {got}건", file=sys.stderr)
-    kept, watch = filters.apply_bid_regions(kept, watch)
-    text = report.build(kept, status, now, notes, span, watch)
-    if args.show_excluded and dropped:
-        text += "\n--- 제외된 공고 ---\n" + "\n".join(f"- [{r}] {n.title}" for n, r in dropped) + "\n"
-    print(text)
-    if out:
-        out.mkdir(parents=True, exist_ok=True)
-        path = out / f"공고리서치_{now:%y%m%d}.txt"
-        path.write_text(text, encoding="utf-8")
-        # GitHub에서 reports 폴더를 열면 바로 보이는 최신 보고서
-        (out / "README.md").write_text(report.build_markdown(kept, status, now, notes, span, watch), encoding="utf-8")
-        # 자동 정리(클로드)가 읽는 '적합도 높은 새 공고' 목록
-        (out / "latest.json").write_text(json.dumps(
-            {"date": f"{now:%Y-%m-%d}", "window": [d.isoformat() for d in span] if span else None,
-             "notices": report.to_json(kept, now, span)}, ensure_ascii=False, indent=1), encoding="utf-8")
-        # 웹페이지(GitHub Pages)용 날짜별 데이터
-        (out / "data").mkdir(exist_ok=True)
-        day_file = out / "data" / f"{now:%Y-%m-%d}.json"
-        previous = json.loads(day_file.read_text(encoding="utf-8")) if day_file.exists() else None
-        site = keep_previous(report.to_site_data(kept, status, now, notes, span, watch), previous, failed)
-        day_file.write_text(json.dumps(site, ensure_ascii=False, indent=1), encoding="utf-8")
-        print(f"저장: {path}, {out / 'README.md'}", file=sys.stderr)
+        _report(fresh, now, now, span, status, notes, failed, out, args.show_excluded, latest=True, day=preview)
     return 0

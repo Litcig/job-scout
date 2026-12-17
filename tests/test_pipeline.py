@@ -277,8 +277,64 @@ def test_is_new():
 
 
 def test_seen_roundtrip(tmp_path):
-    window.save_seen(tmp_path, {"g2b:x", "nipa:y"})
-    assert window.load_seen(tmp_path) == {"g2b:x", "nipa:y"}
+    window.save_seen(tmp_path, {"g2b:x": "2026-12-15", "nipa:y": "2026-12-16"})
+    seen = window.load_seen(tmp_path)
+    assert seen == {"g2b:x": "2026-12-15", "nipa:y": "2026-12-16"}
+    assert window.seen_before(seen, datetime(2026, 12, 16).date()) == {"g2b:x"}
+    (tmp_path / "seen.json").write_text('["old:z"]', encoding="utf-8")  # 예전 형식
+    assert window.load_seen(tmp_path) == {"old:z": "0000-00-00"}
+
+
+@pytest.mark.parametrize("now,finalized,expected", [
+    # 12/16(수) 17:03 정규 실행 → 12/16 마감 정리
+    (datetime(2026, 12, 16, 17, 3), "2026-12-15", ["2026-12-16"]),
+    # 같은 날 18시에 또 돌면 12/16 정리를 새로 고침
+    (datetime(2026, 12, 16, 18, 7), "2026-12-16", ["2026-12-16"]),
+    # 17:03 실행이 밀려 다음날 새벽에 돌아도 12/16 기준으로 정리
+    (datetime(2026, 12, 17, 3, 44), "2026-12-15", ["2026-12-16"]),
+    # 이미 정리했으면 다음날 아침에는 할 일 없음
+    (datetime(2026, 12, 17, 9, 7), "2026-12-16", []),
+    # 이틀 빠지면 이틀 다
+    (datetime(2026, 12, 17, 17, 5), "2026-12-15", ["2026-12-16", "2026-12-17"]),
+    # 월요일 아침: 금요일 정리가 빠졌으면 금요일
+    (datetime(2026, 12, 21, 9, 7), "2026-12-17", ["2026-12-18"]),
+])
+def test_days_to_close(now, finalized, expected):
+    fin = datetime.strptime(finalized, "%Y-%m-%d").date()
+    assert [f"{d}" for d in window.days_to_close(now, fin)] == expected
+
+
+def test_report_window_fixed_and_preview_day():
+    assert window.report_window(datetime(2026, 12, 21).date()) == (datetime(2026, 12, 18, 17), datetime(2026, 12, 21, 17))
+    assert window.preview_day(datetime(2026, 12, 17, 10)) == datetime(2026, 12, 17).date()
+    assert window.preview_day(datetime(2026, 12, 17, 17, 5)) is None
+    assert window.preview_day(datetime(2026, 12, 19, 10)) == datetime(2026, 12, 21).date()  # 토 → 월
+
+
+def test_late_run_keeps_daily_window(tmp_path, monkeypatch):
+    """17시 실행이 다음날 새벽으로 밀려도 전날 보고서는 '전 영업일 17시 ~ 전날 17시' 기준."""
+    from job_scout import cli
+    x = n("AI 교육 운영 용역", source="g2b", budget=100_000_000, deadline=datetime(2027, 1, 20))
+    x.posted, x.posted_has_time = datetime(2026, 12, 16, 16, 30), True    # 12/16 보고서 몫
+    y = n("AI 챗봇 구축 용역", source="g2b", budget=100_000_000, deadline=datetime(2027, 1, 20))
+    y.posted, y.posted_has_time = datetime(2026, 12, 17, 2, 0), True       # 12/17 보고서 몫
+    monkeypatch.setattr(cli, "COLLECTORS", {"g2b": type("C", (), {"collect": staticmethod(lambda **k: [x, y])})})
+    monkeypatch.setattr(cli.g2b_source, "add_bid_limits", lambda *a, **k: 0)
+
+    class Late(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return datetime(2026, 12, 17, 3, 44)
+    monkeypatch.setattr(cli, "datetime", Late)
+    window.save_finalized(tmp_path, datetime(2026, 12, 15).date())
+    assert cli.main(["--sites", "g2b", "--out", str(tmp_path)]) == 0
+    import json
+    d16 = json.loads((tmp_path / "data" / "2026-12-16.json").read_text(encoding="utf-8"))
+    d17 = json.loads((tmp_path / "data" / "2026-12-17.json").read_text(encoding="utf-8"))
+    assert [i["title"] for i in d16["groups"][0]["items"]] == ["AI 교육 운영 용역"] and d16["final"]
+    assert [i["title"] for i in d17["groups"][0]["items"]] == ["AI 챗봇 구축 용역"] and not d17["final"]
+    assert window.load_finalized(tmp_path) == datetime(2026, 12, 16).date()
+    assert json.loads((tmp_path / "latest.json").read_text(encoding="utf-8"))["date"] == "2026-12-17"
 
 
 @pytest.mark.parametrize("title,source,high", [

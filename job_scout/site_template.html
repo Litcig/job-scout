@@ -188,7 +188,8 @@ function low() {
 }
 
 function render() {
-  $("#meta").textContent = (day.window ? "새 공고 기준 " + day.window[0] + " ~ " + day.window[1] + " 등록 · " : "") + "업데이트 " + day.updated;
+  const stage = day.final === false ? " · 17시 마감 전 중간 결과 (매시간 갱신)" : (day.final ? " · 17시 마감 최종" : "");
+  $("#meta").textContent = (day.window ? "새 공고 기준 " + day.window[0] + " ~ " + day.window[1] + " 등록 · " : "") + "업데이트 " + day.updated + stage;
   const counts = $("#counts"); counts.replaceChildren();
   day.counts.forEach((c) => {
     const failed = c.status && !c.kept;
