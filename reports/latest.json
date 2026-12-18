@@ -2,7 +2,7 @@
  "date": "2026-12-18",
  "window": [
   "2026-12-17T17:00:00",
-  "2026-12-18T15:07:22.701175"
+  "2026-12-18T16:07:22.256995"
  ],
  "notices": [
   {
@@ -31,12 +31,12 @@
   {
    "site": "나라장터",
    "source": "g2b",
-   "title": "AI기반 개인 맞춤형 학습지원시스템 고도화 및 학습분석기반 구축 사업",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01909277&bidPbancOrd=001",
-   "org": "충북대학교",
-   "budget": "4억원",
+   "title": "경정 경주수면 AI 실시간 수초 탐지시스템 구축 사업(긴급)",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01909924&bidPbancOrd=000",
+   "org": "서울올림픽기념국민체육진흥공단 경륜경정총괄본부",
+   "budget": "1억 7,400만원",
    "deadline": "2026-12-28 10:00",
-   "posted": "2026-12-18T14:42:00",
+   "posted": "2026-12-17T17:11:00",
    "field": "AI 분야",
    "fit": 7,
    "fit_reasons": [
@@ -53,12 +53,12 @@
   {
    "site": "나라장터",
    "source": "g2b",
-   "title": "경정 경주수면 AI 실시간 수초 탐지시스템 구축 사업(긴급)",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01909924&bidPbancOrd=000",
-   "org": "서울올림픽기념국민체육진흥공단 경륜경정총괄본부",
-   "budget": "1억 7,400만원",
-   "deadline": "2026-12-28 10:00",
-   "posted": "2026-12-17T17:11:00",
+   "title": "AI기반 개인 맞춤형 학습지원시스템 고도화 및 학습분석기반 구축 사업",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01914519&bidPbancOrd=000",
+   "org": "충북대학교",
+   "budget": "4억원",
+   "deadline": "2026-12-29 10:00",
+   "posted": "2026-12-18T15:29:00",
    "field": "AI 분야",
    "fit": 7,
    "fit_reasons": [
