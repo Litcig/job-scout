@@ -1,6 +1,6 @@
 {
  "date": "2026-12-18",
- "updated": "2026-12-18 17:07",
+ "updated": "2026-12-18 18:07",
  "window": [
   "12/17(목) 17:00",
   "12/18(금) 17:00"
@@ -9,14 +9,16 @@
   {
    "site": "나라장터",
    "count": 7,
-   "status": "",
-   "note": ""
+   "status": "<urlopen error timed out>",
+   "note": "이번 수집 실패 - 17:07 수집 결과 표시",
+   "kept": true
   },
   {
    "site": "기업마당",
    "count": 2,
-   "status": "",
-   "note": "73페이지까지만 수집, 이후 접속 끊김"
+   "status": "기업마당 접속 실패. 해외 접속 차단일 수 있으니 국내 PC에서 실행해 주세요",
+   "note": "이번 수집 실패 - 17:07 수집 결과 표시",
+   "kept": true
   },
   {
    "site": "K-스타트업",
@@ -243,7 +245,7 @@
      "template": "◎ 나라장터 공고리서치_261218\n\n● AI 분야\n\n1. AI를 활용한 VOC 빅데이터 구축 분석을 통한 제도 및 정책 개선과제 발굴용역\n- 발주부서 : 한국토지주택공사\n- 사업비 : 공고문 확인 필요\n- 마감일 : 2026-12-29 14:00\n- 핵심과업 : 기술용역 / 협상에의한계약\n\n※ 기한 짧음 (마감까지 11일)"
     }
    ],
-   "template": "◎ 나라장터 공고리서치_261218\n\n● AI 분야\n\n1. 송원대학교 차세대 종합정보시스템 고도화 용역(취·창업 AI Career Pathway 및 통합 학생관리 체계 구축)\n- 발주부서 : 송원대학교\n- 사업비 : 8,000만원\n- 마감일 : 2026-12-28 10:00\n- 핵심과업 : 일반용역 / 협상에의한계약\n\n※ 기한 짧음 (마감까지 10일)\n※ 투찰제한(업종) : [ 소프트웨어사업자(컴퓨터관련서비스사업)(1468) ] 업종을 등록한 업체\n\n2. 경정 경주수면 AI 실시간 수초 탐지시스템 구축 사업(긴급)\n- 발주부서 : 서울올림픽기념국민체육진흥공단 경륜경정총괄본부\n- 사업비 : 1억 7,400만원\n- 마감일 : 2026-12-28 10:00\n- 핵심과업 : 일반용역 / 협상에의한계약\n\n※ 기한 짧음 (마감까지 10일)\n※ 투찰제한(업종) : [ 소프트웨어사업자(컴퓨터관련서비스사업)(1468) ] 업종을 등록한 업체\n\n3. AI기반 개인 맞춤형 학습지원시스템 고도화 및 학습분석기반 구축 사업\n- 발주부서 : 충북대학교\n- 사업비 : 4억원\n- 마감일 : 2026-12-29 10:00\n- 핵심과업 : 일반용역 / 협상에의한계약\n\n※ 기한 짧음 (마감까지 11일)\n※ 투찰제한(업종) : [ 소프트웨어사업자(패키지소프트웨어개발.공급사업)(1426)과 소프트웨어사업자(컴퓨터관련서비스사업)(1468) ] 업종을 등록한 업체\n\n4. [긴급] 배재대학교 AI 학사행정시스템 고도화 2차 사업\n- 발주부서 : 배재대학교\n- 사업비 : 7억 5,000만원\n- 마감일 : 공고문 확인 필요\n- 핵심과업 : 일반용역 / 협상에의한계약\n\n※ 투찰제한(실적) : 실적 제한 있음 (공고서 참조)\n\n5. 2026년 AI·융합교육 성과확산 행사 기획 및 운영 용역\n- 발주부서 : 한국과학창의재단\n- 사업비 : 2억 4,000만원\n- 마감일 : 2026-12-24 10:00\n- 핵심과업 : 일반용역 / 적격심사제\n\n※ 기한 짧음 (마감까지 6일)\n※ 투찰제한(업종) : [ 실내건축공사업(4990)과 기타자유업(행사대행업)(9901) ] 업종을 등록한 업체\n\n6. 한동대학교 AI 코스웨어 기능 고도화 개발 용역\n- 발주부서 : 한동대학교\n- 사업비 : 1억 1,350만원\n- 마감일 : 공고문 확인 필요\n- 핵심과업 : 일반용역 / 협상에의한계약\n\n※ 투찰제한(업종) : [ 소프트웨어사업자(컴퓨터관련서비스사업)(1468) ] 업종을 등록한 업체\n\n7. AI를 활용한 VOC 빅데이터 구축 분석을 통한 제도 및 정책 개선과제 발굴용역\n- 발주부서 : 한국토지주택공사\n- 사업비 : 공고문 확인 필요\n- 마감일 : 2026-12-29 14:00\n- 핵심과업 : 기술용역 / 협상에의한계약\n\n※ 기한 짧음 (마감까지 11일)"
+   "template": "◎ 나라장터 공고리서치_261218\n\n적합도 높은 새 공고 없음"
   },
   {
    "title": "지원사업",
@@ -297,7 +299,7 @@
      "template": "◎ 지원사업 공고리서치_261218\n\n● AX 분야\n\n1. 항만 자율하역이송장비 AX 실증사업 선정계획 공고\n- 발주부서 : 해양수산부 / 해양수산과학기술진흥원\n- 사업비 : 공고문 확인 필요\n- 마감일 : 2027-01-11\n- 핵심과업 : 지원분야: 기술\n- 신청대상 : 공고문 확인 필요"
     }
    ],
-   "template": "◎ 지원사업 공고리서치_261218\n\n● AI 분야\n\n1. [인천] 2026년 피지컬 AI 모사ㆍ가상환경 실증 지원사업 참여기업 모집 공고\n- 발주부서 : 인천광역시 / 인천테크노파크\n- 사업비 : 공고문 확인 필요\n- 마감일 : 2026-12-31\n- 핵심과업 : 지원분야: 기술\n- 신청대상 : 공고문 확인 필요\n\n※ 기한 짧음 (마감까지 13일)\n\n● AX 분야\n\n1. 항만 자율하역이송장비 AX 실증사업 선정계획 공고\n- 발주부서 : 해양수산부 / 해양수산과학기술진흥원\n- 사업비 : 공고문 확인 필요\n- 마감일 : 2027-01-11\n- 핵심과업 : 지원분야: 기술\n- 신청대상 : 공고문 확인 필요"
+   "template": "◎ 지원사업 공고리서치_261218\n\n적합도 높은 새 공고 없음"
   },
   {
    "title": "R&D",
@@ -383,47 +385,6 @@
  ],
  "low": [
   {
-   "site": "기업마당",
-   "source": "bizinfo",
-   "title": "2026년 6차 무기체계 부품국산화개발 지원사업 연구개발기관 모집 공고",
-   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128458",
-   "org": "방위사업청 / 국방기술진흥연구소",
-   "budget": "",
-   "deadline": "2027-02-02",
-   "deadline_iso": "2027-02-02T23:59:00",
-   "posted": "2026-12-18T00:00:00",
-   "posted_has_time": false,
-   "field": "R&D 분야",
-   "fit": 3,
-   "fit_reasons": [
-    "공급기업·수행기관",
-    "사업화·R&D·솔루션"
-   ],
-   "flags": [],
-   "special": "",
-   "bid_limits": []
-  },
-  {
-   "site": "나라장터",
-   "source": "g2b",
-   "title": "한서대학교 특성화지방대학(글로컬대학) AI 활용 마케팅 콘텐츠 제작 및 기업성장 지원 용역",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01910859&bidPbancOrd=000",
-   "org": "한서대학교 산학협력단",
-   "budget": "6,000만원",
-   "deadline": "공고문 확인 필요",
-   "deadline_iso": null,
-   "posted": "2026-12-18T04:07:00",
-   "posted_has_time": true,
-   "field": "AI 분야",
-   "fit": 3,
-   "fit_reasons": [
-    "AI·AX"
-   ],
-   "flags": [],
-   "special": "",
-   "bid_limits": []
-  },
-  {
    "site": "K-스타트업",
    "source": "kstartup",
    "title": "제6회 전국 장애-비장애 대학(원)생 창업경진대회",
@@ -441,6 +402,28 @@
    ],
    "flags": [],
    "special": "",
+   "bid_limits": []
+  },
+  {
+   "site": "K-스타트업",
+   "source": "kstartup",
+   "title": "2026 실험실 창업기업 투자유치 역량 고도화 데모데이 투자자 모집",
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180005",
+   "org": "주식회사 내비온",
+   "budget": "",
+   "deadline": "2026-12-23",
+   "deadline_iso": "2026-12-23T23:59:00",
+   "posted": "2026-12-18T00:00:00",
+   "posted_has_time": false,
+   "field": "사업화 분야",
+   "fit": 1,
+   "fit_reasons": [
+    "사업화·R&D·솔루션"
+   ],
+   "flags": [
+    "기한 짧음"
+   ],
+   "special": "기한 짧음 (마감까지 5일)",
    "bid_limits": []
   },
   {
@@ -478,6 +461,47 @@
    "fit": 1,
    "fit_reasons": [
     "사업화·R&D·솔루션"
+   ],
+   "flags": [],
+   "special": "",
+   "bid_limits": []
+  },
+  {
+   "site": "기업마당",
+   "source": "bizinfo",
+   "title": "2026년 6차 무기체계 부품국산화개발 지원사업 연구개발기관 모집 공고",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128458",
+   "org": "방위사업청 / 국방기술진흥연구소",
+   "budget": "",
+   "deadline": "2027-02-02",
+   "deadline_iso": "2027-02-02T23:59:00",
+   "posted": "2026-12-18T00:00:00",
+   "posted_has_time": false,
+   "field": "R&D 분야",
+   "fit": 3,
+   "fit_reasons": [
+    "공급기업·수행기관",
+    "사업화·R&D·솔루션"
+   ],
+   "flags": [],
+   "special": "",
+   "bid_limits": []
+  },
+  {
+   "site": "나라장터",
+   "source": "g2b",
+   "title": "한서대학교 특성화지방대학(글로컬대학) AI 활용 마케팅 콘텐츠 제작 및 기업성장 지원 용역",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01910859&bidPbancOrd=000",
+   "org": "한서대학교 산학협력단",
+   "budget": "6,000만원",
+   "deadline": "공고문 확인 필요",
+   "deadline_iso": null,
+   "posted": "2026-12-18T04:07:00",
+   "posted_has_time": true,
+   "field": "AI 분야",
+   "fit": 3,
+   "fit_reasons": [
+    "AI·AX"
    ],
    "flags": [],
    "special": "",
