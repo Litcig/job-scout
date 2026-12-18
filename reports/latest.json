@@ -2,7 +2,7 @@
  "date": "2026-12-18",
  "window": [
   "2026-12-17T17:00:00",
-  "2026-12-18T12:50:06.683159"
+  "2026-12-18T14:06:25.013740"
  ],
  "notices": [
   {
@@ -53,21 +53,22 @@
   {
    "site": "나라장터",
    "source": "g2b",
-   "title": "청주시 AI 업무비서 서비스 이용",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01912745&bidPbancOrd=000",
-   "org": "충청북도 청주시",
-   "budget": "1억 2,000만원",
-   "deadline": "2026-12-18 14:00",
-   "posted": "2026-12-17T17:39:00",
+   "title": "2026년 AI·융합교육 성과확산 행사 기획 및 운영 용역",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01898934&bidPbancOrd=000",
+   "org": "한국과학창의재단",
+   "budget": "2억 4,000만원",
+   "deadline": "2026-12-24 10:00",
+   "posted": "2026-12-18T13:18:00",
    "field": "AI 분야",
-   "fit": 5,
+   "fit": 6,
    "fit_reasons": [
     "AI·AX(+3)",
-    "사업화·R&D·솔루션(+1)",
+    "교육 운영(+2)",
     "사업비 1억 이상(+1)"
    ],
    "flags": [
-    "기한 짧음"
+    "기한 짧음",
+    "교육"
    ],
    "group": "나라장터"
   },
@@ -88,6 +89,26 @@
     "사업비 1억 이상(+1)"
    ],
    "flags": [],
+   "group": "나라장터"
+  },
+  {
+   "site": "나라장터",
+   "source": "g2b",
+   "title": "AI를 활용한 VOC 빅데이터 구축 분석을 통한 제도 및 정책 개선과제 발굴용역",
+   "url": "http://ebid.lh.or.kr/ebid.et.tp.cmd.BidsrvcsDetailListCmd.dev?bidNum=2604663&bidDegree=00",
+   "org": "한국토지주택공사",
+   "budget": "",
+   "deadline": "2026-12-29 14:00",
+   "posted": "2026-12-18T13:05:00",
+   "field": "AI 분야",
+   "fit": 4,
+   "fit_reasons": [
+    "AI·AX(+3)",
+    "사업화·R&D·솔루션(+1)"
+   ],
+   "flags": [
+    "기한 짧음"
+   ],
    "group": "나라장터"
   }
  ]
