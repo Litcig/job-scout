@@ -556,3 +556,23 @@ def test_g2b_bid_region_limit_moves_to_watch():
     kept, watch = filters.apply_bid_regions(kept, [])
     assert [x.title for x in kept] == ["AI 챗봇 구축 용역"]
     assert watch[0].extra["watch_reason"].startswith("투찰 지역제한 - 대구광역시")
+
+
+@pytest.mark.parametrize("title, source, high", [
+    # 팀 피드백: 피지컬AI·항만 같은 현장·장비 분야는 관련성 낮음
+    ("2027년 기술확산형 협업지능 피지컬AI 연구개발사업 현장실증 R&D 프로젝트 참여 컨소시엄 모집 공고", "bizinfo", False),
+    ("항만 자율하역이송장비 AX 실증사업 선정계획 공고", "bizinfo", False),
+    # 지원사업의 교육·컨설팅 분야 공고는 우리가 지원받는 공고라 제외
+    ("2027년 AI 컨설팅 지원사업 참여기업 모집", "bizinfo", False),
+    ("중소기업 AI 역량강화 교육 지원사업 공고", "kstartup", False),
+    # 플랫폼·지식베이스·챗봇은 우리 주력
+    ("AI 지식베이스 기반 챗봇 플랫폼 구축 지원사업 공급기업 모집", "bizinfo", True),
+    ("생성형 AI 플랫폼 기술개발 R&D 과제 공고", "iris", True),
+    # 나라장터 교육·컨설팅 용역은 우리가 수행하는 것이라 그대로
+    ("AI 교육 운영 용역", "g2b", True),
+])
+def test_feedback_fit(title, source, high):
+    n = Notice(source=source, title=title, url="u", budget=200_000_000)
+    n.field_name = filters.classify(n)
+    score, reasons = filters.fit_score(n)
+    assert (score >= config.FIT_THRESHOLD) is high, (score, reasons)

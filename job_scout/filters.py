@@ -169,9 +169,18 @@ def fit_score(n: Notice) -> tuple[int, list[str]]:
     if n.source == "g2b" and has_keyword(text, config.G2B_PLATFORM_WORDS) and has_keyword(text, config.G2B_DEV_WORDS):
         score += 2
         reasons.append("플랫폼 개발(+2)")
-    if n.source == "g2b" and has_keyword(text, config.G2B_DOMAIN_PENALTY):
+    points, reason, keywords = config.CORE_FIT_RULE
+    if has_keyword(text, keywords):
+        score += points
+        reasons.append(f"{reason}({points:+d})")
+    domain = config.LOW_FIT_DOMAINS + (config.G2B_DOMAIN_PENALTY if n.source == "g2b" else [])
+    if has_keyword(text, domain):
         score -= 3
-        reasons.append("전문 분야(반도체·국방 등)(-3)")
+        reasons.append("관련성 낮은 분야(피지컬AI·항만·반도체 등)(-3)")
+    field = n.field_name or classify(n)
+    if n.source in config.SUPPORT_SOURCES and field in config.SUPPORT_SKIP_FIELDS:
+        score += config.SUPPORT_SKIP_PENALTY
+        reasons.append(f"지원사업 {field.split()[0]}(지원받는 공고라 제외)({config.SUPPORT_SKIP_PENALTY:+d})")
     if n.source in config.RND_SOURCES and not any(r.startswith("사업화·R&D") for r in reasons):
         score += 1
         reasons.append("R&D(+1)")
