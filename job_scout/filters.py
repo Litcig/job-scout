@@ -88,8 +88,11 @@ def exclusion_reason(n: Notice, now: datetime, skip=()) -> str | None:
         return f"수행 불가 지역({', '.join(sorted(regions))})"
     if "budget" not in skip and n.budget is not None and n.budget <= config.MIN_BUDGET:
         return BUDGET_REASON
-    ai_ax = config.FIELD_RULES[0][1] + config.FIELD_RULES[1][1]
-    if has_keyword(n.title, config.UNRELATED_KEYWORDS) and not has_keyword(n.title, ai_ax):
+    if "deeptech" not in skip and is_deeptech(n):
+        return DEEPTECH_REASON
+    if "devbudget" not in skip and is_big_dev(n):
+        return DEV_BUDGET_REASON
+    if has_keyword(n.title, config.UNRELATED_KEYWORDS) and not has_keyword(n.title, config.AI_AX_KEYWORDS):
         return "무관 분야"
     if n.source == "g2b" and has_keyword(n.title, config.G2B_EXCLUDE_KEYWORDS):
         return "구매·시설 용역"
@@ -113,19 +116,40 @@ def is_relevant(n: Notice) -> bool:
         found |= org_regions(n.org.split(" / ")[0])
     if n.source in ("bizinfo", "kstartup"):
         text = " ".join([n.title, n.summary, n.extra.get("category", ""), n.extra.get("hashtags", "")])
-        keywords = config.MAIN_KEYWORDS + [k for _, kws in config.FIELD_RULES for k in kws]
+        keywords = config.MAIN_KEYWORDS + config.AI_AX_KEYWORDS + config.RND_KEYWORDS
         return has_keyword(text, keywords)
     return True  # NIPA·SMTECH·IRIS 는 키워드 없이 전체
 
 
+def _field_text(n: Notice) -> str:
+    text = n.title
+    for w in config.EDU_NOT_WORDS:  # 기관 이름 속 '교육'은 빼고 봅니다
+        text = text.replace(w, " ")
+    return text
+
+
 def classify(n: Notice) -> str:
-    text = f"{n.title} {n.extra.get('category', '')}"
+    """템플릿 분야: 교육 / 컨설팅 / 기타 (공고명 기준, 둘 다 맞으면 교육)."""
+    text = _field_text(n)
     for name, keywords in config.FIELD_RULES:
         if has_keyword(text, keywords):
             return name
-    if n.source in config.RND_SOURCES:
-        return "R&D 분야"
     return config.DEFAULT_FIELD
+
+
+def _first(text: str, keywords) -> str | None:
+    return next((k for k in keywords if has_keyword(text, [k])), None)
+
+
+def is_deeptech(n: Notice) -> bool:
+    """반도체·바이오 같은 딥테크 공고. 교육 분야 공고는 남깁니다."""
+    return bool(_first(n.title, config.DEEPTECH_KEYWORDS)) and classify(n) != "교육 분야"
+
+
+def is_big_dev(n: Notice) -> bool:
+    """나라장터 개발 용역(개발·구축·시스템 등)인데 사업비가 5억 원을 넘는 공고."""
+    return (n.source == "g2b" and n.budget is not None and n.budget > config.DEV_MAX_BUDGET
+            and has_keyword(n.title, config.DEV_KEYWORDS))
 
 
 def fit_score(n: Notice) -> tuple[int, list[str]]:
@@ -190,6 +214,8 @@ def select(notices: list[Notice], now: datetime | None = None):
 
 BUDGET_REASON = "사업비 5천만 원 이하"
 OVERSEAS_REASON = "해외 사업"
+DEEPTECH_REASON = "딥테크 분야"
+DEV_BUDGET_REASON = "개발 용역 사업비 5억 원 초과"
 
 
 def _watch_reason(n: Notice, reason: str) -> str | None:
@@ -199,6 +225,10 @@ def _watch_reason(n: Notice, reason: str) -> str | None:
     if reason == OVERSEAS_REASON:
         kw = next((k for k in config.OVERSEAS_KEYWORDS if has_keyword(n.title, [k])), "해외")
         return f"해외 사업 - 해외에서 수행·진출하는 사업으로 보임('{kw}')"
+    if reason == DEEPTECH_REASON:
+        return f"딥테크 분야 - 바이오·반도체 같은 전문 기술 분야로 보임('{_first(n.title, config.DEEPTECH_KEYWORDS)}')"
+    if reason == DEV_BUDGET_REASON:
+        return f"개발 용역 사업비 5억 원 초과({format_krw(n.budget)})"
     if reason.startswith("수행 불가 지역"):
         return reason.replace("수행 불가 지역(", "수행 불가 지역 - ").rstrip(")") + f" 소재·수행 사업 ({config.ALLOWED_REGION_TEXT}만 가능)"
     return None
@@ -216,7 +246,7 @@ def watch_list(dropped, now: datetime | None = None) -> list[Notice]:
         why = _watch_reason(n, reason)
         if not why or _norm_title(n.title) in seen:
             continue
-        if exclusion_reason(n, now, skip=("overseas", "region", "budget")):
+        if exclusion_reason(n, now, skip=("overseas", "region", "budget", "deeptech", "devbudget")):
             continue
         n.field_name = classify(n)
         n.fit, n.fit_reasons = fit_score(n)

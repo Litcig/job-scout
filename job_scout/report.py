@@ -62,16 +62,19 @@ def _md_title(n: Notice) -> str:
     return n.title.replace("[", "［").replace("]", "］")
 
 
-def template_block(title: str, sites, show_target, task_hint, items, now) -> str:
-    """노션 템플릿 모양의 글 한 덩어리."""
+def template_block(title: str, sites, show_target, task_hint, items, now, own_only=False) -> str:
+    """노션 템플릿 모양의 글 한 덩어리. 분야(교육·컨설팅·기타)는 늘 다 보여주고, 공고가 없으면 '없음'.
+
+    own_only=True 면 공고 하나짜리 템플릿용으로 그 공고의 분야만 씁니다(웹페이지가 골라 복사할 때 다시 묶음).
+    """
     lines = [f"◎ {title} 공고리서치_{now:%y%m%d}"]
-    if not items:
-        return "\n".join(lines + ["", "적합도 높은 새 공고 없음"])
     for field_name in config.FIELD_ORDER:
         group = sorted((n for n in items if n.field_name == field_name), key=_sort_key)
-        if not group:
+        if not group and own_only:
             continue
-        lines += ["", f"● {field_name.replace(' 분야', '')} 분야"]
+        lines += ["", f"● {field_name}"]
+        if not group:
+            lines += ["", "없음"]
         for i, n in enumerate(group, 1):
             summary = n.summary if n.summary and n.summary != "공고문 참조" else task_hint
             lines += [
@@ -195,7 +198,7 @@ def _item(n: Notice, now: datetime, group=None) -> dict:
     if group:
         title, sites, *opts = group
         d["group"] = title
-        d["template"] = template_block(title, sites, *opts, [n], now)
+        d["template"] = template_block(title, sites, *opts, [n], now, own_only=True)
     if n.extra.get("watch_reason"):
         d["watch_reason"] = n.extra["watch_reason"]
     return d
