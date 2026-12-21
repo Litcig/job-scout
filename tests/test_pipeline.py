@@ -202,7 +202,7 @@ def test_report_format():
     assert "◎ 지원사업 공고리서치_261215" in text
     assert "◎ R&D 공고리서치_261215" in text
     assert "● 교육 분야" in text
-    assert "● 컨설팅 분야\n\n없음" in text  # 공고 없는 분야는 '없음'
+    assert "● 컨설팅 분야: 없음" in text  # 공고 없는 분야는 '없음'
     assert "● 기타 분야" in text
     assert "1. AI 교육 운영 용역" in text
     assert "- 발주부서 : 충북교육청" in text
