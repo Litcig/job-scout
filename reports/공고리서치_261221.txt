@@ -1,5 +1,5 @@
 ◎ 공고리서치 현황_261221
-(새 공고 기준: 12/18(금) 17:00 ~ 12/21(월) 13:57 등록, 적합도 높은 공고 수)
+(새 공고 기준: 12/18(금) 17:00 ~ 12/21(월) 14:07 등록, 적합도 높은 공고 수)
 1. 나라장터 - 3개
 2. 기업마당 - 없음
 3. K-스타트업 - 없음
@@ -73,7 +73,8 @@
   바로가기: https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01916609&bidPbancOrd=000
 
 
---- 그 외 새 공고 5건 (적합도 낮음) ---
+--- 그 외 새 공고 6건 (적합도 낮음) ---
+- [IRIS] 2027년도 범부처재생의료기술개발사업 신규지원 대상과제 공고 (점수 1) https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025257&ancmPrg=ancmPre
 - [IRIS] 2027년도 미래연구센터(FRC-X) 신규과제 공모 (점수 1) https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025557&ancmPrg=ancmPre
 - [IRIS] 2027년도 미래연구센터(FRC-R) 신규과제 공모 (점수 1) https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025561&ancmPrg=ancmPre
 - [IRIS] 2027년도 미래연구센터(FRC-M) 신규과제 공모 (점수 1) https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025560&ancmPrg=ancmPre
