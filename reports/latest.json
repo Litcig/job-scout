@@ -2,69 +2,7 @@
  "date": "2026-12-21",
  "window": [
   "2026-12-18T17:00:00",
-  "2026-12-21T11:07:20.454814"
+  "2026-12-21T12:07:34.809928"
  ],
- "notices": [
-  {
-   "site": "나라장터",
-   "source": "g2b",
-   "title": "항만자동화 테스트베드 AI 통합운영시스템(TOS) 구축 및 최적화 용역",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01916229&bidPbancOrd=000",
-   "org": "여수광양항만공사",
-   "budget": "117억 7,495만원",
-   "deadline": "2027-01-04 14:00",
-   "posted": "2026-12-21T10:04:00",
-   "field": "AI 분야",
-   "fit": 7,
-   "fit_reasons": [
-    "AI·AX(+3)",
-    "사업화·R&D·솔루션(+1)",
-    "플랫폼 개발(+2)",
-    "사업비 1억 이상(+1)"
-   ],
-   "flags": [],
-   "group": "나라장터"
-  },
-  {
-   "site": "나라장터",
-   "source": "g2b",
-   "title": "AI 모델 경량화 시스템 프로토타입 소프트웨어 개발 용역",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01915231&bidPbancOrd=000",
-   "org": "한국천문연구원",
-   "budget": "6,498만원",
-   "deadline": "2026-12-30 10:00",
-   "posted": "2026-12-18T19:24:00",
-   "field": "AI 분야",
-   "fit": 6,
-   "fit_reasons": [
-    "AI·AX(+3)",
-    "사업화·R&D·솔루션(+1)",
-    "플랫폼 개발(+2)"
-   ],
-   "flags": [
-    "기한 짧음"
-   ],
-   "group": "나라장터"
-  },
-  {
-   "site": "나라장터",
-   "source": "g2b",
-   "title": "스타트업 연계 AI 마케팅 컨설팅 프로젝트 운영 용역",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01910577&bidPbancOrd=001",
-   "org": "가톨릭대학교 산학협력단",
-   "budget": "1억원",
-   "deadline": "2026-12-28 11:00",
-   "posted": "2026-12-21T09:14:00",
-   "field": "AI 분야",
-   "fit": 4,
-   "fit_reasons": [
-    "AI·AX(+3)",
-    "사업비 1억 이상(+1)"
-   ],
-   "flags": [
-    "기한 짧음"
-   ],
-   "group": "나라장터"
-  }
- ]
+ "notices": []
 }
