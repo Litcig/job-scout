@@ -2,19 +2,19 @@
  "date": "2026-12-21",
  "window": [
   "2026-12-18T17:00:00",
-  "2026-12-21T13:07:31.160389"
+  "2026-12-21T13:46:12.397112"
  ],
  "notices": [
   {
    "site": "나라장터",
    "source": "g2b",
-   "title": "항만자동화 테스트베드 AI 통합운영시스템(TOS) 구축 및 최적화 용역",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01916229&bidPbancOrd=000",
-   "org": "여수광양항만공사",
-   "budget": "117억 7,495만원",
-   "deadline": "2027-01-04 14:00",
-   "posted": "2026-12-21T10:04:00",
-   "field": "AI 분야",
+   "title": "[AID] AI를 활용한 RPA 및 Agent 프로젝트 개발 사업",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01916879&bidPbancOrd=000",
+   "org": "영남이공대학교 산학협력단",
+   "budget": "1억 2,000만원",
+   "deadline": "2027-01-06 12:00",
+   "posted": "2026-12-21T13:36:00",
+   "field": "기타 분야",
    "fit": 7,
    "fit_reasons": [
     "AI·AX(+3)",
@@ -34,7 +34,7 @@
    "budget": "6,498만원",
    "deadline": "2026-12-30 10:00",
    "posted": "2026-12-18T19:24:00",
-   "field": "AI 분야",
+   "field": "기타 분야",
    "fit": 6,
    "fit_reasons": [
     "AI·AX(+3)",
@@ -55,7 +55,7 @@
    "budget": "1억원",
    "deadline": "2026-12-28 11:00",
    "posted": "2026-12-21T09:14:00",
-   "field": "AI 분야",
+   "field": "컨설팅 분야",
    "fit": 4,
    "fit_reasons": [
     "AI·AX(+3)",
