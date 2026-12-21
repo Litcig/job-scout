@@ -1,10 +1,10 @@
 # ◎ 공고리서치 현황_261221
 
-_마지막 업데이트: 2026-12-21 14:20_
+_마지막 업데이트: 2026-12-21 15:07_
 
-(새 공고 기준: 12/18(금) 17:00 ~ 12/21(월) 14:20 등록, 적합도 높은 공고 수)  
+(새 공고 기준: 12/18(금) 17:00 ~ 12/21(월) 15:07 등록, 적합도 높은 공고 수)  
 1. 나라장터 - 3개  
-2. 기업마당 - 없음  
+2. 기업마당 - 2개  
 3. K-스타트업 - 없음  
 4. NIPA - 없음  
 5. SMTECH - 없음  
@@ -56,7 +56,7 @@ _마지막 업데이트: 2026-12-21 14:20_
 
 ---
 
-## 지원사업 (0건)
+## 지원사업 (2건)
 
 ```text
 ◎ 지원사업 공고리서치_261221
@@ -65,8 +65,27 @@ _마지막 업데이트: 2026-12-21 14:20_
 
 ● 컨설팅 분야: 없음
 
-● 기타 분야: 없음
+● 기타 분야
+
+1. 2027년 기술확산형 협업지능 피지컬AI 연구개발사업 현장실증 R&D 프로젝트 참여 컨소시엄 모집 공고
+- 발주부서 : 과학기술정보통신부 / 캠틱종합기술원
+- 사업비 : 공고문 확인 필요
+- 마감일 : 2027-01-08
+- 핵심과업 : 지원분야: 기술
+- 신청대상 : 공고문 확인 필요
+
+2. 항만 자율하역이송장비 AX 실증사업 선정계획 공고
+- 발주부서 : 해양수산부 / 해양수산과학기술진흥원
+- 사업비 : 공고문 확인 필요
+- 마감일 : 2027-01-11
+- 핵심과업 : 지원분야: 기술
+- 신청대상 : 공고문 확인 필요
 ```
+
+**바로가기**
+
+- [2027년 기술확산형 협업지능 피지컬AI 연구개발사업 현장실증 R&D 프로젝트 참여 컨소시엄 모집 공고](https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128479) · 적합도 4점: AI·AX, 사업화·R&D·솔루션
+- [항만 자율하역이송장비 AX 실증사업 선정계획 공고](https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128462) · 적합도 4점: AI·AX, 사업화·R&D·솔루션
 
 ---
 
@@ -84,7 +103,7 @@ _마지막 업데이트: 2026-12-21 14:20_
 
 ---
 
-## 참고: 적합도는 높지만 적합하지 않은 사유가 있는 공고 (2건)
+## 참고: 적합도는 높지만 적합하지 않은 사유가 있는 공고 (3건)
 
 _노션 자동 정리에는 넣지 않으니 사유를 보고 직접 판단해 주세요._
 
@@ -92,19 +111,29 @@ _노션 자동 정리에는 넣지 않으니 사유를 보고 직접 판단해 �
   **사유: 개발 용역 사업비 5억 원 초과(117억 7,495만원)**
 - [2026년 부산형 지역성장 인재양성체계(앵커) 헬스케어 AX 융합형 미래인재 양성 AX 교육 콘텐츠 개발·제작 용역](https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01916609&bidPbancOrd=000) · 나라장터 · 부산보건대학교 산학협력단 · 사업비 5,000만원 · 마감 2027-01-04 15:00  
   **사유: 수행 불가 지역 - 부산 소재·수행 사업 (서울·경기·인천(수도권)·충북·전국만 가능)**
+- [［강원］ 삼척시 복합스테이션 AI 안전운영시스템 기업 모집 공고](https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128476) · 기업마당 · 강원특별자치도 / 강원테크노파크 · 사업비 확인 필요 · 마감 2026-12-23  
+  **사유: 수행 불가 지역 - 강원 소재·수행 사업 (서울·경기·인천(수도권)·충북·전국만 가능)**
 
 ---
 
 <details>
-<summary>그 외 새 공고 8건 (적합도 낮음, 눌러서 펼치기)</summary>
+<summary>그 외 새 공고 16건 (적합도 낮음, 눌러서 펼치기)</summary>
 
+- 기업마당 · 점수 3 · [2026년 6차 무기체계 부품국산화개발 지원사업 연구개발기관 모집 공고](https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=3&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128458)
+- 기업마당 · 점수 1 · [2027년 스케일업 기술사업화 프로그램 사업 2단계(R&D지원) 선정 공고](https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128470)
 - IRIS · 점수 1 · [2027년도 범부처재생의료기술개발사업 신규지원 대상과제 공고](https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025257&ancmPrg=ancmPre)
 - IRIS · 점수 1 · [2027년도 미래연구센터(FRC-X) 신규과제 공모](https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025557&ancmPrg=ancmPre)
+- 기업마당 · 점수 1 · [2027년 환경기술개발사업 신규과제 추진계획 공고](https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128466)
 - IRIS · 점수 1 · [2027년도 미래연구센터(FRC-R) 신규과제 공모](https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025561&ancmPrg=ancmPre)
 - IRIS · 점수 1 · [2027년도 미래연구센터(FRC-M) 신규과제 공모](https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025560&ancmPrg=ancmPre)
 - IRIS · 점수 1 · [2027년도 미래연구센터(FRC-E) 신규과제 공모](https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025559&ancmPrg=ancmPre)
 - IRIS · 점수 1 · [2027년도 미래연구센터(FRC-S) 신규과제 공모](https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025558&ancmPrg=ancmPre)
 - IRIS · 점수 1 · [2027년도 기초연구실(혁신형) 신규과제 공모](https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025538&ancmPrg=ancmPre)
 - IRIS · 점수 1 · [2027년도 기초연구실(심화형) 신규과제 공모](https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025537&ancmPrg=ancmPre)
+- 기업마당 · 점수 0 · [2027년 1차 요소 수급 안정화 지원사업 공고](https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128473)
+- 기업마당 · 점수 0 · [2027년 전략작물(밀ㆍ가루쌀) 제품화 패키지 지원사업 사업자 모집 공고](https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128471)
+- 기업마당 · 점수 0 · [［서울］ 2027년 1차 서울어워드 우수제품 모집 공고](https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128472)
+- 기업마당 · 점수 0 · [2027년 K-브랜드분쟁 대응전략 지원사업 사전신청제 공고](https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128468)
+- 기업마당 · 점수 0 · [2027년 친환경 냉매사용기기 교체 지원사업 공고](https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128487)
 
 </details>
