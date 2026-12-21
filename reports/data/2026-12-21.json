@@ -1,6 +1,6 @@
 {
  "date": "2026-12-21",
- "updated": "2026-12-21 17:07",
+ "updated": "2026-12-21 18:07",
  "window": [
   "12/18(금) 17:00",
   "12/21(월) 17:00"
@@ -381,6 +381,66 @@
    "source": "smtech",
    "title": "2027년도 5극3특 성장엔진 사업화 지원사업 모집 공고 (대경권)",
    "url": "https://www.smtech.go.kr/front/ifg/no/notice02_detail.do?buclYy=&ancmId=S02889&buclCd=S8041&dtlAncmSn=1&schdSe=MO5005&aplySn=1",
+   "org": "중소벤처기업부 / 중소기업기술정보진흥원(SMTECH)",
+   "budget": "",
+   "deadline": "2027-01-22",
+   "deadline_iso": "2027-01-22T23:59:00",
+   "posted": "2026-12-21T00:00:00",
+   "posted_has_time": false,
+   "field": "기타 분야",
+   "fit": 1,
+   "fit_reasons": [
+    "사업화·R&D·솔루션"
+   ],
+   "flags": [],
+   "special": "",
+   "bid_limits": []
+  },
+  {
+   "site": "SMTECH",
+   "source": "smtech",
+   "title": "2027년도 5극3특 성장엔진 사업화 지원사업 모집 공고 (동남권)",
+   "url": "https://www.smtech.go.kr/front/ifg/no/notice02_detail.do?buclYy=&ancmId=S02891&buclCd=S8042&dtlAncmSn=1&schdSe=MO5005&aplySn=1",
+   "org": "중소벤처기업부 / 중소기업기술정보진흥원(SMTECH)",
+   "budget": "",
+   "deadline": "2027-01-22",
+   "deadline_iso": "2027-01-22T23:59:00",
+   "posted": "2026-12-21T00:00:00",
+   "posted_has_time": false,
+   "field": "기타 분야",
+   "fit": 1,
+   "fit_reasons": [
+    "사업화·R&D·솔루션"
+   ],
+   "flags": [],
+   "special": "",
+   "bid_limits": []
+  },
+  {
+   "site": "SMTECH",
+   "source": "smtech",
+   "title": "2027년도 5극3특 성장엔진 사업화 지원사업 모집 공고 (서남권)",
+   "url": "https://www.smtech.go.kr/front/ifg/no/notice02_detail.do?buclYy=&ancmId=S02890&buclCd=S8043&dtlAncmSn=1&schdSe=MO5005&aplySn=1",
+   "org": "중소벤처기업부 / 중소기업기술정보진흥원(SMTECH)",
+   "budget": "",
+   "deadline": "2027-01-22",
+   "deadline_iso": "2027-01-22T23:59:00",
+   "posted": "2026-12-21T00:00:00",
+   "posted_has_time": false,
+   "field": "기타 분야",
+   "fit": 1,
+   "fit_reasons": [
+    "사업화·R&D·솔루션"
+   ],
+   "flags": [],
+   "special": "",
+   "bid_limits": []
+  },
+  {
+   "site": "SMTECH",
+   "source": "smtech",
+   "title": "2027년도 5극3특 성장엔진 사업화 지원사업 모집 공고 (중부권)",
+   "url": "https://www.smtech.go.kr/front/ifg/no/notice02_detail.do?buclYy=&ancmId=S02892&buclCd=S8044&dtlAncmSn=1&schdSe=MO5005&aplySn=1",
    "org": "중소벤처기업부 / 중소기업기술정보진흥원(SMTECH)",
    "budget": "",
    "deadline": "2027-01-22",

@@ -86,13 +86,16 @@
   바로가기: https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01916229&bidPbancOrd=000
 
 
---- 그 외 새 공고 19건 (적합도 낮음) ---
+--- 그 외 새 공고 22건 (적합도 낮음) ---
 - [기업마당] 2026년 6차 무기체계 부품국산화개발 지원사업 연구개발기관 모집 공고 (점수 3) https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=3&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128458
 - [기업마당] 2027년 기술확산형 협업지능 피지컬AI 연구개발사업 현장실증 R&D 프로젝트 참여 컨소시엄 모집 공고 (점수 1) https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128479
 - [기업마당] 2027년 스케일업 기술사업화 프로그램 사업 2단계(R&D지원) 선정 공고 (점수 1) https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128470
 - [기업마당] 항만 자율하역이송장비 AX 실증사업 선정계획 공고 (점수 1) https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128462
 - [IRIS] 2027년도 범부처재생의료기술개발사업 신규지원 대상과제 공고 (점수 1) https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025257&ancmPrg=ancmPre
 - [SMTECH] 2027년도 5극3특 성장엔진 사업화 지원사업 모집 공고 (대경권) (점수 1) https://www.smtech.go.kr/front/ifg/no/notice02_detail.do?buclYy=&ancmId=S02889&buclCd=S8041&dtlAncmSn=1&schdSe=MO5005&aplySn=1
+- [SMTECH] 2027년도 5극3특 성장엔진 사업화 지원사업 모집 공고 (동남권) (점수 1) https://www.smtech.go.kr/front/ifg/no/notice02_detail.do?buclYy=&ancmId=S02891&buclCd=S8042&dtlAncmSn=1&schdSe=MO5005&aplySn=1
+- [SMTECH] 2027년도 5극3특 성장엔진 사업화 지원사업 모집 공고 (서남권) (점수 1) https://www.smtech.go.kr/front/ifg/no/notice02_detail.do?buclYy=&ancmId=S02890&buclCd=S8043&dtlAncmSn=1&schdSe=MO5005&aplySn=1
+- [SMTECH] 2027년도 5극3특 성장엔진 사업화 지원사업 모집 공고 (중부권) (점수 1) https://www.smtech.go.kr/front/ifg/no/notice02_detail.do?buclYy=&ancmId=S02892&buclCd=S8044&dtlAncmSn=1&schdSe=MO5005&aplySn=1
 - [IRIS] 2027년도 미래연구센터(FRC-X) 신규과제 공모 (점수 1) https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025557&ancmPrg=ancmPre
 - [기업마당] 2027년 환경기술개발사업 신규과제 추진계획 공고 (점수 1) https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128466
 - [IRIS] 2027년도 미래연구센터(FRC-R) 신규과제 공모 (점수 1) https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025561&ancmPrg=ancmPre
