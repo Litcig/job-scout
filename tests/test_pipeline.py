@@ -211,6 +211,10 @@ def test_report_format():
     assert "- 신청대상 : 공고문 확인 필요" in text
     assert "그 외 새 공고 1건 (적합도 낮음)" in text
     assert text.index("나라장터 공고리서치") < text.index("지원사업 공고리서치") < text.index("R&D 공고리서치")
+    # 지원사업은 분야(●)를 나누지 않고 바로 번호 목록
+    support = text[text.index("◎ 지원사업"):text.index("◎ R&D")]
+    assert "●" not in support
+    assert "◎ 지원사업 공고리서치_261215\n\n1. AI 바우처 공급기업 모집" in support
 
 
 @pytest.mark.parametrize("text,expected", [
