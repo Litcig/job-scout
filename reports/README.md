@@ -1,8 +1,8 @@
 # ◎ 공고리서치 현황_261221
 
-_마지막 업데이트: 2026-12-21 13:46_
+_마지막 업데이트: 2026-12-21 13:57_
 
-(새 공고 기준: 12/18(금) 17:00 ~ 12/21(월) 13:46 등록, 적합도 높은 공고 수)  
+(새 공고 기준: 12/18(금) 17:00 ~ 12/21(월) 13:57 등록, 적합도 높은 공고 수)  
 1. 나라장터 - 3개  
 2. 기업마당 - 없음  
 3. K-스타트업 - 없음  
@@ -17,9 +17,7 @@ _마지막 업데이트: 2026-12-21 13:46_
 ```text
 ◎ 나라장터 공고리서치_261221
 
-● 교육 분야
-
-없음
+● 교육 분야: 없음
 
 ● 컨설팅 분야
 
@@ -63,17 +61,11 @@ _마지막 업데이트: 2026-12-21 13:46_
 ```text
 ◎ 지원사업 공고리서치_261221
 
-● 교육 분야
+● 교육 분야: 없음
 
-없음
+● 컨설팅 분야: 없음
 
-● 컨설팅 분야
-
-없음
-
-● 기타 분야
-
-없음
+● 기타 분야: 없음
 ```
 
 ---
@@ -83,17 +75,11 @@ _마지막 업데이트: 2026-12-21 13:46_
 ```text
 ◎ R&D 공고리서치_261221
 
-● 교육 분야
+● 교육 분야: 없음
 
-없음
+● 컨설팅 분야: 없음
 
-● 컨설팅 분야
-
-없음
-
-● 기타 분야
-
-없음
+● 기타 분야: 없음
 ```
 
 ---
@@ -110,9 +96,10 @@ _노션 자동 정리에는 넣지 않으니 사유를 보고 직접 판단해 �
 ---
 
 <details>
-<summary>그 외 새 공고 4건 (적합도 낮음, 눌러서 펼치기)</summary>
+<summary>그 외 새 공고 5건 (적합도 낮음, 눌러서 펼치기)</summary>
 
 - IRIS · 점수 1 · [2027년도 미래연구센터(FRC-X) 신규과제 공모](https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025557&ancmPrg=ancmPre)
+- IRIS · 점수 1 · [2027년도 미래연구센터(FRC-R) 신규과제 공모](https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025561&ancmPrg=ancmPre)
 - IRIS · 점수 1 · [2027년도 미래연구센터(FRC-M) 신규과제 공모](https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025560&ancmPrg=ancmPre)
 - IRIS · 점수 1 · [2027년도 미래연구센터(FRC-E) 신규과제 공모](https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025559&ancmPrg=ancmPre)
 - IRIS · 점수 1 · [2027년도 미래연구센터(FRC-S) 신규과제 공모](https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025558&ancmPrg=ancmPre)
