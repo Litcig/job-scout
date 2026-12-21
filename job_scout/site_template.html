@@ -190,13 +190,13 @@ function combine(list) {
   const out = [];
   heads.forEach((fields, head) => {
     const lines = [head];
-    // 교육·컨설팅·기타 분야는 늘 다 쓰고, 고른 공고가 없는 분야는 '없음' (예전 날짜의 다른 분야 이름은 있는 것만)
+    // 교육·컨설팅·기타 분야는 늘 다 쓰고, 고른 공고가 없는 분야는 '● 교육 분야: 없음'처럼 한 줄 (예전 날짜의 다른 분야 이름은 있는 것만)
     const all = [...fields.keys()].every((f) => FIELDS.includes(f));
     const order = all ? FIELDS : [...fields.keys()];
     order.forEach((field) => {
       const bodies = fields.get(field) || [];
+      if (!bodies.length) { lines.push(field + ": 없음"); return; }
       lines.push(field);
-      if (!bodies.length) lines.push("없음");
       bodies.forEach((b, i) => lines.push((i + 1) + ". " + b));
     });
     out.push(lines.join("\n\n"));
