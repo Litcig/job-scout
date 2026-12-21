@@ -1,9 +1,9 @@
 {
  "date": "2026-12-21",
- "updated": "2026-12-21 15:07",
+ "updated": "2026-12-21 15:52",
  "window": [
   "12/18(금) 17:00",
-  "12/21(월) 15:07"
+  "12/21(월) 15:52"
  ],
  "counts": [
   {
@@ -14,7 +14,7 @@
   },
   {
    "site": "기업마당",
-   "count": 2,
+   "count": 0,
    "status": "",
    "note": ""
   },
@@ -59,11 +59,12 @@
      "posted": "2026-12-21T13:36:00",
      "posted_has_time": true,
      "field": "기타 분야",
-     "fit": 7,
+     "fit": 9,
      "fit_reasons": [
       "AI·AX",
       "사업화·R&D·솔루션",
       "플랫폼 개발",
+      "플랫폼·지식베이스·챗봇",
       "사업비 1억 이상"
      ],
      "flags": [],
@@ -128,94 +129,20 @@
      "template": "◎ 나라장터 공고리서치_261221\n\n● 컨설팅 분야\n\n1. 스타트업 연계 AI 마케팅 컨설팅 프로젝트 운영 용역\n- 발주부서 : 가톨릭대학교 산학협력단\n- 사업비 : 1억원\n- 마감일 : 2026-12-28 11:00\n- 핵심과업 : 일반용역 / 협상에의한계약\n\n※ 기한 짧음 (마감까지 7일)\n※ 투찰제한(업종) : [ 학술.연구용역(1169) ] 업종을 등록한 업체"
     }
    ],
-   "template": "◎ 나라장터 공고리서치_261221\n\n● 교육 분야: 없음\n\n● 컨설팅 분야\n\n1. 스타트업 연계 AI 마케팅 컨설팅 프로젝트 운영 용역\n- 발주부서 : 가톨릭대학교 산학협력단\n- 사업비 : 1억원\n- 마감일 : 2026-12-28 11:00\n- 핵심과업 : 일반용역 / 협상에의한계약\n\n※ 기한 짧음 (마감까지 7일)\n※ 투찰제한(업종) : [ 학술.연구용역(1169) ] 업종을 등록한 업체\n\n● 기타 분야\n\n1. [AID] AI를 활용한 RPA 및 Agent 프로젝트 개발 사업\n- 발주부서 : 영남이공대학교 산학협력단\n- 사업비 : 1억 2,000만원\n- 마감일 : 2027-01-06 12:00\n- 핵심과업 : 일반용역 / 협상에의한계약\n\n2. AI 모델 경량화 시스템 프로토타입 소프트웨어 개발 용역\n- 발주부서 : 한국천문연구원\n- 사업비 : 6,498만원\n- 마감일 : 2026-12-30 10:00\n- 핵심과업 : 일반용역 / 협상에의한계약\n\n※ 기한 짧음 (마감까지 9일)\n※ 투찰제한(업종) : [ 소프트웨어사업자(컴퓨터관련서비스사업)(1468) ] 업종을 등록한 업체"
+   "template": "◎ 나라장터 공고리서치_261221\n\n● 교육 분야\n\n없음\n\n● 컨설팅 분야\n\n1. 스타트업 연계 AI 마케팅 컨설팅 프로젝트 운영 용역\n- 발주부서 : 가톨릭대학교 산학협력단\n- 사업비 : 1억원\n- 마감일 : 2026-12-28 11:00\n- 핵심과업 : 일반용역 / 협상에의한계약\n\n※ 기한 짧음 (마감까지 7일)\n※ 투찰제한(업종) : [ 학술.연구용역(1169) ] 업종을 등록한 업체\n\n● 기타 분야\n\n1. [AID] AI를 활용한 RPA 및 Agent 프로젝트 개발 사업\n- 발주부서 : 영남이공대학교 산학협력단\n- 사업비 : 1억 2,000만원\n- 마감일 : 2027-01-06 12:00\n- 핵심과업 : 일반용역 / 협상에의한계약\n\n2. AI 모델 경량화 시스템 프로토타입 소프트웨어 개발 용역\n- 발주부서 : 한국천문연구원\n- 사업비 : 6,498만원\n- 마감일 : 2026-12-30 10:00\n- 핵심과업 : 일반용역 / 협상에의한계약\n\n※ 기한 짧음 (마감까지 9일)\n※ 투찰제한(업종) : [ 소프트웨어사업자(컴퓨터관련서비스사업)(1468) ] 업종을 등록한 업체"
   },
   {
    "title": "지원사업",
-   "items": [
-    {
-     "site": "기업마당",
-     "source": "bizinfo",
-     "title": "2027년 기술확산형 협업지능 피지컬AI 연구개발사업 현장실증 R&D 프로젝트 참여 컨소시엄 모집 공고",
-     "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128479",
-     "org": "과학기술정보통신부 / 캠틱종합기술원",
-     "budget": "",
-     "deadline": "2027-01-08",
-     "deadline_iso": "2027-01-08T23:59:00",
-     "posted": "2026-12-21T00:00:00",
-     "posted_has_time": false,
-     "field": "기타 분야",
-     "fit": 4,
-     "fit_reasons": [
-      "AI·AX",
-      "사업화·R&D·솔루션"
-     ],
-     "flags": [],
-     "special": "",
-     "bid_limits": [],
-     "group": "지원사업",
-     "template": "◎ 지원사업 공고리서치_261221\n\n● 기타 분야\n\n1. 2027년 기술확산형 협업지능 피지컬AI 연구개발사업 현장실증 R&D 프로젝트 참여 컨소시엄 모집 공고\n- 발주부서 : 과학기술정보통신부 / 캠틱종합기술원\n- 사업비 : 공고문 확인 필요\n- 마감일 : 2027-01-08\n- 핵심과업 : 지원분야: 기술\n- 신청대상 : 공고문 확인 필요"
-    },
-    {
-     "site": "기업마당",
-     "source": "bizinfo",
-     "title": "항만 자율하역이송장비 AX 실증사업 선정계획 공고",
-     "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128462",
-     "org": "해양수산부 / 해양수산과학기술진흥원",
-     "budget": "",
-     "deadline": "2027-01-11",
-     "deadline_iso": "2027-01-11T23:59:00",
-     "posted": "2026-12-18T00:00:00",
-     "posted_has_time": false,
-     "field": "기타 분야",
-     "fit": 4,
-     "fit_reasons": [
-      "AI·AX",
-      "사업화·R&D·솔루션"
-     ],
-     "flags": [],
-     "special": "",
-     "bid_limits": [],
-     "group": "지원사업",
-     "template": "◎ 지원사업 공고리서치_261221\n\n● 기타 분야\n\n1. 항만 자율하역이송장비 AX 실증사업 선정계획 공고\n- 발주부서 : 해양수산부 / 해양수산과학기술진흥원\n- 사업비 : 공고문 확인 필요\n- 마감일 : 2027-01-11\n- 핵심과업 : 지원분야: 기술\n- 신청대상 : 공고문 확인 필요"
-    }
-   ],
-   "template": "◎ 지원사업 공고리서치_261221\n\n● 교육 분야: 없음\n\n● 컨설팅 분야: 없음\n\n● 기타 분야\n\n1. 2027년 기술확산형 협업지능 피지컬AI 연구개발사업 현장실증 R&D 프로젝트 참여 컨소시엄 모집 공고\n- 발주부서 : 과학기술정보통신부 / 캠틱종합기술원\n- 사업비 : 공고문 확인 필요\n- 마감일 : 2027-01-08\n- 핵심과업 : 지원분야: 기술\n- 신청대상 : 공고문 확인 필요\n\n2. 항만 자율하역이송장비 AX 실증사업 선정계획 공고\n- 발주부서 : 해양수산부 / 해양수산과학기술진흥원\n- 사업비 : 공고문 확인 필요\n- 마감일 : 2027-01-11\n- 핵심과업 : 지원분야: 기술\n- 신청대상 : 공고문 확인 필요"
+   "items": [],
+   "template": "◎ 지원사업 공고리서치_261221\n\n● 교육 분야\n\n없음\n\n● 컨설팅 분야\n\n없음\n\n● 기타 분야\n\n없음"
   },
   {
    "title": "R&D",
    "items": [],
-   "template": "◎ R&D 공고리서치_261221\n\n● 교육 분야: 없음\n\n● 컨설팅 분야: 없음\n\n● 기타 분야: 없음"
+   "template": "◎ R&D 공고리서치_261221\n\n● 교육 분야\n\n없음\n\n● 컨설팅 분야\n\n없음\n\n● 기타 분야\n\n없음"
   }
  ],
  "watch": [
-  {
-   "site": "나라장터",
-   "source": "g2b",
-   "title": "항만자동화 테스트베드 AI 통합운영시스템(TOS) 구축 및 최적화 용역",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01916229&bidPbancOrd=000",
-   "org": "여수광양항만공사",
-   "budget": "117억 7,495만원",
-   "deadline": "2027-01-04 14:00",
-   "deadline_iso": "2027-01-04T14:00:00",
-   "posted": "2026-12-21T10:04:00",
-   "posted_has_time": true,
-   "field": "기타 분야",
-   "fit": 7,
-   "fit_reasons": [
-    "AI·AX",
-    "사업화·R&D·솔루션",
-    "플랫폼 개발",
-    "사업비 1억 이상"
-   ],
-   "flags": [],
-   "special": "투찰제한(업종) : [ 소프트웨어사업자(컴퓨터관련서비스사업)(1468) ] 업종을 등록한 업체 / 투찰제한(실적) : 실적 제한 있음 (공고서 참조)",
-   "bid_limits": [
-    "투찰제한(업종) : [ 소프트웨어사업자(컴퓨터관련서비스사업)(1468) ] 업종을 등록한 업체",
-    "투찰제한(실적) : 실적 제한 있음 (공고서 참조)"
-   ],
-   "watch_reason": "개발 용역 사업비 5억 원 초과(117억 7,495만원)"
-  },
   {
    "site": "나라장터",
    "source": "g2b",
@@ -263,6 +190,34 @@
    "special": "",
    "bid_limits": [],
    "watch_reason": "수행 불가 지역 - 강원 소재·수행 사업 (서울·경기·인천(수도권)·충북·전국만 가능)"
+  },
+  {
+   "site": "나라장터",
+   "source": "g2b",
+   "title": "항만자동화 테스트베드 AI 통합운영시스템(TOS) 구축 및 최적화 용역",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01916229&bidPbancOrd=000",
+   "org": "여수광양항만공사",
+   "budget": "117억 7,495만원",
+   "deadline": "2027-01-04 14:00",
+   "deadline_iso": "2027-01-04T14:00:00",
+   "posted": "2026-12-21T10:04:00",
+   "posted_has_time": true,
+   "field": "기타 분야",
+   "fit": 4,
+   "fit_reasons": [
+    "AI·AX",
+    "사업화·R&D·솔루션",
+    "플랫폼 개발",
+    "관련성 낮은 분야",
+    "사업비 1억 이상"
+   ],
+   "flags": [],
+   "special": "투찰제한(업종) : [ 소프트웨어사업자(컴퓨터관련서비스사업)(1468) ] 업종을 등록한 업체 / 투찰제한(실적) : 실적 제한 있음 (공고서 참조)",
+   "bid_limits": [
+    "투찰제한(업종) : [ 소프트웨어사업자(컴퓨터관련서비스사업)(1468) ] 업종을 등록한 업체",
+    "투찰제한(실적) : 실적 제한 있음 (공고서 참조)"
+   ],
+   "watch_reason": "개발 용역 사업비 5억 원 초과(117억 7,495만원)"
   }
  ],
  "low": [
@@ -290,6 +245,28 @@
   {
    "site": "기업마당",
    "source": "bizinfo",
+   "title": "2027년 기술확산형 협업지능 피지컬AI 연구개발사업 현장실증 R&D 프로젝트 참여 컨소시엄 모집 공고",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128479",
+   "org": "과학기술정보통신부 / 캠틱종합기술원",
+   "budget": "",
+   "deadline": "2027-01-08",
+   "deadline_iso": "2027-01-08T23:59:00",
+   "posted": "2026-12-21T00:00:00",
+   "posted_has_time": false,
+   "field": "기타 분야",
+   "fit": 1,
+   "fit_reasons": [
+    "AI·AX",
+    "사업화·R&D·솔루션",
+    "관련성 낮은 분야"
+   ],
+   "flags": [],
+   "special": "",
+   "bid_limits": []
+  },
+  {
+   "site": "기업마당",
+   "source": "bizinfo",
    "title": "2027년 스케일업 기술사업화 프로그램 사업 2단계(R&D지원) 선정 공고",
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128470",
    "org": "산업통상부 / 한국산업기술진흥원",
@@ -308,6 +285,28 @@
    "bid_limits": []
   },
   {
+   "site": "기업마당",
+   "source": "bizinfo",
+   "title": "항만 자율하역이송장비 AX 실증사업 선정계획 공고",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128462",
+   "org": "해양수산부 / 해양수산과학기술진흥원",
+   "budget": "",
+   "deadline": "2027-01-11",
+   "deadline_iso": "2027-01-11T23:59:00",
+   "posted": "2026-12-18T00:00:00",
+   "posted_has_time": false,
+   "field": "기타 분야",
+   "fit": 1,
+   "fit_reasons": [
+    "AI·AX",
+    "사업화·R&D·솔루션",
+    "관련성 낮은 분야"
+   ],
+   "flags": [],
+   "special": "",
+   "bid_limits": []
+  },
+  {
    "site": "IRIS",
    "source": "iris",
    "title": "2027년도 범부처재생의료기술개발사업 신규지원 대상과제 공고",
@@ -316,6 +315,26 @@
    "budget": "",
    "deadline": "2027-01-20",
    "deadline_iso": "2027-01-20T23:59:00",
+   "posted": "2026-12-21T00:00:00",
+   "posted_has_time": false,
+   "field": "기타 분야",
+   "fit": 1,
+   "fit_reasons": [
+    "사업화·R&D·솔루션"
+   ],
+   "flags": [],
+   "special": "",
+   "bid_limits": []
+  },
+  {
+   "site": "SMTECH",
+   "source": "smtech",
+   "title": "2027년도 5극3특 성장엔진 사업화 지원사업 모집 공고 (대경권)",
+   "url": "https://www.smtech.go.kr/front/ifg/no/notice02_detail.do?buclYy=&ancmId=S02889&buclCd=S8041&dtlAncmSn=1&schdSe=MO5005&aplySn=1",
+   "org": "중소벤처기업부 / 중소기업기술정보진흥원(SMTECH)",
+   "budget": "",
+   "deadline": "2027-01-22",
+   "deadline_iso": "2027-01-22T23:59:00",
    "posted": "2026-12-21T00:00:00",
    "posted_has_time": false,
    "field": "기타 분야",
