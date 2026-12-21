@@ -1,22 +1,24 @@
 {
  "date": "2026-12-21",
- "updated": "2026-12-21 16:00",
+ "updated": "2026-12-21 16:07",
  "window": [
   "12/18(금) 17:00",
-  "12/21(월) 16:00"
+  "12/21(월) 16:07"
  ],
  "counts": [
   {
    "site": "나라장터",
    "count": 3,
-   "status": "",
-   "note": ""
+   "status": "<urlopen error timed out>",
+   "note": "이번 수집 실패 - 16:00 수집 결과 표시",
+   "kept": true
   },
   {
    "site": "기업마당",
    "count": 0,
-   "status": "",
-   "note": ""
+   "status": "기업마당 접속 실패. 해외 접속 차단일 수 있으니 국내 PC에서 실행해 주세요",
+   "note": "이번 수집 실패 - 16:00 수집 결과 표시",
+   "kept": true
   },
   {
    "site": "K-스타트업",
@@ -129,7 +131,7 @@
      "template": "◎ 나라장터 공고리서치_261221\n\n● 컨설팅 분야\n\n1. 스타트업 연계 AI 마케팅 컨설팅 프로젝트 운영 용역\n- 발주부서 : 가톨릭대학교 산학협력단\n- 사업비 : 1억원\n- 마감일 : 2026-12-28 11:00\n- 핵심과업 : 일반용역 / 협상에의한계약\n\n※ 기한 짧음 (마감까지 7일)\n※ 투찰제한(업종) : [ 학술.연구용역(1169) ] 업종을 등록한 업체"
     }
    ],
-   "template": "◎ 나라장터 공고리서치_261221\n\n● 교육 분야\n\n없음\n\n● 컨설팅 분야\n\n1. 스타트업 연계 AI 마케팅 컨설팅 프로젝트 운영 용역\n- 발주부서 : 가톨릭대학교 산학협력단\n- 사업비 : 1억원\n- 마감일 : 2026-12-28 11:00\n- 핵심과업 : 일반용역 / 협상에의한계약\n\n※ 기한 짧음 (마감까지 7일)\n※ 투찰제한(업종) : [ 학술.연구용역(1169) ] 업종을 등록한 업체\n\n● 기타 분야\n\n1. [AID] AI를 활용한 RPA 및 Agent 프로젝트 개발 사업\n- 발주부서 : 영남이공대학교 산학협력단\n- 사업비 : 1억 2,000만원\n- 마감일 : 2027-01-06 12:00\n- 핵심과업 : 일반용역 / 협상에의한계약\n\n2. AI 모델 경량화 시스템 프로토타입 소프트웨어 개발 용역\n- 발주부서 : 한국천문연구원\n- 사업비 : 6,498만원\n- 마감일 : 2026-12-30 10:00\n- 핵심과업 : 일반용역 / 협상에의한계약\n\n※ 기한 짧음 (마감까지 9일)\n※ 투찰제한(업종) : [ 소프트웨어사업자(컴퓨터관련서비스사업)(1468) ] 업종을 등록한 업체"
+   "template": "◎ 나라장터 공고리서치_261221\n\n● 교육 분야\n\n없음\n\n● 컨설팅 분야\n\n없음\n\n● 기타 분야\n\n없음"
   },
   {
    "title": "지원사업",
@@ -222,91 +224,6 @@
  ],
  "low": [
   {
-   "site": "기업마당",
-   "source": "bizinfo",
-   "title": "2026년 6차 무기체계 부품국산화개발 지원사업 연구개발기관 모집 공고",
-   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=3&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128458",
-   "org": "방위사업청 / 국방기술진흥연구소",
-   "budget": "",
-   "deadline": "2027-02-02",
-   "deadline_iso": "2027-02-02T23:59:00",
-   "posted": "2026-12-18T00:00:00",
-   "posted_has_time": false,
-   "field": "기타 분야",
-   "fit": 3,
-   "fit_reasons": [
-    "공급기업·수행기관",
-    "사업화·R&D·솔루션"
-   ],
-   "flags": [],
-   "special": "",
-   "bid_limits": []
-  },
-  {
-   "site": "기업마당",
-   "source": "bizinfo",
-   "title": "2027년 기술확산형 협업지능 피지컬AI 연구개발사업 현장실증 R&D 프로젝트 참여 컨소시엄 모집 공고",
-   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128479",
-   "org": "과학기술정보통신부 / 캠틱종합기술원",
-   "budget": "",
-   "deadline": "2027-01-08",
-   "deadline_iso": "2027-01-08T23:59:00",
-   "posted": "2026-12-21T00:00:00",
-   "posted_has_time": false,
-   "field": "기타 분야",
-   "fit": 1,
-   "fit_reasons": [
-    "AI·AX",
-    "사업화·R&D·솔루션",
-    "관련성 낮은 분야"
-   ],
-   "flags": [],
-   "special": "",
-   "bid_limits": []
-  },
-  {
-   "site": "기업마당",
-   "source": "bizinfo",
-   "title": "2027년 스케일업 기술사업화 프로그램 사업 2단계(R&D지원) 선정 공고",
-   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128470",
-   "org": "산업통상부 / 한국산업기술진흥원",
-   "budget": "",
-   "deadline": "2027-01-08",
-   "deadline_iso": "2027-01-08T23:59:00",
-   "posted": "2026-12-21T00:00:00",
-   "posted_has_time": false,
-   "field": "기타 분야",
-   "fit": 1,
-   "fit_reasons": [
-    "사업화·R&D·솔루션"
-   ],
-   "flags": [],
-   "special": "",
-   "bid_limits": []
-  },
-  {
-   "site": "기업마당",
-   "source": "bizinfo",
-   "title": "항만 자율하역이송장비 AX 실증사업 선정계획 공고",
-   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128462",
-   "org": "해양수산부 / 해양수산과학기술진흥원",
-   "budget": "",
-   "deadline": "2027-01-11",
-   "deadline_iso": "2027-01-11T23:59:00",
-   "posted": "2026-12-18T00:00:00",
-   "posted_has_time": false,
-   "field": "기타 분야",
-   "fit": 1,
-   "fit_reasons": [
-    "AI·AX",
-    "사업화·R&D·솔루션",
-    "관련성 낮은 분야"
-   ],
-   "flags": [],
-   "special": "",
-   "bid_limits": []
-  },
-  {
    "site": "IRIS",
    "source": "iris",
    "title": "2027년도 범부처재생의료기술개발사업 신규지원 대상과제 공고",
@@ -355,26 +272,6 @@
    "budget": "",
    "deadline": "2027-02-18",
    "deadline_iso": "2027-02-18T23:59:00",
-   "posted": "2026-12-21T00:00:00",
-   "posted_has_time": false,
-   "field": "기타 분야",
-   "fit": 1,
-   "fit_reasons": [
-    "사업화·R&D·솔루션"
-   ],
-   "flags": [],
-   "special": "",
-   "bid_limits": []
-  },
-  {
-   "site": "기업마당",
-   "source": "bizinfo",
-   "title": "2027년 환경기술개발사업 신규과제 추진계획 공고",
-   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128466",
-   "org": "기후에너지환경부 / 한국환경산업기술원",
-   "budget": "",
-   "deadline": "2027-02-26",
-   "deadline_iso": "2027-02-26T23:59:00",
    "posted": "2026-12-21T00:00:00",
    "posted_has_time": false,
    "field": "기타 분야",
@@ -495,6 +392,111 @@
    "budget": "",
    "deadline": "2027-03-11",
    "deadline_iso": "2027-03-11T23:59:00",
+   "posted": "2026-12-21T00:00:00",
+   "posted_has_time": false,
+   "field": "기타 분야",
+   "fit": 1,
+   "fit_reasons": [
+    "사업화·R&D·솔루션"
+   ],
+   "flags": [],
+   "special": "",
+   "bid_limits": []
+  },
+  {
+   "site": "기업마당",
+   "source": "bizinfo",
+   "title": "2026년 6차 무기체계 부품국산화개발 지원사업 연구개발기관 모집 공고",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=3&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128458",
+   "org": "방위사업청 / 국방기술진흥연구소",
+   "budget": "",
+   "deadline": "2027-02-02",
+   "deadline_iso": "2027-02-02T23:59:00",
+   "posted": "2026-12-18T00:00:00",
+   "posted_has_time": false,
+   "field": "기타 분야",
+   "fit": 3,
+   "fit_reasons": [
+    "공급기업·수행기관",
+    "사업화·R&D·솔루션"
+   ],
+   "flags": [],
+   "special": "",
+   "bid_limits": []
+  },
+  {
+   "site": "기업마당",
+   "source": "bizinfo",
+   "title": "2027년 기술확산형 협업지능 피지컬AI 연구개발사업 현장실증 R&D 프로젝트 참여 컨소시엄 모집 공고",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128479",
+   "org": "과학기술정보통신부 / 캠틱종합기술원",
+   "budget": "",
+   "deadline": "2027-01-08",
+   "deadline_iso": "2027-01-08T23:59:00",
+   "posted": "2026-12-21T00:00:00",
+   "posted_has_time": false,
+   "field": "기타 분야",
+   "fit": 1,
+   "fit_reasons": [
+    "AI·AX",
+    "사업화·R&D·솔루션",
+    "관련성 낮은 분야"
+   ],
+   "flags": [],
+   "special": "",
+   "bid_limits": []
+  },
+  {
+   "site": "기업마당",
+   "source": "bizinfo",
+   "title": "2027년 스케일업 기술사업화 프로그램 사업 2단계(R&D지원) 선정 공고",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128470",
+   "org": "산업통상부 / 한국산업기술진흥원",
+   "budget": "",
+   "deadline": "2027-01-08",
+   "deadline_iso": "2027-01-08T23:59:00",
+   "posted": "2026-12-21T00:00:00",
+   "posted_has_time": false,
+   "field": "기타 분야",
+   "fit": 1,
+   "fit_reasons": [
+    "사업화·R&D·솔루션"
+   ],
+   "flags": [],
+   "special": "",
+   "bid_limits": []
+  },
+  {
+   "site": "기업마당",
+   "source": "bizinfo",
+   "title": "항만 자율하역이송장비 AX 실증사업 선정계획 공고",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128462",
+   "org": "해양수산부 / 해양수산과학기술진흥원",
+   "budget": "",
+   "deadline": "2027-01-11",
+   "deadline_iso": "2027-01-11T23:59:00",
+   "posted": "2026-12-18T00:00:00",
+   "posted_has_time": false,
+   "field": "기타 분야",
+   "fit": 1,
+   "fit_reasons": [
+    "AI·AX",
+    "사업화·R&D·솔루션",
+    "관련성 낮은 분야"
+   ],
+   "flags": [],
+   "special": "",
+   "bid_limits": []
+  },
+  {
+   "site": "기업마당",
+   "source": "bizinfo",
+   "title": "2027년 환경기술개발사업 신규과제 추진계획 공고",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128466",
+   "org": "기후에너지환경부 / 한국환경산업기술원",
+   "budget": "",
+   "deadline": "2027-02-26",
+   "deadline_iso": "2027-02-26T23:59:00",
    "posted": "2026-12-21T00:00:00",
    "posted_has_time": false,
    "field": "기타 분야",
