@@ -62,7 +62,7 @@ def test_smtech_parse():
     assert n.title == '2027년 신성장 분야 "신안보 분야" 참여기업 모집공고'
     assert n.url == "https://www.smtech.go.kr/front/ifg/no/notice02_detail.do?buclYy=&ancmId=S02885&buclCd=S9J01"
     assert n.deadline == datetime(2026, 12, 30, 23, 59)
-    assert filters.classify(n) == "R&D 분야"
+    assert filters.classify(n) == "기타 분야"
 
 
 def test_iris_collect():
@@ -78,7 +78,7 @@ def test_iris_collect():
     assert a.org == "과학기술정보통신부 > 한국산업기술기획평가원"
     assert a.deadline == datetime(2026, 12, 16, 23, 59)
     assert a.url.endswith("ancmId=025217&ancmPrg=ancmIng")
-    assert filters.classify(a) == "R&D 분야" and filters.classify(b) == "AX 분야"
+    assert filters.classify(a) == "기타 분야" and filters.classify(b) == "기타 분야"
 
 
 def test_test_notice_excluded():

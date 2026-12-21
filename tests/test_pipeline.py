@@ -79,10 +79,40 @@ def test_keyword_relevance():
 
 
 def test_classify():
-    assert filters.classify(n("AX 전환 지원 공급기업 모집")) == "AX 분야"
-    assert filters.classify(n("생성형 AI 교육 용역")) == "AI 분야"
-    assert filters.classify(n("중소기업 기술개발 사업")) == "R&D 분야"
-    assert filters.classify(n("창업 패키지 바우처")) == "사업화 분야"
+    assert filters.classify(n("생성형 AI 교육 용역")) == "교육 분야"
+    assert filters.classify(n("AI 융합인재 양성 부트캠프 운영")) == "교육 분야"
+    assert filters.classify(n("스타트업 연계 AI 마케팅 컨설팅 프로젝트 운영 용역")) == "컨설팅 분야"
+    assert filters.classify(n("AI 교육 및 컨설팅 운영")) == "교육 분야"  # 둘 다면 교육
+    assert filters.classify(n("경기도교육청 AI 플랫폼 구축")) == "기타 분야"  # 기관 이름 속 '교육'
+    assert filters.classify(n("AX 전환 지원 공급기업 모집")) == "기타 분야"
+    assert filters.classify(n("중소기업 기술개발 사업")) == "기타 분야"
+
+
+@pytest.mark.parametrize("title,source,budget,expected", [
+    ("AI 통합운영시스템 구축 및 최적화 용역", "g2b", 11_774_950_000, "개발 용역 사업비 5억 원 초과"),
+    ("AI 통합운영시스템 구축 및 최적화 용역", "g2b", 500_000_000, None),        # 5억 원은 포함
+    ("AI 통합운영시스템 구축 및 최적화 용역", "g2b", None, None),               # 사업비 미표기는 그대로
+    ("AI 교육 운영 용역", "g2b", 800_000_000, None),                          # 개발 용역 아님
+    ("AI 반도체 설계 검증 플랫폼 구축 용역", "g2b", 200_000_000, "딥테크 분야"),
+    ("AI 신약 스크리닝 프로그램 고도화 용역", "g2b", 210_000_000, "딥테크 분야"),
+    ("AI·로봇 전문가 양성 교육 운영", "g2b", 80_000_000, None),               # 딥테크라도 교육은 남김
+    ("2027 바이오 AI 기업 지원사업 공고", "bizinfo", None, "딥테크 분야"),     # 지원사업에도 적용
+])
+def test_dev_budget_and_deeptech(title, source, budget, expected):
+    assert reason(n(title, source=source, budget=budget, deadline=datetime(2027, 1, 20))) == expected
+
+
+def test_new_exclusions_go_to_watch_with_reason():
+    now = datetime(2026, 12, 21, 10)
+    big = n("AI 학습지원 플랫폼 구축 용역", source="g2b", budget=1_200_000_000, deadline=datetime(2027, 1, 20))
+    deep = n("AI 기반 반도체 교육 플랫폼 운영사 모집", source="bizinfo", deadline=datetime(2027, 1, 20))
+    deep2 = n("AI 반도체 기업 지원 플랫폼 구축", source="g2b", budget=200_000_000, deadline=datetime(2027, 1, 20))
+    kept, dropped = filters.select([big, deep2], now)
+    watch = filters.watch_list(dropped, now)
+    reasons = {w.title: w.extra["watch_reason"] for w in watch}
+    assert reasons.get("AI 학습지원 플랫폼 구축 용역", "").startswith("개발 용역 사업비 5억 원 초과(12억")
+    assert all(w.extra["watch_reason"] for w in watch)
+    assert filters.classify(deep) == "교육 분야" and not filters.is_deeptech(deep)
 
 
 def test_select_flags_and_dedup():
@@ -171,7 +201,9 @@ def test_report_format():
     assert "◎ 나라장터 공고리서치_261215" in text
     assert "◎ 지원사업 공고리서치_261215" in text
     assert "◎ R&D 공고리서치_261215" in text
-    assert "● AI 분야" in text
+    assert "● 교육 분야" in text
+    assert "● 컨설팅 분야\n\n없음" in text  # 공고 없는 분야는 '없음'
+    assert "● 기타 분야" in text
     assert "1. AI 교육 운영 용역" in text
     assert "- 발주부서 : 충북교육청" in text
     assert "- 사업비 : 1억원" in text
@@ -194,7 +226,7 @@ def test_last_date_in(text, expected):
 
 @pytest.mark.parametrize("title,expected", [
     ("2027년 영등포구 AI교육 운영 용역", None),
-    ("VLA 기반 AI 로봇 자율작업 알고리즘 성능검증 연구", None),
+    ("VLA 기반 AI 로봇 자율작업 알고리즘 성능검증 연구", "딥테크 분야"),
     ("「전문대학 혁신지원사업」전공 교과목 AI 연계 고도화 콘텐츠 개발 용역", None),  # 고도화+콘텐츠 → 교육
     ("AI 융합인재 양성 교육과정 고도화 개발 용역", None),
     ("미래교원 역량 강화를 위한 AI 마이크로티칭 랩 구축 사업", "구매·시설 용역"),
