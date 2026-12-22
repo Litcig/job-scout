@@ -1,24 +1,22 @@
 {
  "date": "2026-12-22",
- "updated": "2026-12-22 15:07",
+ "updated": "2026-12-22 15:35",
  "window": [
   "12/21(월) 17:00",
-  "12/22(화) 15:07"
+  "12/22(화) 15:35"
  ],
  "counts": [
   {
    "site": "나라장터",
-   "count": 2,
-   "status": "<urlopen error timed out>",
-   "note": "이번 수집 실패 - 14:07 수집 결과 표시",
-   "kept": true
+   "count": 4,
+   "status": "",
+   "note": ""
   },
   {
    "site": "기업마당",
    "count": 0,
-   "status": "기업마당 접속 실패. 해외 접속 차단일 수 있으니 국내 PC에서 실행해 주세요",
-   "note": "이번 수집 실패 - 14:07 수집 결과 표시",
-   "kept": true
+   "status": "",
+   "note": ""
   },
   {
    "site": "K-스타트업",
@@ -49,6 +47,63 @@
   {
    "title": "나라장터",
    "items": [
+    {
+     "site": "나라장터",
+     "source": "g2b",
+     "title": "공단형 AI 플랫폼 구축",
+     "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01919590&bidPbancOrd=000",
+     "org": "주택관리공단(주)",
+     "budget": "1억 9,800만원",
+     "deadline": "2027-01-04 10:00",
+     "deadline_iso": "2027-01-04T10:00:00",
+     "posted": "2026-12-22T14:40:00",
+     "posted_has_time": true,
+     "field": "기타 분야",
+     "fit": 9,
+     "fit_reasons": [
+      "AI·AX",
+      "사업화·R&D·솔루션",
+      "플랫폼 개발",
+      "플랫폼·지식베이스·챗봇",
+      "사업비 1억 이상"
+     ],
+     "flags": [
+      "기한 짧음"
+     ],
+     "special": "기한 짧음 (마감까지 13일) / 투찰제한(업종) : [ 정보통신공사업(0036)과 소프트웨어사업자(컴퓨터관련서비스사업)(1468) ] 업종을 등록한 업체",
+     "bid_limits": [
+      "투찰제한(업종) : [ 정보통신공사업(0036)과 소프트웨어사업자(컴퓨터관련서비스사업)(1468) ] 업종을 등록한 업체"
+     ],
+     "group": "나라장터",
+     "template": "◎ 나라장터 공고리서치_261222\n\n● 기타 분야\n\n1. 공단형 AI 플랫폼 구축\n- 발주부서 : 주택관리공단(주)\n- 사업비 : 1억 9,800만원\n- 마감일 : 2027-01-04 10:00\n- 핵심과업 : 일반용역 / 협상에의한계약\n\n※ 기한 짧음 (마감까지 13일)\n※ 투찰제한(업종) : [ 정보통신공사업(0036)과 소프트웨어사업자(컴퓨터관련서비스사업)(1468) ] 업종을 등록한 업체"
+    },
+    {
+     "site": "나라장터",
+     "source": "g2b",
+     "title": "서논술형 평가 채점시스템 운영 및 AI 학습용 데이터 구축 품질관리",
+     "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01919772&bidPbancOrd=000",
+     "org": "한국교육과정평가원",
+     "budget": "3억 6,300만원",
+     "deadline": "2027-02-01 11:00",
+     "deadline_iso": "2027-02-01T11:00:00",
+     "posted": "2026-12-22T14:47:00",
+     "posted_has_time": true,
+     "field": "기타 분야",
+     "fit": 7,
+     "fit_reasons": [
+      "AI·AX",
+      "사업화·R&D·솔루션",
+      "플랫폼 개발",
+      "사업비 1억 이상"
+     ],
+     "flags": [],
+     "special": "투찰제한(업종) : [ 소프트웨어사업자(컴퓨터관련서비스사업)(1468) ] 업종을 등록한 업체",
+     "bid_limits": [
+      "투찰제한(업종) : [ 소프트웨어사업자(컴퓨터관련서비스사업)(1468) ] 업종을 등록한 업체"
+     ],
+     "group": "나라장터",
+     "template": "◎ 나라장터 공고리서치_261222\n\n● 기타 분야\n\n1. 서논술형 평가 채점시스템 운영 및 AI 학습용 데이터 구축 품질관리\n- 발주부서 : 한국교육과정평가원\n- 사업비 : 3억 6,300만원\n- 마감일 : 2027-02-01 11:00\n- 핵심과업 : 일반용역 / 협상에의한계약\n\n※ 투찰제한(업종) : [ 소프트웨어사업자(컴퓨터관련서비스사업)(1468) ] 업종을 등록한 업체"
+    },
     {
      "site": "나라장터",
      "source": "g2b",
@@ -106,7 +161,7 @@
      "template": "◎ 나라장터 공고리서치_261222\n\n● 교육 분야\n\n1. [부트캠프] AI·AX 교육 콘텐츠 개발(초급 공통과정)용역 업체 선정\n- 발주부서 : 조선이공대학교 산학협력단\n- 사업비 : 7,300만원\n- 마감일 : 공고문 확인 필요\n- 핵심과업 : 일반용역 / 협상에의한계약\n\n※ 투찰제한(업종) : [ 이러닝콘텐츠업(6527)] 업종 또는 [소프트웨어사업자(디지털콘텐츠개발서비스사업)(1469)] 업종 또는 [이러닝서비스업(6529) ] 업종을 등록한 업체"
     }
    ],
-   "template": "◎ 나라장터 공고리서치_261222\n\n● 교육 분야\n\n없음\n\n● 컨설팅 분야\n\n없음\n\n● 기타 분야\n\n없음"
+   "template": "◎ 나라장터 공고리서치_261222\n\n● 교육 분야\n\n1. [부트캠프] AI·AX 교육 콘텐츠 개발(중급과정)용역 업체 선정\n- 발주부서 : 조선이공대학교 산학협력단\n- 사업비 : 5,200만원\n- 마감일 : 공고문 확인 필요\n- 핵심과업 : 일반용역 / 협상에의한계약\n\n※ 투찰제한(업종) : [ 이러닝콘텐츠업(6527)] 업종 또는 [소프트웨어사업자(디지털콘텐츠개발서비스사업)(1469)] 업종 또는 [이러닝서비스업(6529) ] 업종을 등록한 업체\n\n2. [부트캠프] AI·AX 교육 콘텐츠 개발(초급 공통과정)용역 업체 선정\n- 발주부서 : 조선이공대학교 산학협력단\n- 사업비 : 7,300만원\n- 마감일 : 공고문 확인 필요\n- 핵심과업 : 일반용역 / 협상에의한계약\n\n※ 투찰제한(업종) : [ 이러닝콘텐츠업(6527)] 업종 또는 [소프트웨어사업자(디지털콘텐츠개발서비스사업)(1469)] 업종 또는 [이러닝서비스업(6529) ] 업종을 등록한 업체\n\n● 컨설팅 분야\n\n없음\n\n● 기타 분야\n\n1. 공단형 AI 플랫폼 구축\n- 발주부서 : 주택관리공단(주)\n- 사업비 : 1억 9,800만원\n- 마감일 : 2027-01-04 10:00\n- 핵심과업 : 일반용역 / 협상에의한계약\n\n※ 기한 짧음 (마감까지 13일)\n※ 투찰제한(업종) : [ 정보통신공사업(0036)과 소프트웨어사업자(컴퓨터관련서비스사업)(1468) ] 업종을 등록한 업체\n\n2. 서논술형 평가 채점시스템 운영 및 AI 학습용 데이터 구축 품질관리\n- 발주부서 : 한국교육과정평가원\n- 사업비 : 3억 6,300만원\n- 마감일 : 2027-02-01 11:00\n- 핵심과업 : 일반용역 / 협상에의한계약\n\n※ 투찰제한(업종) : [ 소프트웨어사업자(컴퓨터관련서비스사업)(1468) ] 업종을 등록한 업체"
   },
   {
    "title": "지원사업",
@@ -120,6 +175,29 @@
   }
  ],
  "watch": [
+  {
+   "site": "나라장터",
+   "source": "g2b",
+   "title": "대만국립대 AI·SW 교육프로그램 항공권 및 여행자보험 대행용역",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01919707&bidPbancOrd=000",
+   "org": "서울특별시 서울시립대학교 산학협력단",
+   "budget": "1,428만원",
+   "deadline": "2026-12-22 18:00",
+   "deadline_iso": "2026-12-22T18:00:00",
+   "posted": "2026-12-22T14:21:00",
+   "posted_has_time": true,
+   "field": "교육 분야",
+   "fit": 6,
+   "fit_reasons": [
+    "AI·AX",
+    "교육 운영",
+    "사업화·R&D·솔루션"
+   ],
+   "flags": [],
+   "special": "",
+   "bid_limits": [],
+   "watch_reason": "해외 사업 - 해외에서 수행·진출하는 사업으로 보임('대만')"
+  },
   {
    "site": "나라장터",
    "source": "g2b",
@@ -146,6 +224,201 @@
    "watch_reason": "해외 사업 - 해외에서 수행·진출하는 사업으로 보임('필리핀')"
   }
  ],
- "low": [],
+ "low": [
+  {
+   "site": "기업마당",
+   "source": "bizinfo",
+   "title": "2027년 기술확산형 협업지능 피지컬AI 연구개발사업 현장실증 R&D 프로젝트 참여 컨소시엄 모집 공고",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128479",
+   "org": "과학기술정보통신부 / 캠틱종합기술원",
+   "budget": "",
+   "deadline": "2027-01-08",
+   "deadline_iso": "2027-01-08T23:59:00",
+   "posted": "2026-12-21T00:00:00",
+   "posted_has_time": false,
+   "field": "기타 분야",
+   "fit": 1,
+   "fit_reasons": [
+    "AI·AX",
+    "사업화·R&D·솔루션",
+    "관련성 낮은 분야"
+   ],
+   "flags": [],
+   "special": "",
+   "bid_limits": []
+  },
+  {
+   "site": "기업마당",
+   "source": "bizinfo",
+   "title": "2027년 스케일업 기술사업화 프로그램 사업 2단계(R&D지원) 선정 공고",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=3&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128470",
+   "org": "산업통상부 / 한국산업기술진흥원",
+   "budget": "",
+   "deadline": "2027-01-08",
+   "deadline_iso": "2027-01-08T23:59:00",
+   "posted": "2026-12-21T00:00:00",
+   "posted_has_time": false,
+   "field": "기타 분야",
+   "fit": 1,
+   "fit_reasons": [
+    "사업화·R&D·솔루션"
+   ],
+   "flags": [],
+   "special": "",
+   "bid_limits": []
+  },
+  {
+   "site": "기업마당",
+   "source": "bizinfo",
+   "title": "2027년 범부처재생의료기술개발사업 신규지원 대상과제 공고",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128500",
+   "org": "과학기술정보통신부 / 범부처재생의료기술개발사업단",
+   "budget": "",
+   "deadline": "2027-01-20",
+   "deadline_iso": "2027-01-20T23:59:00",
+   "posted": "2026-12-22T00:00:00",
+   "posted_has_time": false,
+   "field": "기타 분야",
+   "fit": 1,
+   "fit_reasons": [
+    "사업화·R&D·솔루션"
+   ],
+   "flags": [],
+   "special": "",
+   "bid_limits": []
+  },
+  {
+   "site": "기업마당",
+   "source": "bizinfo",
+   "title": "2027년 5극3특 성장엔진 사업화 지원사업 신규과제 모집 공고",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128493",
+   "org": "중소벤처기업부 / 중소기업기술정보진흥원",
+   "budget": "",
+   "deadline": "2027-01-22",
+   "deadline_iso": "2027-01-22T23:59:00",
+   "posted": "2026-12-22T00:00:00",
+   "posted_has_time": false,
+   "field": "기타 분야",
+   "fit": 1,
+   "fit_reasons": [
+    "사업화·R&D·솔루션"
+   ],
+   "flags": [],
+   "special": "",
+   "bid_limits": []
+  },
+  {
+   "site": "기업마당",
+   "source": "bizinfo",
+   "title": "2027년 환경기술개발사업 신규과제 추진계획 공고",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=3&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128466",
+   "org": "기후에너지환경부 / 한국환경산업기술원",
+   "budget": "",
+   "deadline": "2027-02-26",
+   "deadline_iso": "2027-02-26T23:59:00",
+   "posted": "2026-12-21T00:00:00",
+   "posted_has_time": false,
+   "field": "기타 분야",
+   "fit": 1,
+   "fit_reasons": [
+    "사업화·R&D·솔루션"
+   ],
+   "flags": [],
+   "special": "",
+   "bid_limits": []
+  },
+  {
+   "site": "기업마당",
+   "source": "bizinfo",
+   "title": "2027년 1차 요소 수급 안정화 지원사업 공고",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=3&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128473",
+   "org": "산업통상부 / 대한무역투자진흥공사",
+   "budget": "",
+   "deadline": "2026-12-31",
+   "deadline_iso": "2026-12-31T23:59:00",
+   "posted": "2026-12-21T00:00:00",
+   "posted_has_time": false,
+   "field": "기타 분야",
+   "fit": 0,
+   "fit_reasons": [],
+   "flags": [
+    "기한 짧음"
+   ],
+   "special": "기한 짧음 (마감까지 9일)",
+   "bid_limits": []
+  },
+  {
+   "site": "기업마당",
+   "source": "bizinfo",
+   "title": "2027년 전략작물(밀ㆍ가루쌀) 제품화 패키지 지원사업 사업자 모집 공고",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=3&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128471",
+   "org": "농림축산식품부 / 한국농수산식품유통공사",
+   "budget": "",
+   "deadline": "2027-01-06",
+   "deadline_iso": "2027-01-06T23:59:00",
+   "posted": "2026-12-21T00:00:00",
+   "posted_has_time": false,
+   "field": "기타 분야",
+   "fit": 0,
+   "fit_reasons": [],
+   "flags": [],
+   "special": "",
+   "bid_limits": []
+  },
+  {
+   "site": "기업마당",
+   "source": "bizinfo",
+   "title": "[서울] 2027년 1차 서울어워드 우수제품 모집 공고",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=3&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128472",
+   "org": "서울특별시 / 서울경제진흥원",
+   "budget": "",
+   "deadline": "2027-01-15",
+   "deadline_iso": "2027-01-15T23:59:00",
+   "posted": "2026-12-21T00:00:00",
+   "posted_has_time": false,
+   "field": "기타 분야",
+   "fit": 0,
+   "fit_reasons": [],
+   "flags": [],
+   "special": "",
+   "bid_limits": []
+  },
+  {
+   "site": "기업마당",
+   "source": "bizinfo",
+   "title": "2027년 K-브랜드분쟁 대응전략 지원사업 사전신청제 공고",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=3&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128468",
+   "org": "지식재산처 / 한국지식재산보호원",
+   "budget": "",
+   "deadline": "2027-01-20",
+   "deadline_iso": "2027-01-20T23:59:00",
+   "posted": "2026-12-21T00:00:00",
+   "posted_has_time": false,
+   "field": "기타 분야",
+   "fit": 0,
+   "fit_reasons": [],
+   "flags": [],
+   "special": "",
+   "bid_limits": []
+  },
+  {
+   "site": "기업마당",
+   "source": "bizinfo",
+   "title": "2027년 친환경 냉매사용기기 교체 지원사업 공고",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128487",
+   "org": "기후에너지환경부 / 한국환경공단",
+   "budget": "",
+   "deadline": "2027-01-22",
+   "deadline_iso": "2027-01-22T23:59:00",
+   "posted": "2026-12-21T00:00:00",
+   "posted_has_time": false,
+   "field": "기타 분야",
+   "fit": 0,
+   "fit_reasons": [],
+   "flags": [],
+   "special": "",
+   "bid_limits": []
+  }
+ ],
  "final": false
 }
