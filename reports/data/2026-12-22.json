@@ -1,0 +1,66 @@
+{
+ "date": "2026-12-22",
+ "updated": "2026-12-22 09:07",
+ "window": [
+  "12/21(월) 17:00",
+  "12/22(화) 09:07"
+ ],
+ "counts": [
+  {
+   "site": "나라장터",
+   "count": 0,
+   "status": "",
+   "note": ""
+  },
+  {
+   "site": "기업마당",
+   "count": 0,
+   "status": "",
+   "note": ""
+  },
+  {
+   "site": "K-스타트업",
+   "count": 0,
+   "status": "",
+   "note": ""
+  },
+  {
+   "site": "NIPA",
+   "count": 0,
+   "status": "",
+   "note": ""
+  },
+  {
+   "site": "SMTECH",
+   "count": 0,
+   "status": "",
+   "note": ""
+  },
+  {
+   "site": "IRIS",
+   "count": 0,
+   "status": "",
+   "note": ""
+  }
+ ],
+ "groups": [
+  {
+   "title": "나라장터",
+   "items": [],
+   "template": "◎ 나라장터 공고리서치_261222\n\n● 교육 분야\n\n없음\n\n● 컨설팅 분야\n\n없음\n\n● 기타 분야\n\n없음"
+  },
+  {
+   "title": "지원사업",
+   "items": [],
+   "template": "◎ 지원사업 공고리서치_261222\n\n없음"
+  },
+  {
+   "title": "R&D",
+   "items": [],
+   "template": "◎ R&D 공고리서치_261222\n\n● 교육 분야\n\n없음\n\n● 컨설팅 분야\n\n없음\n\n● 기타 분야\n\n없음"
+  }
+ ],
+ "watch": [],
+ "low": [],
+ "final": false
+}
