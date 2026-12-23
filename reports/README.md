@@ -1,6 +1,6 @@
 # ◎ 공고리서치 현황_261223
 
-_마지막 업데이트: 2026-12-23 18:07_
+_마지막 업데이트: 2026-12-23 19:07_
 
 (새 공고 기준: 12/22(화) 17:00 ~ 12/23(수) 17:00 등록, 적합도 높은 공고 수)  
 1. 나라장터 - 6개  
@@ -148,16 +148,18 @@ _노션 자동 정리에는 넣지 않으니 사유를 보고 직접 판단해 �
 ---
 
 <details>
-<summary>그 외 새 공고 12건 (적합도 낮음, 눌러서 펼치기)</summary>
+<summary>그 외 새 공고 14건 (적합도 낮음, 눌러서 펼치기)</summary>
 
 - 기업마당 · 점수 2 · [2027년 공예청년 인턴십 지원사업 참여기관 모집 공고](https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128514)
 - 기업마당 · 점수 1 · [2027년 중소기업 기술개발 지원사업 통합 공고](https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128517)
 - 기업마당 · 점수 1 · [2027년 1차 한국도로공사 중소기업 기술개발 지원사업 공고](https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128516)
 - 기업마당 · 점수 1 · [2027년 범부처재생의료기술개발사업 신규지원 대상과제 공고](https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128500)
 - 기업마당 · 점수 1 · [2027년 5극3특 성장엔진 사업화 지원사업 신규과제 모집 공고](https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128493)
+- IRIS · 점수 1 · [2027년도 『공공기술기반 시장연계 창업탐색 지원사업』시행 공고](https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025778&ancmPrg=ancmIng)
 - IRIS · 점수 1 · ['산림산업 작업자 안전확보 기술개발' 사업 2027년도 신규과제 선정계획 공고](https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025521&ancmPrg=ancmIng)
 - IRIS · 점수 1 · ['산림 지식재산 기반 유레카 기술개발' 사업 2027년도 신규과제 선정계획 공고](https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025520&ancmPrg=ancmIng)
 - IRIS · 점수 1 · [2027년도 암정복추진연구개발사업 신규과제 공모](https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025679&ancmPrg=ancmPre)
+- IRIS · 점수 1 · [2027년도 국가연구소(NRL2.0) 사업 신규과제 공모](https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025777&ancmPrg=ancmPre)
 - K-스타트업 · 점수 1 · [2027년 중앙부처 및 지방정부 창업지원사업 통합공고](https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180009)
 - 기업마당 · 점수 0 · [2027년 정보통신 및 정보문화 유공 정부포상 계획 연장 공고](https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128518)
 - 기업마당 · 점수 0 · [2027년 현장실습 훈련 지원사업(시니어 인턴십) 참여기업 모집 공고(경기경영자총협회)](https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128521)
