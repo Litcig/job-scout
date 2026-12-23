@@ -128,7 +128,7 @@
   바로가기: https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025658&ancmPrg=ancmIng
 
 
---- 그 외 새 공고 11건 (적합도 낮음) ---
+--- 그 외 새 공고 12건 (적합도 낮음) ---
 - [기업마당] 2027년 공예청년 인턴십 지원사업 참여기관 모집 공고 (점수 2) https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128514
 - [기업마당] 2027년 중소기업 기술개발 지원사업 통합 공고 (점수 1) https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128517
 - [기업마당] 2027년 1차 한국도로공사 중소기업 기술개발 지원사업 공고 (점수 1) https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128516
@@ -137,6 +137,7 @@
 - [IRIS] '산림산업 작업자 안전확보 기술개발' 사업 2027년도 신규과제 선정계획 공고 (점수 1) https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025521&ancmPrg=ancmIng
 - [IRIS] '산림 지식재산 기반 유레카 기술개발' 사업 2027년도 신규과제 선정계획 공고 (점수 1) https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025520&ancmPrg=ancmIng
 - [IRIS] 2027년도 암정복추진연구개발사업 신규과제 공모 (점수 1) https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025679&ancmPrg=ancmPre
+- [K-스타트업] 2027년 중앙부처 및 지방정부 창업지원사업 통합공고 (점수 1) https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180009
 - [기업마당] 2027년 정보통신 및 정보문화 유공 정부포상 계획 연장 공고 (점수 0) https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128518
 - [기업마당] 2027년 현장실습 훈련 지원사업(시니어 인턴십) 참여기업 모집 공고(경기경영자총협회) (점수 0) https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128521
 - [기업마당] 2027년 현장실습 훈련(시니어 인턴십) 지원사업 참여 기업 모집 공고(차오름) (점수 0) https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128511
