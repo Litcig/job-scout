@@ -1,9 +1,9 @@
 {
  "date": "2026-12-23",
- "updated": "2026-12-23 09:07",
+ "updated": "2026-12-23 10:07",
  "window": [
   "12/22(화) 17:00",
-  "12/23(수) 09:07"
+  "12/23(수) 10:07"
  ],
  "counts": [
   {
@@ -16,7 +16,7 @@
    "site": "기업마당",
    "count": 0,
    "status": "",
-   "note": ""
+   "note": "29페이지까지만 수집, 이후 접속 끊김"
   },
   {
    "site": "K-스타트업",
@@ -33,8 +33,9 @@
   {
    "site": "SMTECH",
    "count": 0,
-   "status": "",
-   "note": ""
+   "status": "<urlopen error timed out>",
+   "note": "이번 수집 실패 - 09:07 수집 결과 표시",
+   "kept": true
   },
   {
    "site": "IRIS",
