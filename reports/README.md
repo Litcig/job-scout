@@ -1,8 +1,8 @@
 # ◎ 공고리서치 현황_261224
 
-_마지막 업데이트: 2026-12-24 13:07_
+_마지막 업데이트: 2026-12-24 14:07_
 
-(새 공고 기준: 12/23(수) 17:00 ~ 12/24(목) 13:07 등록, 적합도 높은 공고 수)  
+(새 공고 기준: 12/23(수) 17:00 ~ 12/24(목) 14:07 등록, 적합도 높은 공고 수)  
 1. 나라장터 - 4개  
 2. 기업마당 - 없음  
 3. K-스타트업 - 없음  
@@ -95,7 +95,7 @@ _마지막 업데이트: 2026-12-24 13:07_
 
 ---
 
-## 참고: 적합도는 높지만 적합하지 않은 사유가 있는 공고 (6건)
+## 참고: 적합도는 높지만 적합하지 않은 사유가 있는 공고 (7건)
 
 _노션 자동 정리에는 넣지 않으니 사유를 보고 직접 판단해 주세요._
 
@@ -111,6 +111,8 @@ _노션 자동 정리에는 넣지 않으니 사유를 보고 직접 판단해 �
   **사유: 수행 불가 지역 - 충남 소재·수행 사업 (서울·경기·인천(수도권)·충북·전국만 가능)**
 - [고려대학교 AI선배 서비스 고도화를 위한 사업 용역](https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01913950&bidPbancOrd=000) · 나라장터 · 고려대학교 · 사업비 4,000만원 · 마감 공고문 확인 필요  
   **사유: 사업비 5천만 원 이하(4,000만원)**
+- [2027년 직업훈련 AI 심사평가시스템 통합 운영관리 용역사업](https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01923634&bidPbancOrd=000) · 나라장터 · 한국산업인력공단 / 조달청 부산지방조달청 · 사업비 9억 715만원 · 마감 2027-01-19 10:00  
+  **사유: 개발 용역 사업비 5억 원 초과(9억 715만원)**
 
 ---
 
@@ -118,7 +120,7 @@ _노션 자동 정리에는 넣지 않으니 사유를 보고 직접 판단해 �
 <summary>그 외 새 공고 5건 (적합도 낮음, 눌러서 펼치기)</summary>
 
 - IRIS · 점수 3 · [2027년 AI 기반 항만 안전관리 플랫폼 개발 사업 신규과제 선정계획 공고](https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025737&ancmPrg=ancmPre)
-- IRIS · 점수 1 · [2027년도『공공기술기반 시장연계 창업탐색 지원사업』시행 공고](https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025798&ancmPrg=ancmPre)
+- IRIS · 점수 1 · [2027년도 『공공기술기반 시장연계 창업탐색 지원사업』 시행 공고](https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025798&ancmPrg=ancmPre)
 - IRIS · 점수 1 · [2027년도 첨단모달리티 CMC 기반기술 개발 및 활용지원 사업 신규과제 제 1차 공모](https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025757&ancmPrg=ancmIng)
 - IRIS · 점수 1 · [2027년 피지컬 AI 기반 스마트항만 자율하역 기술개발 신규과제 선정계획 공고](https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025717&ancmPrg=ancmPre)
 - K-스타트업 · 점수 -1 · [광주청년창업지원센터 입주스타트업(21기) 모집 공고](https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180025)
