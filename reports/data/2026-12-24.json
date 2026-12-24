@@ -1,24 +1,22 @@
 {
  "date": "2026-12-24",
- "updated": "2026-12-24 14:54",
+ "updated": "2026-12-24 16:07",
  "window": [
   "12/23(수) 17:00",
-  "12/24(목) 14:54"
+  "12/24(목) 16:07"
  ],
  "counts": [
   {
    "site": "나라장터",
-   "count": 4,
-   "status": "<urlopen error timed out>",
-   "note": "이번 수집 실패 - 14:07 수집 결과 표시",
-   "kept": true
+   "count": 5,
+   "status": "",
+   "note": ""
   },
   {
    "site": "기업마당",
    "count": 0,
-   "status": "기업마당 접속 실패. 해외 접속 차단일 수 있으니 국내 PC에서 실행해 주세요",
-   "note": "이번 수집 실패 - 14:07 수집 결과 표시",
-   "kept": true
+   "status": "",
+   "note": ""
   },
   {
    "site": "K-스타트업",
@@ -136,12 +134,12 @@
      "site": "나라장터",
      "source": "g2b",
      "title": "한동대학교 AI 코스웨어 기능 고도화 개발 용역",
-     "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01913493&bidPbancOrd=001",
+     "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01924024&bidPbancOrd=000",
      "org": "한동대학교",
      "budget": "1억 1,350만원",
      "deadline": "공고문 확인 필요",
      "deadline_iso": null,
-     "posted": "2026-12-23T17:36:00",
+     "posted": "2026-12-24T16:04:00",
      "posted_has_time": true,
      "field": "기타 분야",
      "fit": 5,
@@ -157,9 +155,36 @@
      ],
      "group": "나라장터",
      "template": "◎ 나라장터 공고리서치_261224\n\n● 기타 분야\n\n1. 한동대학교 AI 코스웨어 기능 고도화 개발 용역\n- 발주부서 : 한동대학교\n- 사업비 : 1억 1,350만원\n- 마감일 : 공고문 확인 필요\n- 핵심과업 : 일반용역 / 협상에의한계약\n\n※ 투찰제한(업종) : [ 소프트웨어사업자(컴퓨터관련서비스사업)(1468) ] 업종을 등록한 업체"
+    },
+    {
+     "site": "나라장터",
+     "source": "g2b",
+     "title": "스타트업 연계 AI 마케팅 컨설팅 프로젝트 운영 용역",
+     "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01924109&bidPbancOrd=000",
+     "org": "가톨릭대학교 산학협력단",
+     "budget": "1억원",
+     "deadline": "2027-01-04 11:00",
+     "deadline_iso": "2027-01-04T11:00:00",
+     "posted": "2026-12-24T14:55:00",
+     "posted_has_time": true,
+     "field": "컨설팅 분야",
+     "fit": 4,
+     "fit_reasons": [
+      "AI·AX",
+      "사업비 1억 이상"
+     ],
+     "flags": [
+      "기한 짧음"
+     ],
+     "special": "기한 짧음 (마감까지 11일) / 투찰제한(업종) : [ 학술.연구용역(1169) ] 업종을 등록한 업체",
+     "bid_limits": [
+      "투찰제한(업종) : [ 학술.연구용역(1169) ] 업종을 등록한 업체"
+     ],
+     "group": "나라장터",
+     "template": "◎ 나라장터 공고리서치_261224\n\n● 컨설팅 분야\n\n1. 스타트업 연계 AI 마케팅 컨설팅 프로젝트 운영 용역\n- 발주부서 : 가톨릭대학교 산학협력단\n- 사업비 : 1억원\n- 마감일 : 2027-01-04 11:00\n- 핵심과업 : 일반용역 / 협상에의한계약\n\n※ 기한 짧음 (마감까지 11일)\n※ 투찰제한(업종) : [ 학술.연구용역(1169) ] 업종을 등록한 업체"
     }
    ],
-   "template": "◎ 나라장터 공고리서치_261224\n\n● 교육 분야\n\n없음\n\n● 컨설팅 분야\n\n없음\n\n● 기타 분야\n\n없음"
+   "template": "◎ 나라장터 공고리서치_261224\n\n● 교육 분야\n\n1. 특수교육 AI 맞춤형 교수·학습 플랫폼 온빛(OnBit) 구축 정보화전략계획(ISP) 수립\n- 발주부서 : 교육부 국립특수교육원\n- 사업비 : 1억원\n- 마감일 : 2027-01-12 10:00\n- 핵심과업 : 일반용역 / 협상에의한계약\n\n※ 투찰제한(업종) : [ 소프트웨어사업자(컴퓨터관련서비스사업)(1468) ] 업종을 등록한 업체\n\n● 컨설팅 분야\n\n1. 스타트업 연계 AI 마케팅 컨설팅 프로젝트 운영 용역\n- 발주부서 : 가톨릭대학교 산학협력단\n- 사업비 : 1억원\n- 마감일 : 2027-01-04 11:00\n- 핵심과업 : 일반용역 / 협상에의한계약\n\n※ 기한 짧음 (마감까지 11일)\n※ 투찰제한(업종) : [ 학술.연구용역(1169) ] 업종을 등록한 업체\n\n● 기타 분야\n\n1. 예산집행 성과관리 고도화를 위한 AI 예산집행 성과관리 플랫폼 구축 용역\n- 발주부서 : 선문대학교 산학협력단\n- 사업비 : 9,350만원\n- 마감일 : 공고문 확인 필요\n- 핵심과업 : 일반용역 / 협상에의한계약\n\n※ 투찰제한(업종) : [ 회계법인(1200)과 소프트웨어사업자(패키지소프트웨어개발.공급사업)(1426)] 업종 또는 [회계법인(1200)과 소프트웨어사업자(컴퓨터관련서비스사업)(1468)] 업종 또는 [회계법인(1200)과 소프트웨어사업자(디지털콘텐츠개발서비스사업)(1469)] 업종 또는 [회계법인(1200)과 소프트웨어사업자(데이터베이스제작및검색서비스사업)(1470) ] 업종을 등록한 업체\n\n2. 이상탐지AI를 활용한 판형열교환기 건전성 모니터링용 열판 압력분포 센싱 상용화 시스템 개발\n- 발주부서 : 한국지역난방공사\n- 사업비 : 4억 8,516만원\n- 마감일 : 2027-01-08 10:00\n- 핵심과업 : 일반용역 / 협상에의한계약\n\n3. 한동대학교 AI 코스웨어 기능 고도화 개발 용역\n- 발주부서 : 한동대학교\n- 사업비 : 1억 1,350만원\n- 마감일 : 공고문 확인 필요\n- 핵심과업 : 일반용역 / 협상에의한계약\n\n※ 투찰제한(업종) : [ 소프트웨어사업자(컴퓨터관련서비스사업)(1468) ] 업종을 등록한 업체"
   },
   {
    "title": "지원사업",
@@ -379,6 +404,66 @@
    "bid_limits": []
   },
   {
+   "site": "기업마당",
+   "source": "bizinfo",
+   "title": "2026년 3차 AI 기반 분산에너지 특화지역 지원 사업 공고",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128540",
+   "org": "기후에너지환경부 / 한국에너지공단",
+   "budget": "",
+   "deadline": "2027-02-22",
+   "deadline_iso": "2027-02-22T23:59:00",
+   "posted": "2026-12-24T00:00:00",
+   "posted_has_time": false,
+   "field": "기타 분야",
+   "fit": 3,
+   "fit_reasons": [
+    "AI·AX"
+   ],
+   "flags": [],
+   "special": "",
+   "bid_limits": []
+  },
+  {
+   "site": "기업마당",
+   "source": "bizinfo",
+   "title": "2027년 공예청년 인턴십 지원사업 참여기관 모집 공고",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128514",
+   "org": "문화체육관광부 / 한국공예디자인문화진흥원",
+   "budget": "",
+   "deadline": "2027-01-22",
+   "deadline_iso": "2027-01-22T23:59:00",
+   "posted": "2026-12-23T00:00:00",
+   "posted_has_time": false,
+   "field": "기타 분야",
+   "fit": 2,
+   "fit_reasons": [
+    "공급기업·수행기관"
+   ],
+   "flags": [],
+   "special": "",
+   "bid_limits": []
+  },
+  {
+   "site": "기업마당",
+   "source": "bizinfo",
+   "title": "2027년 1차 한국도로공사 중소기업 기술개발 지원사업 공고",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128516",
+   "org": "국토교통부 / 한국도로공사",
+   "budget": "",
+   "deadline": "2027-01-11",
+   "deadline_iso": "2027-01-11T23:59:00",
+   "posted": "2026-12-23T00:00:00",
+   "posted_has_time": false,
+   "field": "기타 분야",
+   "fit": 1,
+   "fit_reasons": [
+    "사업화·R&D·솔루션"
+   ],
+   "flags": [],
+   "special": "",
+   "bid_limits": []
+  },
+  {
    "site": "IRIS",
    "source": "iris",
    "title": "2027년도 『공공기술기반 시장연계 창업탐색 지원사업』 시행 공고",
@@ -441,6 +526,80 @@
    "bid_limits": []
   },
   {
+   "site": "기업마당",
+   "source": "bizinfo",
+   "title": "2027년 중앙부처 및 지방정부 창업지원사업 통합공고",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128529",
+   "org": "",
+   "budget": "",
+   "deadline": "2026-12-24",
+   "deadline_iso": "2026-12-24T23:59:00",
+   "posted": null,
+   "posted_has_time": false,
+   "field": "기타 분야",
+   "fit": 0,
+   "fit_reasons": [],
+   "flags": [
+    "기한 짧음"
+   ],
+   "special": "기한 짧음 (마감까지 0일)",
+   "bid_limits": []
+  },
+  {
+   "site": "기업마당",
+   "source": "bizinfo",
+   "title": "2027년 정보통신 및 정보문화 유공 정부포상 계획 연장 공고",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128518",
+   "org": "과학기술정보통신부 / 한국정보방송통신대연합",
+   "budget": "",
+   "deadline": "2027-01-22",
+   "deadline_iso": "2027-01-22T23:59:00",
+   "posted": "2026-12-23T00:00:00",
+   "posted_has_time": false,
+   "field": "기타 분야",
+   "fit": 0,
+   "fit_reasons": [],
+   "flags": [],
+   "special": "",
+   "bid_limits": []
+  },
+  {
+   "site": "기업마당",
+   "source": "bizinfo",
+   "title": "2027년 현장실습 훈련 지원사업(시니어 인턴십) 참여기업 모집 공고(경기경영자총협회)",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128521",
+   "org": "보건복지부 / 한국노인인력개발원",
+   "budget": "",
+   "deadline": "예산 소진시까지",
+   "deadline_iso": null,
+   "posted": "2026-12-23T00:00:00",
+   "posted_has_time": false,
+   "field": "기타 분야",
+   "fit": 0,
+   "fit_reasons": [],
+   "flags": [],
+   "special": "",
+   "bid_limits": []
+  },
+  {
+   "site": "기업마당",
+   "source": "bizinfo",
+   "title": "2027년 현장실습 훈련(시니어 인턴십) 지원사업 참여 기업 모집 공고(차오름)",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128511",
+   "org": "보건복지부 / 한국노인인력개발원",
+   "budget": "",
+   "deadline": "예산 소진시까지",
+   "deadline_iso": null,
+   "posted": "2026-12-23T00:00:00",
+   "posted_has_time": false,
+   "field": "기타 분야",
+   "fit": 0,
+   "fit_reasons": [],
+   "flags": [],
+   "special": "",
+   "bid_limits": []
+  },
+  {
    "site": "K-스타트업",
    "source": "kstartup",
    "title": "광주청년창업지원센터 입주스타트업(21기) 모집 공고",
@@ -459,6 +618,29 @@
    ],
    "flags": [],
    "special": "",
+   "bid_limits": []
+  },
+  {
+   "site": "기업마당",
+   "source": "bizinfo",
+   "title": "2027년 스마트공장 구축지원사업 모집 수정 공고",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128526",
+   "org": "중소벤처기업부 / 중소기업기술정보진흥원",
+   "budget": "",
+   "deadline": "2027-01-06",
+   "deadline_iso": "2027-01-06T23:59:00",
+   "posted": "2026-12-24T00:00:00",
+   "posted_has_time": false,
+   "field": "기타 분야",
+   "fit": -2,
+   "fit_reasons": [
+    "사업화·R&D·솔루션",
+    "관련성 낮은 분야"
+   ],
+   "flags": [
+    "기한 짧음"
+   ],
+   "special": "기한 짧음 (마감까지 13일)",
    "bid_limits": []
   }
  ],
