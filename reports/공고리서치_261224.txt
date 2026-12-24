@@ -120,11 +120,13 @@
   바로가기: https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01922492&bidPbancOrd=000
 
 
---- 그 외 새 공고 14건 (적합도 낮음) ---
+--- 그 외 새 공고 16건 (적합도 낮음) ---
+- [K-스타트업] 2027년 「모두의 창업 프로젝트」 멘토기관 모집 수정공고 (점수 3) https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180030
 - [IRIS] 2027년 AI 기반 항만 안전관리 플랫폼 개발 사업 신규과제 선정계획 공고 (점수 3) https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025737&ancmPrg=ancmPre
 - [기업마당] 2026년 3차 AI 기반 분산에너지 특화지역 지원 사업 공고 (점수 3) https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128540
 - [기업마당] 2027년 공예청년 인턴십 지원사업 참여기관 모집 공고 (점수 2) https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128514
 - [기업마당] 2027년 1차 한국도로공사 중소기업 기술개발 지원사업 공고 (점수 1) https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128516
+- [IRIS] 2027년도 암정복추진연구개발사업 신규과제 공모 (점수 1) https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025679&ancmPrg=ancmIng
 - [IRIS] 2027년도 『공공기술기반 시장연계 창업탐색 지원사업』 시행 공고 (점수 1) https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025798&ancmPrg=ancmPre
 - [IRIS] 2027년도 치매의료기술연구개발사업 1차 신규과제 공모 (점수 1) https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025797&ancmPrg=ancmIng
 - [IRIS] 2027년도 첨단모달리티 CMC 기반기술 개발 및 활용지원 사업 신규과제 제 1차 공모 (점수 1) https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025757&ancmPrg=ancmIng

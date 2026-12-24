@@ -1,6 +1,6 @@
 # ◎ 공고리서치 현황_261224
 
-_마지막 업데이트: 2026-12-24 17:07_
+_마지막 업데이트: 2026-12-24 18:07_
 
 (새 공고 기준: 12/23(수) 17:00 ~ 12/24(목) 17:00 등록, 적합도 높은 공고 수)  
 1. 나라장터 - 5개  
@@ -137,12 +137,14 @@ _노션 자동 정리에는 넣지 않으니 사유를 보고 직접 판단해 �
 ---
 
 <details>
-<summary>그 외 새 공고 14건 (적합도 낮음, 눌러서 펼치기)</summary>
+<summary>그 외 새 공고 16건 (적합도 낮음, 눌러서 펼치기)</summary>
 
+- K-스타트업 · 점수 3 · [2027년 「모두의 창업 프로젝트」 멘토기관 모집 수정공고](https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180030)
 - IRIS · 점수 3 · [2027년 AI 기반 항만 안전관리 플랫폼 개발 사업 신규과제 선정계획 공고](https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025737&ancmPrg=ancmPre)
 - 기업마당 · 점수 3 · [2026년 3차 AI 기반 분산에너지 특화지역 지원 사업 공고](https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128540)
 - 기업마당 · 점수 2 · [2027년 공예청년 인턴십 지원사업 참여기관 모집 공고](https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128514)
 - 기업마당 · 점수 1 · [2027년 1차 한국도로공사 중소기업 기술개발 지원사업 공고](https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128516)
+- IRIS · 점수 1 · [2027년도 암정복추진연구개발사업 신규과제 공모](https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025679&ancmPrg=ancmIng)
 - IRIS · 점수 1 · [2027년도 『공공기술기반 시장연계 창업탐색 지원사업』 시행 공고](https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025798&ancmPrg=ancmPre)
 - IRIS · 점수 1 · [2027년도 치매의료기술연구개발사업 1차 신규과제 공모](https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025797&ancmPrg=ancmIng)
 - IRIS · 점수 1 · [2027년도 첨단모달리티 CMC 기반기술 개발 및 활용지원 사업 신규과제 제 1차 공모](https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025757&ancmPrg=ancmIng)
