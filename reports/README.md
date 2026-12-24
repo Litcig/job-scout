@@ -1,12 +1,12 @@
 # ◎ 공고리서치 현황_261224
 
-_마지막 업데이트: 2026-12-24 16:07_
+_마지막 업데이트: 2026-12-24 17:07_
 
-(새 공고 기준: 12/23(수) 17:00 ~ 12/24(목) 16:07 등록, 적합도 높은 공고 수)  
+(새 공고 기준: 12/23(수) 17:00 ~ 12/24(목) 17:00 등록, 적합도 높은 공고 수)  
 1. 나라장터 - 5개  
 2. 기업마당 - 없음  
 3. K-스타트업 - 없음  
-4. NIPA - 없음  
+4. NIPA - 1개  
 5. SMTECH - 없음  
 6. IRIS - 없음  
 
@@ -83,7 +83,7 @@ _마지막 업데이트: 2026-12-24 16:07_
 
 ---
 
-## R&D (0건)
+## R&D (1건)
 
 ```text
 ◎ R&D 공고리서치_261224
@@ -98,12 +98,20 @@ _마지막 업데이트: 2026-12-24 16:07_
 
 ● 기타 분야
 
-없음
+1. 2027년도「AI컴퓨팅자원」 운영기관 모집 공고
+- 발주부서 : 정보통신산업진흥원(NIPA)
+- 사업비 : 공고문 확인 필요
+- 마감일 : 2027-01-25 15:00
+- 핵심과업 : 사업: AI컴퓨팅 자원 임차
 ```
+
+**바로가기**
+
+- [2027년도「AI컴퓨팅자원」 운영기관 모집 공고](https://www.nipa.kr/home/2-2/17056) · 적합도 5점: AI·AX, 공급기업·수행기관
 
 ---
 
-## 참고: 적합도는 높지만 적합하지 않은 사유가 있는 공고 (7건)
+## 참고: 적합도는 높지만 적합하지 않은 사유가 있는 공고 (9건)
 
 _노션 자동 정리에는 넣지 않으니 사유를 보고 직접 판단해 주세요._
 
@@ -119,19 +127,24 @@ _노션 자동 정리에는 넣지 않으니 사유를 보고 직접 판단해 �
   **사유: 수행 불가 지역 - 충남 소재·수행 사업 (서울·경기·인천(수도권)·충북·전국만 가능)**
 - [고려대학교 AI선배 서비스 고도화를 위한 사업 용역](https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01913950&bidPbancOrd=000) · 나라장터 · 고려대학교 · 사업비 4,000만원 · 마감 공고문 확인 필요  
   **사유: 사업비 5천만 원 이하(4,000만원)**
+- [AI HACCP 평가관 구축 정보화전략계획(ISP) 수립](https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01923073&bidPbancOrd=000) · 나라장터 · 한국식품안전관리인증원 / 조달청 · 사업비 6억 6,585만원 · 마감 2027-01-19 10:00  
+  **사유: 개발 용역 사업비 5억 원 초과(6억 6,585만원)**
 - [2027년 직업훈련 AI 심사평가시스템 통합 운영관리 용역사업](https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01923634&bidPbancOrd=000) · 나라장터 · 한국산업인력공단 / 조달청 부산지방조달청 · 사업비 9억 715만원 · 마감 2027-01-19 10:00  
   **사유: 개발 용역 사업비 5억 원 초과(9억 715만원)**
+- [AI 법률 리서치 서비스 이용](https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01922492&bidPbancOrd=000) · 나라장터 · 국민건강보험공단 · 사업비 3,500만원 · 마감 2027-01-04 11:00  
+  **사유: 사업비 5천만 원 이하(3,500만원)**
 
 ---
 
 <details>
-<summary>그 외 새 공고 13건 (적합도 낮음, 눌러서 펼치기)</summary>
+<summary>그 외 새 공고 14건 (적합도 낮음, 눌러서 펼치기)</summary>
 
 - IRIS · 점수 3 · [2027년 AI 기반 항만 안전관리 플랫폼 개발 사업 신규과제 선정계획 공고](https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025737&ancmPrg=ancmPre)
 - 기업마당 · 점수 3 · [2026년 3차 AI 기반 분산에너지 특화지역 지원 사업 공고](https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128540)
 - 기업마당 · 점수 2 · [2027년 공예청년 인턴십 지원사업 참여기관 모집 공고](https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128514)
 - 기업마당 · 점수 1 · [2027년 1차 한국도로공사 중소기업 기술개발 지원사업 공고](https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128516)
 - IRIS · 점수 1 · [2027년도 『공공기술기반 시장연계 창업탐색 지원사업』 시행 공고](https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025798&ancmPrg=ancmPre)
+- IRIS · 점수 1 · [2027년도 치매의료기술연구개발사업 1차 신규과제 공모](https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025797&ancmPrg=ancmIng)
 - IRIS · 점수 1 · [2027년도 첨단모달리티 CMC 기반기술 개발 및 활용지원 사업 신규과제 제 1차 공모](https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025757&ancmPrg=ancmIng)
 - IRIS · 점수 1 · [2027년 피지컬 AI 기반 스마트항만 자율하역 기술개발 신규과제 선정계획 공고](https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025717&ancmPrg=ancmPre)
 - 기업마당 · 점수 0 · [2027년 중앙부처 및 지방정부 창업지원사업 통합공고](https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128529)
