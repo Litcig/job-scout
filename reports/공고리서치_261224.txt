@@ -1,6 +1,6 @@
 ◎ 공고리서치 현황_261224
-(새 공고 기준: 12/23(수) 17:00 ~ 12/24(목) 10:07 등록, 적합도 높은 공고 수)
-1. 나라장터 - 2개
+(새 공고 기준: 12/23(수) 17:00 ~ 12/24(목) 11:07 등록, 적합도 높은 공고 수)
+1. 나라장터 - 4개
 2. 기업마당 - 없음
 3. K-스타트업 - 없음
 4. NIPA - 없음
@@ -12,7 +12,13 @@
 
 ● 교육 분야
 
-없음
+1. 특수교육 AI 맞춤형 교수·학습 플랫폼 온빛(OnBit) 구축 정보화전략계획(ISP) 수립
+- 발주부서 : 교육부 국립특수교육원
+- 사업비 : 1억원
+- 마감일 : 2027-01-12 10:00
+- 핵심과업 : 일반용역 / 협상에의한계약
+
+※ 투찰제한(업종) : [ 소프트웨어사업자(컴퓨터관련서비스사업)(1468) ] 업종을 등록한 업체
 
 ● 컨설팅 분야
 
@@ -28,7 +34,13 @@
 
 ※ 투찰제한(업종) : [ 회계법인(1200)과 소프트웨어사업자(패키지소프트웨어개발.공급사업)(1426)] 업종 또는 [회계법인(1200)과 소프트웨어사업자(컴퓨터관련서비스사업)(1468)] 업종 또는 [회계법인(1200)과 소프트웨어사업자(디지털콘텐츠개발서비스사업)(1469)] 업종 또는 [회계법인(1200)과 소프트웨어사업자(데이터베이스제작및검색서비스사업)(1470) ] 업종을 등록한 업체
 
-2. 한동대학교 AI 코스웨어 기능 고도화 개발 용역
+2. 이상탐지AI를 활용한 판형열교환기 건전성 모니터링용 열판 압력분포 센싱 상용화 시스템 개발
+- 발주부서 : 한국지역난방공사
+- 사업비 : 4억 8,516만원
+- 마감일 : 2027-01-08 10:00
+- 핵심과업 : 일반용역 / 협상에의한계약
+
+3. 한동대학교 AI 코스웨어 기능 고도화 개발 용역
 - 발주부서 : 한동대학교
 - 사업비 : 1억 1,350만원
 - 마감일 : 공고문 확인 필요
@@ -37,7 +49,9 @@
 ※ 투찰제한(업종) : [ 소프트웨어사업자(컴퓨터관련서비스사업)(1468) ] 업종을 등록한 업체
 
 바로가기
+- 특수교육 AI 맞춤형 교수·학습 플랫폼 온빛(OnBit) 구축 정보화전략계획(ISP) 수립: https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01923423&bidPbancOrd=000
 - 예산집행 성과관리 고도화를 위한 AI 예산집행 성과관리 플랫폼 구축 용역: https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01923306&bidPbancOrd=000
+- 이상탐지AI를 활용한 판형열교환기 건전성 모니터링용 열판 압력분포 센싱 상용화 시스템 개발: https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01923434&bidPbancOrd=000
 - 한동대학교 AI 코스웨어 기능 고도화 개발 용역: https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01913493&bidPbancOrd=001
 
 
@@ -81,7 +95,7 @@
 
 --- 그 외 새 공고 5건 (적합도 낮음) ---
 - [IRIS] 2027년 AI 기반 항만 안전관리 플랫폼 개발 사업 신규과제 선정계획 공고 (점수 3) https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025737&ancmPrg=ancmPre
-- [IRIS] 2027년도 『공공기술기반 시장연계 창업탐색 지원사업』시행 공고 (점수 1) https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025778&ancmPrg=ancmPre
+- [IRIS] 2027년도『공공기술기반 시장연계 창업탐색 지원사업』시행 공고 (점수 1) https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025798&ancmPrg=ancmIng
 - [IRIS] 2027년도 첨단모달리티 CMC 기반기술 개발 및 활용지원 사업 신규과제 제 1차 공모 (점수 1) https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025757&ancmPrg=ancmIng
 - [IRIS] 2027년 피지컬 AI 기반 스마트항만 자율하역 기술개발 신규과제 선정계획 공고 (점수 1) https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025717&ancmPrg=ancmPre
 - [K-스타트업] 광주청년창업지원센터 입주스타트업(21기) 모집 공고 (점수 -1) https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180025
