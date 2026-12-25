@@ -1,0 +1,66 @@
+{
+ "date": "2026-12-25",
+ "updated": "2026-12-25 09:07",
+ "window": [
+  "12/24(목) 17:00",
+  "12/25(금) 09:07"
+ ],
+ "counts": [
+  {
+   "site": "나라장터",
+   "count": 0,
+   "status": "<urlopen error timed out>",
+   "note": ""
+  },
+  {
+   "site": "기업마당",
+   "count": 0,
+   "status": "기업마당 접속 실패. 해외 접속 차단일 수 있으니 국내 PC에서 실행해 주세요",
+   "note": ""
+  },
+  {
+   "site": "K-스타트업",
+   "count": 0,
+   "status": "",
+   "note": ""
+  },
+  {
+   "site": "NIPA",
+   "count": 0,
+   "status": "",
+   "note": ""
+  },
+  {
+   "site": "SMTECH",
+   "count": 0,
+   "status": "",
+   "note": ""
+  },
+  {
+   "site": "IRIS",
+   "count": 0,
+   "status": "",
+   "note": ""
+  }
+ ],
+ "groups": [
+  {
+   "title": "나라장터",
+   "items": [],
+   "template": "◎ 나라장터 공고리서치_261225\n\n● 교육 분야\n\n없음\n\n● 컨설팅 분야\n\n없음\n\n● 기타 분야\n\n없음"
+  },
+  {
+   "title": "지원사업",
+   "items": [],
+   "template": "◎ 지원사업 공고리서치_261225\n\n없음"
+  },
+  {
+   "title": "R&D",
+   "items": [],
+   "template": "◎ R&D 공고리서치_261225\n\n● 교육 분야\n\n없음\n\n● 컨설팅 분야\n\n없음\n\n● 기타 분야\n\n없음"
+  }
+ ],
+ "watch": [],
+ "low": [],
+ "final": false
+}
