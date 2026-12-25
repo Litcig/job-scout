@@ -1,9 +1,9 @@
 {
  "date": "2026-12-25",
- "updated": "2026-12-25 10:07",
+ "updated": "2026-12-25 11:07",
  "window": [
   "12/24(목) 17:00",
-  "12/25(금) 10:07"
+  "12/25(금) 11:07"
  ],
  "counts": [
   {
@@ -33,9 +33,8 @@
   {
    "site": "SMTECH",
    "count": 0,
-   "status": "<urlopen error timed out>",
-   "note": "이번 수집 실패 - 09:07 수집 결과 표시",
-   "kept": true
+   "status": "",
+   "note": ""
   },
   {
    "site": "IRIS",
