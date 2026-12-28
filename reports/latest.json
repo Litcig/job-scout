@@ -6,48 +6,6 @@
  ],
  "notices": [
   {
-   "site": "나라장터",
-   "source": "g2b",
-   "title": "2027년 매력일자리 참여자 직무교육(B.행정사무·AI활용)",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01926781&bidPbancOrd=000",
-   "org": "서울특별시",
-   "budget": "6억 4,500만원",
-   "deadline": "2027-01-08 17:00",
-   "posted": "2026-12-28T16:58:00",
-   "field": "교육 분야",
-   "fit": 6,
-   "fit_reasons": [
-    "AI·AX(+3)",
-    "교육 운영(+2)",
-    "사업비 1억 이상(+1)"
-   ],
-   "flags": [
-    "기한 짧음",
-    "교육"
-   ],
-   "group": "나라장터"
-  },
-  {
-   "site": "나라장터",
-   "source": "g2b",
-   "title": "2026 GNI AI NEXUS 프로그램 운영 용역",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01922897&bidPbancOrd=000",
-   "org": "경상국립대학교",
-   "budget": "1억 8,200만원",
-   "deadline": "2027-01-06 10:00",
-   "posted": "2026-12-26T09:43:00",
-   "field": "기타 분야",
-   "fit": 4,
-   "fit_reasons": [
-    "AI·AX(+3)",
-    "사업비 1억 이상(+1)"
-   ],
-   "flags": [
-    "기한 짧음"
-   ],
-   "group": "나라장터"
-  },
-  {
    "site": "IRIS",
    "source": "iris",
    "title": "2027년도 AI 기반 해사안전 재난·재해 관리시스템 구축사업 신규과제 선정계획 공고",
