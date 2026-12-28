@@ -2,29 +2,9 @@
  "date": "2026-12-28",
  "window": [
   "2026-12-25T17:00:00",
-  "2026-12-28T09:07:20.638568"
+  "2026-12-28T10:07:35.593099"
  ],
  "notices": [
-  {
-   "site": "나라장터",
-   "source": "g2b",
-   "title": "2026 GNI AI NEXUS 프로그램 운영 용역",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01922897&bidPbancOrd=000",
-   "org": "경상국립대학교",
-   "budget": "1억 8,200만원",
-   "deadline": "2027-01-06 10:00",
-   "posted": "2026-12-26T09:43:00",
-   "field": "기타 분야",
-   "fit": 4,
-   "fit_reasons": [
-    "AI·AX(+3)",
-    "사업비 1억 이상(+1)"
-   ],
-   "flags": [
-    "기한 짧음"
-   ],
-   "group": "나라장터"
-  },
   {
    "site": "IRIS",
    "source": "iris",
