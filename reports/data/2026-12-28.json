@@ -1,9 +1,9 @@
 {
  "date": "2026-12-28",
- "updated": "2026-12-28 16:07",
+ "updated": "2026-12-28 17:07",
  "window": [
   "12/25(금) 17:00",
-  "12/28(월) 16:07"
+  "12/28(월) 17:00"
  ],
  "counts": [
   {
@@ -51,12 +51,12 @@
      "site": "나라장터",
      "source": "g2b",
      "title": "2027년 매력일자리 참여자 직무교육(B.행정사무·AI활용)",
-     "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01926286&bidPbancOrd=000",
+     "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01926781&bidPbancOrd=000",
      "org": "서울특별시",
      "budget": "6억 4,500만원",
      "deadline": "2027-01-08 17:00",
      "deadline_iso": "2027-01-08T17:00:00",
-     "posted": "2026-12-28T15:00:00",
+     "posted": "2026-12-28T16:58:00",
      "posted_has_time": true,
      "field": "교육 분야",
      "fit": 6,
@@ -232,6 +232,31 @@
    "watch_reason": "사업비 5천만 원 이하(3,500만원)"
   },
   {
+   "site": "나라장터",
+   "source": "g2b",
+   "title": "[앵커사업 1-1] AI 졸음운전 감지 시스템 시제품 제작 용역",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01926139&bidPbancOrd=000",
+   "org": "한라대학교",
+   "budget": "5,000만원",
+   "deadline": "2027-01-08 10:00",
+   "deadline_iso": "2027-01-08T10:00:00",
+   "posted": "2026-12-28T16:52:00",
+   "posted_has_time": true,
+   "field": "기타 분야",
+   "fit": 4,
+   "fit_reasons": [
+    "AI·AX",
+    "사업화·R&D·솔루션"
+   ],
+   "flags": [],
+   "special": "투찰제한(지역) : 강원특별자치도 (본사 소재지 기준) / 투찰제한(업종) : [ 산업디자인전문회사(종합디자인분야)(4444) ] 업종을 등록한 업체",
+   "bid_limits": [
+    "투찰제한(지역) : 강원특별자치도 (본사 소재지 기준)",
+    "투찰제한(업종) : [ 산업디자인전문회사(종합디자인분야)(4444) ] 업종을 등록한 업체"
+   ],
+   "watch_reason": "사업비 5천만 원 이하(5,000만원)"
+  },
+  {
    "site": "IRIS",
    "source": "iris",
    "title": "2027년 AI기반 바이오데이터·소재통합·활용지원 사업 신규과제 선정계획 공고",
@@ -276,6 +301,31 @@
    ],
    "flags": [],
    "special": "",
+   "bid_limits": []
+  },
+  {
+   "site": "나라장터",
+   "source": "g2b",
+   "title": "피지컬 AI 실습용 휴머노이드 로봇 도입 및 연계교육 위탁운영",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01926829&bidPbancOrd=000",
+   "org": "영남이공대학교 산학협력단",
+   "budget": "6,000만원",
+   "deadline": "2027-01-08 12:00",
+   "deadline_iso": "2027-01-08T12:00:00",
+   "posted": "2026-12-28T16:51:00",
+   "posted_has_time": true,
+   "field": "교육 분야",
+   "fit": 2,
+   "fit_reasons": [
+    "AI·AX",
+    "교육 운영",
+    "관련성 낮은 분야"
+   ],
+   "flags": [
+    "기한 짧음",
+    "교육"
+   ],
+   "special": "기한 짧음 (마감까지 11일)",
    "bid_limits": []
   },
   {
@@ -504,7 +554,7 @@
    "site": "IRIS",
    "source": "iris",
    "title": "2027년도 북극항로 운항선 추진발전시스템의 안전환경 기술개발 및 실증사업 신규과제 선정계획 공고",
-   "url": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025881&ancmPrg=ancmPre",
+   "url": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025881&ancmPrg=ancmIng",
    "org": "해양수산부 > 해양수산과학기술진흥원",
    "budget": "",
    "deadline": "2027-02-05",
@@ -521,5 +571,5 @@
    "bid_limits": []
   }
  ],
- "final": false
+ "final": true
 }
