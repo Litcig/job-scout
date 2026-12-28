@@ -1,9 +1,9 @@
 {
  "date": "2026-12-28",
- "updated": "2026-12-28 15:03",
+ "updated": "2026-12-28 16:07",
  "window": [
   "12/25(금) 17:00",
-  "12/28(월) 15:03"
+  "12/28(월) 16:07"
  ],
  "counts": [
   {
@@ -212,29 +212,6 @@
   {
    "site": "나라장터",
    "source": "g2b",
-   "title": "의약품 AI 심사 보조시스템 위탁운영",
-   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01925781&bidPbancOrd=000",
-   "org": "식품의약품안전처",
-   "budget": "8억 2,100만원",
-   "deadline": "2026-12-28 16:00",
-   "deadline_iso": "2026-12-28T16:00:00",
-   "posted": "2026-12-28T11:11:00",
-   "posted_has_time": true,
-   "field": "기타 분야",
-   "fit": 5,
-   "fit_reasons": [
-    "AI·AX",
-    "사업화·R&D·솔루션",
-    "사업비 1억 이상"
-   ],
-   "flags": [],
-   "special": "",
-   "bid_limits": [],
-   "watch_reason": "개발 용역 사업비 5억 원 초과(8억 2,100만원)"
-  },
-  {
-   "site": "나라장터",
-   "source": "g2b",
    "title": "(동의대학교 산학협력단) 2026학년도 부트캠프AI사업단 성과공유회 운영",
    "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01926185&bidPbancOrd=000",
    "org": "동의대학교 산학협력단",
@@ -279,6 +256,49 @@
  ],
  "low": [
   {
+   "site": "기업마당",
+   "source": "bizinfo",
+   "title": "2027년 AI 기반 항만 안전관리 플랫폼 개발 신규과제 선정계획 공고",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128559",
+   "org": "해양수산부 / 해양수산과학기술진흥원",
+   "budget": "",
+   "deadline": "2027-01-28",
+   "deadline_iso": "2027-01-28T23:59:00",
+   "posted": "2026-12-28T00:00:00",
+   "posted_has_time": false,
+   "field": "기타 분야",
+   "fit": 3,
+   "fit_reasons": [
+    "AI·AX",
+    "사업화·R&D·솔루션",
+    "플랫폼·지식베이스·챗봇",
+    "관련성 낮은 분야"
+   ],
+   "flags": [],
+   "special": "",
+   "bid_limits": []
+  },
+  {
+   "site": "기업마당",
+   "source": "bizinfo",
+   "title": "2027년 모두의 창업 프로젝트 멘토기관 모집 수정 공고",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128557",
+   "org": "중소벤처기업부 / 직접수행",
+   "budget": "",
+   "deadline": "2027-01-14",
+   "deadline_iso": "2027-01-14T23:59:00",
+   "posted": "2026-12-28T00:00:00",
+   "posted_has_time": false,
+   "field": "기타 분야",
+   "fit": 2,
+   "fit_reasons": [
+    "공급기업·수행기관"
+   ],
+   "flags": [],
+   "special": "",
+   "bid_limits": []
+  },
+  {
    "site": "IRIS",
    "source": "iris",
    "title": "2027년 반려동물난치성질환극복기술개발사업 시행계획 공고(본연구,사업화연구)",
@@ -298,6 +318,46 @@
     "기한 짧음"
    ],
    "special": "기한 짧음 (마감까지 1일)",
+   "bid_limits": []
+  },
+  {
+   "site": "기업마당",
+   "source": "bizinfo",
+   "title": "2027년 물기술 사업화 지원사업(도약기) 모집 공고",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128545",
+   "org": "기후에너지환경부 / 국가물산업클러스터",
+   "budget": "",
+   "deadline": "2027-01-25",
+   "deadline_iso": "2027-01-25T23:59:00",
+   "posted": "2026-12-28T00:00:00",
+   "posted_has_time": false,
+   "field": "기타 분야",
+   "fit": 1,
+   "fit_reasons": [
+    "사업화·R&D·솔루션"
+   ],
+   "flags": [],
+   "special": "",
+   "bid_limits": []
+  },
+  {
+   "site": "기업마당",
+   "source": "bizinfo",
+   "title": "2027년 1차 첨단모달리티 CMC 기반기술 개발 및 활용지원 사업 신규과제 공모",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128544",
+   "org": "과학기술정보통신부 / 한국연구재단",
+   "budget": "",
+   "deadline": "2027-01-25",
+   "deadline_iso": "2027-01-25T23:59:00",
+   "posted": "2026-12-28T00:00:00",
+   "posted_has_time": false,
+   "field": "기타 분야",
+   "fit": 1,
+   "fit_reasons": [
+    "사업화·R&D·솔루션"
+   ],
+   "flags": [],
+   "special": "",
    "bid_limits": []
   },
   {
@@ -324,7 +384,7 @@
    "site": "IRIS",
    "source": "iris",
    "title": "2027년도 미래감염병 mRNA항체치료제 개발지원사업 신규지원 대상과제 공고",
-   "url": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025677&ancmPrg=ancmIng",
+   "url": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025677&ancmPrg=ancmPre",
    "org": "질병관리청 > 한국보건산업진흥원",
    "budget": "",
    "deadline": "2027-01-27",
@@ -341,11 +401,51 @@
    "bid_limits": []
   },
   {
+   "site": "기업마당",
+   "source": "bizinfo",
+   "title": "2027년 착수 민ㆍ군겸용기술개발사업 주관연구개발기관 선정 공고",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128552",
+   "org": "산업통상부 / 민군협력진흥원",
+   "budget": "",
+   "deadline": "2027-01-28",
+   "deadline_iso": "2027-01-28T23:59:00",
+   "posted": "2026-12-28T00:00:00",
+   "posted_has_time": false,
+   "field": "기타 분야",
+   "fit": 1,
+   "fit_reasons": [
+    "사업화·R&D·솔루션"
+   ],
+   "flags": [],
+   "special": "",
+   "bid_limits": []
+  },
+  {
    "site": "IRIS",
    "source": "iris",
-   "title": "2027년 신규 블루카본(갯벌, 해조류, 조하대퇴적물 등) 산정 고도화 및 활용기술 개발 사업 신규과제 선정계획 공고",
-   "url": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025818&ancmPrg=ancmIng",
-   "org": "기후에너지환경부 > 해양수산과학기술진흥원",
+   "title": "2027년도 해양 생물독 생산 및 기능성 활용 기술개발 사업 신규과제 선정계획 공고",
+   "url": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025918&ancmPrg=ancmPre",
+   "org": "해양수산부 > 해양수산과학기술진흥원",
+   "budget": "",
+   "deadline": "2027-02-01",
+   "deadline_iso": "2027-02-01T23:59:00",
+   "posted": "2026-12-28T00:00:00",
+   "posted_has_time": false,
+   "field": "기타 분야",
+   "fit": 1,
+   "fit_reasons": [
+    "사업화·R&D·솔루션"
+   ],
+   "flags": [],
+   "special": "",
+   "bid_limits": []
+  },
+  {
+   "site": "IRIS",
+   "source": "iris",
+   "title": "2027년도 「연안·하구유입 해양쓰레기 확산방지 및 통합관리 기술개발」 사업 신규과제 선정계획 공고",
+   "url": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025917&ancmPrg=ancmPre",
+   "org": "해양수산부 > 해양수산과학기술진흥원",
    "budget": "",
    "deadline": "2027-02-01",
    "deadline_iso": "2027-02-01T23:59:00",
