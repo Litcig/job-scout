@@ -1,9 +1,9 @@
 {
  "date": "2026-12-28",
- "updated": "2026-12-28 11:07",
+ "updated": "2026-12-28 12:07",
  "window": [
   "12/25(금) 17:00",
-  "12/28(월) 11:07"
+  "12/28(월) 12:07"
  ],
  "counts": [
   {
@@ -157,6 +157,29 @@
    "special": "",
    "bid_limits": [],
    "watch_reason": "해외 사업 - 해외에서 수행·진출하는 사업으로 보임('글로벌')"
+  },
+  {
+   "site": "나라장터",
+   "source": "g2b",
+   "title": "의약품 AI 심사 보조시스템 위탁운영",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01925781&bidPbancOrd=000",
+   "org": "식품의약품안전처",
+   "budget": "8억 2,100만원",
+   "deadline": "2026-12-28 16:00",
+   "deadline_iso": "2026-12-28T16:00:00",
+   "posted": "2026-12-28T11:11:00",
+   "posted_has_time": true,
+   "field": "기타 분야",
+   "fit": 5,
+   "fit_reasons": [
+    "AI·AX",
+    "사업화·R&D·솔루션",
+    "사업비 1억 이상"
+   ],
+   "flags": [],
+   "special": "",
+   "bid_limits": [],
+   "watch_reason": "개발 용역 사업비 5억 원 초과(8억 2,100만원)"
   },
   {
    "site": "IRIS",
