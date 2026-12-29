@@ -1,9 +1,9 @@
 {
  "date": "2026-12-29",
- "updated": "2026-12-29 01:23",
+ "updated": "2026-12-29 09:07",
  "window": [
   "12/28(월) 17:00",
-  "12/29(화) 01:23"
+  "12/29(화) 09:07"
  ],
  "counts": [
   {
@@ -33,7 +33,7 @@
   {
    "site": "SMTECH",
    "count": 0,
-   "status": "<urlopen error timed out>",
+   "status": "",
    "note": ""
   },
   {
