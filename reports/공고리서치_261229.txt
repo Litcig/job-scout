@@ -1,11 +1,11 @@
 ◎ 공고리서치 현황_261229
 (새 공고 기준: 12/28(월) 17:00 ~ 12/29(화) 17:00 등록, 적합도 높은 공고 수)
 1. 나라장터 - 1개
-2. 기업마당 - 없음
+2. 기업마당 - 없음 (38페이지까지만 수집, 이후 접속 끊김)
 3. K-스타트업 - 없음
 4. NIPA - 없음
 5. SMTECH - 없음
-6. IRIS - 미수집 (<urlopen error timed out>)
+6. IRIS - 없음
 
 
 ◎ 나라장터 공고리서치_261229
@@ -65,7 +65,7 @@
   바로가기: https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01924328&bidPbancOrd=000
 
 
---- 그 외 새 공고 11건 (적합도 낮음) ---
+--- 그 외 새 공고 19건 (적합도 낮음) ---
 - [기업마당] 2027년 중소기업 스마트서비스 지원 사업 주관기관 모집 공고 (점수 3) https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128585
 - [기업마당] 2027년 청년 AI 첫 일자리 경력지원 사업 참여기업 모집 공고 (점수 3) https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128580
 - [기업마당] 2027년 AI 기반 항만 안전관리 플랫폼 개발 신규과제 선정계획 공고 (점수 3) https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128559
@@ -74,6 +74,14 @@
 - [기업마당] 2027년 1차 첨단모달리티 CMC 기반기술 개발 및 활용지원 사업 신규과제 공모 (점수 1) https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=3&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128544
 - [기업마당] 2027년 착수 민ㆍ군겸용기술개발사업 주관연구개발기관 선정 공고 (점수 1) https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=3&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128552
 - [기업마당] 2027년 연골어류 나노바디 활용 정밀 타겟팅 소재 기술 개발 사업 신규과제 선정계획 공고 (점수 1) https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=1&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128578
+- [IRIS] 2027년도 해양생태계 신속 관측 및 정밀 진단 기술 개발 사업 신규과제 선정계획 공고 (점수 1) https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025981&ancmPrg=ancmPre
+- [IRIS] 2027년도 신규 블루카본(갯벌, 해조류, 조하대퇴적물 등) 산정 고도화 및 활용 기술 개발 연구 사업 신규과제 선정계획 공고 (점수 1) https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025957&ancmPrg=ancmPre
+- [IRIS] 2027년도 '해양 미세플라스틱 오염 및 생태위해성 통합 관리기술 개발사업' 신규과제 선정계획 공고 (점수 1) https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025937&ancmPrg=ancmPre
+- [IRIS] 2027년도 북극해 현안대응 해빙-해양-해저환경변화 연구 사업 신규과제(북극 프론티어) 선정계획 공고 (점수 1) https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=026017&ancmPrg=ancmPre
+- [IRIS] 2027년도 북극해 현안대응 해빙-해양-해저환경변화 연구 사업 신규과제(북극해빙 감소) 선정계획 공고 (점수 1) https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025999&ancmPrg=ancmPre
+- [IRIS] 2027년도 기후위기 극복을 위한 지능형 대양관측 및 예측연구 신규과제 선정계획 공고 (점수 1) https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025998&ancmPrg=ancmPre
+- [IRIS] 2027년도 그린란드 빙하 변동 진단 및 기후변화 대응을 위한 원격탐사 연구사업 신규과제 선정계획 공고 (점수 1) https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025980&ancmPrg=ancmPre
+- [IRIS] 2027년도 해양환경 변화에 따른 로스해 해양보호구역의 생태계 반응 연구 사업 신규과제 선정계획 공고 (점수 1) https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025979&ancmPrg=ancmPre
 - [기업마당] 2027년 현장실습훈련(시니어인턴십) 지원사업 공고(지에스씨넷) (점수 0) https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128564
 - [기업마당] 2027년 미래내일 일경험 지원사업 참여기업 모집 공고 (점수 0) https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128563
 - [기업마당] 2027년 중소벤처기업부 소상공인 지원사업 통합 공고 (점수 -3) https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128568
