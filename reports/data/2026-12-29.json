@@ -1,6 +1,6 @@
 {
  "date": "2026-12-29",
- "updated": "2026-12-29 18:07",
+ "updated": "2026-12-29 19:07",
  "window": [
   "12/28(월) 17:00",
   "12/29(화) 17:00"
@@ -16,7 +16,7 @@
    "site": "기업마당",
    "count": 0,
    "status": "",
-   "note": "38페이지까지만 수집, 이후 접속 끊김"
+   "note": ""
   },
   {
    "site": "K-스타트업",
@@ -39,8 +39,9 @@
   {
    "site": "IRIS",
    "count": 0,
-   "status": "",
-   "note": ""
+   "status": "<urlopen error timed out>",
+   "note": "이번 수집 실패 - 18:07 수집 결과 표시",
+   "kept": true
   }
  ],
  "groups": [
@@ -324,6 +325,64 @@
    "bid_limits": []
   },
   {
+   "site": "기업마당",
+   "source": "bizinfo",
+   "title": "2027년 현장실습훈련(시니어인턴십) 지원사업 공고(지에스씨넷)",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128564",
+   "org": "보건복지부 / 한국노인인력개발원",
+   "budget": "",
+   "deadline": "예산 소진시까지",
+   "deadline_iso": null,
+   "posted": "2026-12-29T00:00:00",
+   "posted_has_time": false,
+   "field": "기타 분야",
+   "fit": 0,
+   "fit_reasons": [],
+   "flags": [],
+   "special": "",
+   "bid_limits": []
+  },
+  {
+   "site": "기업마당",
+   "source": "bizinfo",
+   "title": "2027년 미래내일 일경험 지원사업 참여기업 모집 공고",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128563",
+   "org": "고용노동부 / 경기경영자총협회",
+   "budget": "",
+   "deadline": "상시 접수",
+   "deadline_iso": null,
+   "posted": "2026-12-29T00:00:00",
+   "posted_has_time": false,
+   "field": "기타 분야",
+   "fit": 0,
+   "fit_reasons": [],
+   "flags": [],
+   "special": "",
+   "bid_limits": []
+  },
+  {
+   "site": "기업마당",
+   "source": "bizinfo",
+   "title": "2027년 중소벤처기업부 소상공인 지원사업 통합 공고",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128568",
+   "org": "",
+   "budget": "",
+   "deadline": "2026-12-29",
+   "deadline_iso": "2026-12-29T23:59:00",
+   "posted": null,
+   "posted_has_time": false,
+   "field": "기타 분야",
+   "fit": -3,
+   "fit_reasons": [
+    "소상공인 대상"
+   ],
+   "flags": [
+    "기한 짧음"
+   ],
+   "special": "기한 짧음 (마감까지 0일)",
+   "bid_limits": []
+  },
+  {
    "site": "IRIS",
    "source": "iris",
    "title": "2027년도 해양생태계 신속 관측 및 정밀 진단 기술 개발 사업 신규과제 선정계획 공고",
@@ -481,64 +540,6 @@
    ],
    "flags": [],
    "special": "",
-   "bid_limits": []
-  },
-  {
-   "site": "기업마당",
-   "source": "bizinfo",
-   "title": "2027년 현장실습훈련(시니어인턴십) 지원사업 공고(지에스씨넷)",
-   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128564",
-   "org": "보건복지부 / 한국노인인력개발원",
-   "budget": "",
-   "deadline": "예산 소진시까지",
-   "deadline_iso": null,
-   "posted": "2026-12-29T00:00:00",
-   "posted_has_time": false,
-   "field": "기타 분야",
-   "fit": 0,
-   "fit_reasons": [],
-   "flags": [],
-   "special": "",
-   "bid_limits": []
-  },
-  {
-   "site": "기업마당",
-   "source": "bizinfo",
-   "title": "2027년 미래내일 일경험 지원사업 참여기업 모집 공고",
-   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128563",
-   "org": "고용노동부 / 경기경영자총협회",
-   "budget": "",
-   "deadline": "상시 접수",
-   "deadline_iso": null,
-   "posted": "2026-12-29T00:00:00",
-   "posted_has_time": false,
-   "field": "기타 분야",
-   "fit": 0,
-   "fit_reasons": [],
-   "flags": [],
-   "special": "",
-   "bid_limits": []
-  },
-  {
-   "site": "기업마당",
-   "source": "bizinfo",
-   "title": "2027년 중소벤처기업부 소상공인 지원사업 통합 공고",
-   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=2&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128568",
-   "org": "",
-   "budget": "",
-   "deadline": "2026-12-29",
-   "deadline_iso": "2026-12-29T23:59:00",
-   "posted": null,
-   "posted_has_time": false,
-   "field": "기타 분야",
-   "fit": -3,
-   "fit_reasons": [
-    "소상공인 대상"
-   ],
-   "flags": [
-    "기한 짧음"
-   ],
-   "special": "기한 짧음 (마감까지 0일)",
    "bid_limits": []
   }
  ],
