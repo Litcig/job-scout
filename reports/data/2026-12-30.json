@@ -1,0 +1,223 @@
+{
+ "date": "2026-12-30",
+ "updated": "2026-12-30 00:44",
+ "window": [
+  "12/29(화) 17:00",
+  "12/30(수) 00:44"
+ ],
+ "counts": [
+  {
+   "site": "나라장터",
+   "count": 1,
+   "status": "",
+   "note": ""
+  },
+  {
+   "site": "기업마당",
+   "count": 0,
+   "status": "",
+   "note": ""
+  },
+  {
+   "site": "K-스타트업",
+   "count": 0,
+   "status": "",
+   "note": ""
+  },
+  {
+   "site": "NIPA",
+   "count": 0,
+   "status": "",
+   "note": ""
+  },
+  {
+   "site": "SMTECH",
+   "count": 0,
+   "status": "",
+   "note": ""
+  },
+  {
+   "site": "IRIS",
+   "count": 0,
+   "status": "",
+   "note": ""
+  }
+ ],
+ "groups": [
+  {
+   "title": "나라장터",
+   "items": [
+    {
+     "site": "나라장터",
+     "source": "g2b",
+     "title": "AI데이터센터 구축을 위한 하중 안정성 보수 용역",
+     "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01929335&bidPbancOrd=000",
+     "org": "조선대학교",
+     "budget": "1억 3,145만원",
+     "deadline": "공고문 확인 필요",
+     "deadline_iso": null,
+     "posted": "2026-12-29T21:21:00",
+     "posted_has_time": true,
+     "field": "기타 분야",
+     "fit": 5,
+     "fit_reasons": [
+      "AI·AX",
+      "사업화·R&D·솔루션",
+      "사업비 1억 이상"
+     ],
+     "flags": [],
+     "special": "투찰제한(업종) : [ 정보통신공사업(0036)과 실내건축공사업(4990) ] 업종을 등록한 업체",
+     "bid_limits": [
+      "투찰제한(업종) : [ 정보통신공사업(0036)과 실내건축공사업(4990) ] 업종을 등록한 업체"
+     ],
+     "group": "나라장터",
+     "template": "◎ 나라장터 공고리서치_261230\n\n● 기타 분야\n\n1. AI데이터센터 구축을 위한 하중 안정성 보수 용역\n- 발주부서 : 조선대학교\n- 사업비 : 1억 3,145만원\n- 마감일 : 공고문 확인 필요\n- 핵심과업 : 일반용역 / 최저가낙찰제\n\n※ 투찰제한(업종) : [ 정보통신공사업(0036)과 실내건축공사업(4990) ] 업종을 등록한 업체"
+    }
+   ],
+   "template": "◎ 나라장터 공고리서치_261230\n\n● 교육 분야\n\n없음\n\n● 컨설팅 분야\n\n없음\n\n● 기타 분야\n\n1. AI데이터센터 구축을 위한 하중 안정성 보수 용역\n- 발주부서 : 조선대학교\n- 사업비 : 1억 3,145만원\n- 마감일 : 공고문 확인 필요\n- 핵심과업 : 일반용역 / 최저가낙찰제\n\n※ 투찰제한(업종) : [ 정보통신공사업(0036)과 실내건축공사업(4990) ] 업종을 등록한 업체"
+  },
+  {
+   "title": "지원사업",
+   "items": [],
+   "template": "◎ 지원사업 공고리서치_261230\n\n없음"
+  },
+  {
+   "title": "R&D",
+   "items": [],
+   "template": "◎ R&D 공고리서치_261230\n\n● 교육 분야\n\n없음\n\n● 컨설팅 분야\n\n없음\n\n● 기타 분야\n\n없음"
+  }
+ ],
+ "watch": [
+  {
+   "site": "나라장터",
+   "source": "g2b",
+   "title": "가톨릭관동대학교 앵커사업단 AI기반 통합성과관리플랫폼 구축 용역",
+   "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01928889&bidPbancOrd=000",
+   "org": "가톨릭관동대학교",
+   "budget": "5,000만원",
+   "deadline": "2027-01-11 16:00",
+   "deadline_iso": "2027-01-11T16:00:00",
+   "posted": "2026-12-29T17:52:00",
+   "posted_has_time": true,
+   "field": "기타 분야",
+   "fit": 8,
+   "fit_reasons": [
+    "AI·AX",
+    "사업화·R&D·솔루션",
+    "플랫폼 개발",
+    "플랫폼·지식베이스·챗봇"
+   ],
+   "flags": [],
+   "special": "투찰제한(업종) : [ 회계법인(1200)과 소프트웨어사업자(패키지소프트웨어개발.공급사업)(1426)과 소프트웨어사업자(컴퓨터관련서비스사업)(1468)과 소프트웨어사업자(디지털콘텐츠개발서비스사업)(1469)과 소프트웨어사업자(데이터베이스제작및검색서비스사업)(1470) ] 업종을 등록한 업체",
+   "bid_limits": [
+    "투찰제한(업종) : [ 회계법인(1200)과 소프트웨어사업자(패키지소프트웨어개발.공급사업)(1426)과 소프트웨어사업자(컴퓨터관련서비스사업)(1468)과 소프트웨어사업자(디지털콘텐츠개발서비스사업)(1469)과 소프트웨어사업자(데이터베이스제작및검색서비스사업)(1470) ] 업종을 등록한 업체"
+   ],
+   "watch_reason": "사업비 5천만 원 이하(5,000만원)"
+  }
+ ],
+ "low": [
+  {
+   "site": "IRIS",
+   "source": "iris",
+   "title": "2027년도 제1차 의료현장감염대응역량고도화기술개발(R&D)사업 신규지원 대상과제 공고",
+   "url": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025997&ancmPrg=ancmPre",
+   "org": "보건복지부 > 한국보건산업진흥원",
+   "budget": "",
+   "deadline": "2027-01-28",
+   "deadline_iso": "2027-01-28T23:59:00",
+   "posted": "2026-12-30T00:00:00",
+   "posted_has_time": false,
+   "field": "기타 분야",
+   "fit": 1,
+   "fit_reasons": [
+    "사업화·R&D·솔루션"
+   ],
+   "flags": [],
+   "special": "",
+   "bid_limits": []
+  },
+  {
+   "site": "IRIS",
+   "source": "iris",
+   "title": "2027년도 수산물 스마트가공 고도화를 위한 Physical AI 적용 기술개발 사업 신규과제 선정계획 공고",
+   "url": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025977&ancmPrg=ancmPre",
+   "org": "해양수산부 > 해양수산과학기술진흥원",
+   "budget": "",
+   "deadline": "2027-02-01",
+   "deadline_iso": "2027-02-01T23:59:00",
+   "posted": "2026-12-30T00:00:00",
+   "posted_has_time": false,
+   "field": "기타 분야",
+   "fit": 1,
+   "fit_reasons": [
+    "AI·AX",
+    "사업화·R&D·솔루션",
+    "관련성 낮은 분야"
+   ],
+   "flags": [],
+   "special": "",
+   "bid_limits": []
+  },
+  {
+   "site": "IRIS",
+   "source": "iris",
+   "title": "2027년도 개방협력형기술개발(R&D)(기술이전사업화) 'TRL점프업 과제' 상반기 시행계획 공고",
+   "url": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025837&ancmPrg=ancmPre",
+   "org": "중소벤처기업부 > 중소기업기술정보진흥원",
+   "budget": "",
+   "deadline": "2027-02-01",
+   "deadline_iso": "2027-02-01T23:59:00",
+   "posted": "2026-12-29T00:00:00",
+   "posted_has_time": false,
+   "field": "기타 분야",
+   "fit": 1,
+   "fit_reasons": [
+    "사업화·R&D·솔루션"
+   ],
+   "flags": [],
+   "special": "",
+   "bid_limits": []
+  },
+  {
+   "site": "IRIS",
+   "source": "iris",
+   "title": "2027년도 개방협력형기술개발(R&D)(기술이전사업화) '기술이전사업화 과제' 상반기 시행계획 공고",
+   "url": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025637&ancmPrg=ancmPre",
+   "org": "중소벤처기업부 > 중소기업기술정보진흥원",
+   "budget": "",
+   "deadline": "2027-02-01",
+   "deadline_iso": "2027-02-01T23:59:00",
+   "posted": "2026-12-29T00:00:00",
+   "posted_has_time": false,
+   "field": "기타 분야",
+   "fit": 1,
+   "fit_reasons": [
+    "사업화·R&D·솔루션"
+   ],
+   "flags": [],
+   "special": "",
+   "bid_limits": []
+  },
+  {
+   "site": "IRIS",
+   "source": "iris",
+   "title": "2027년도 개방협력형기술개발(R&D)(구매연계·상생협력) '상생협력 과제' 상반기 시행계획 수정공고",
+   "url": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025598&ancmPrg=ancmPre",
+   "org": "중소벤처기업부 > 중소기업기술정보진흥원",
+   "budget": "",
+   "deadline": "2027-02-15",
+   "deadline_iso": "2027-02-15T23:59:00",
+   "posted": "2026-12-29T00:00:00",
+   "posted_has_time": false,
+   "field": "기타 분야",
+   "fit": 1,
+   "fit_reasons": [
+    "사업화·R&D·솔루션"
+   ],
+   "flags": [],
+   "special": "",
+   "bid_limits": []
+  }
+ ],
+ "final": false
+}
