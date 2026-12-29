@@ -1,9 +1,9 @@
 {
  "date": "2026-12-29",
- "updated": "2026-12-29 10:07",
+ "updated": "2026-12-29 11:07",
  "window": [
   "12/28(월) 17:00",
-  "12/29(화) 10:07"
+  "12/29(화) 11:07"
  ],
  "counts": [
   {
@@ -39,8 +39,9 @@
   {
    "site": "IRIS",
    "count": 0,
-   "status": "",
-   "note": ""
+   "status": "<urlopen error timed out>",
+   "note": "이번 수집 실패 - 10:07 수집 결과 표시",
+   "kept": true
   }
  ],
  "groups": [
