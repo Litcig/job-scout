@@ -1,12 +1,12 @@
 # ◎ 공고리서치 현황_261230
 
-_마지막 업데이트: 2026-12-30 19:07_
+_마지막 업데이트: 2026-12-30 23:06_
 
 (새 공고 기준: 12/29(화) 17:00 ~ 12/30(수) 17:00 등록, 적합도 높은 공고 수)  
 1. 나라장터 - 3개  
 2. 기업마당 - 1개  
 3. K-스타트업 - 없음  
-4. NIPA - 1개  
+4. NIPA - 2개  
 5. SMTECH - 없음  
 6. IRIS - 없음  
 
@@ -77,7 +77,7 @@ _마지막 업데이트: 2026-12-30 19:07_
 
 ---
 
-## R&D (1건)
+## R&D (2건)
 
 ```text
 ◎ R&D 공고리서치_261230
@@ -92,7 +92,15 @@ _마지막 업데이트: 2026-12-30 19:07_
 
 ● 기타 분야
 
-1. 2027년 AI바우처 지원사업 공급기업 모집 공고
+1. 2027년 AX원스톱바우처 지원사업 공급기업 모집 공고
+- 발주부서 : 정보통신산업진흥원(NIPA)
+- 사업비 : 공고문 확인 필요
+- 마감일 : 2027-01-12 17:00
+- 핵심과업 : 사업: AX 원스톱 바우처 지원
+
+※ 기한 짧음 (마감까지 13일)
+
+2. 2027년 AI바우처 지원사업 공급기업 모집 공고
 - 발주부서 : 정보통신산업진흥원(NIPA)
 - 사업비 : 공고문 확인 필요
 - 마감일 : 2027-01-12 17:00
@@ -103,6 +111,7 @@ _마지막 업데이트: 2026-12-30 19:07_
 
 **바로가기**
 
+- [2027년 AX원스톱바우처 지원사업 공급기업 모집 공고](https://www.nipa.kr/home/2-2/17072) · 적합도 5점: AI·AX, 공급기업·수행기관
 - [2027년 AI바우처 지원사업 공급기업 모집 공고](https://www.nipa.kr/home/2-2/17070) · 적합도 5점: AI·AX, 공급기업·수행기관
 
 ---
@@ -123,8 +132,9 @@ _노션 자동 정리에는 넣지 않으니 사유를 보고 직접 판단해 �
 ---
 
 <details>
-<summary>그 외 새 공고 27건 (적합도 낮음, 눌러서 펼치기)</summary>
+<summary>그 외 새 공고 28건 (적합도 낮음, 눌러서 펼치기)</summary>
 
+- NIPA · 점수 3 · [2027년 AI 청년창업기업 동반성장 바우처 지원사업 공급기업 모집 공고](https://www.nipa.kr/home/2-2/17071)
 - NIPA · 점수 3 · [2027년 중소기업 클라우드 서비스 보급·확산 지원사업 공급기업(컨설팅 포함) 모집 공고](https://www.nipa.kr/home/2-2/17068)
 - 기업마당 · 점수 3 · [2027년 중소기업 스마트서비스 지원 사업 주관기관 모집 공고](https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=3&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128585)
 - 기업마당 · 점수 3 · [2027년 청년 AI 첫 일자리 경력지원 사업 참여기업 모집 공고](https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSel=&rows=15&cpage=3&cat=&schPblancDiv=&schJrsdCodeTy=&schWntyAt=&schAreaDetailCodes=&schEndAt=N&orderGb=&sort=&preKeywords=&condition=&condition1=&keyword=&pblancId=PBLN_000000000128580)
